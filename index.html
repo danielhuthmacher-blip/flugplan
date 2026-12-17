@@ -92,6 +92,18 @@ html.storymode body{background:#14263a}
 .hours{display:grid;grid-auto-flow:column;grid-auto-columns:46px;gap:4px;overflow-x:auto;padding:8px 0;margin:6px 0}
 .hours svg{display:block;margin:0 auto}.hours div{text-align:center;font-size:13px;background:rgba(255,255,255,.12);border-radius:14px;padding:6px 0}
 .thumbs,.jthumbs{display:flex;gap:8px;flex-wrap:wrap}.thumbs img{width:86px;height:86px;object-fit:cover;border-radius:14px;border:2px solid #fff}
+
+.route{display:flex;align-items:flex-start;margin:14px 0 8px}
+.route i{flex:1;height:3px;background:rgba(255,255,255,.45);margin:17px 2px 0}
+.stop{display:flex;flex-direction:column;align-items:center;width:62px;text-align:center;font-size:11px;line-height:1.2;font-weight:700}
+.stop b{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:2px solid rgba(255,255,255,.75);margin-bottom:5px;font-size:15px}
+.stop.done b{background:#fff;color:#14263a}
+.stop.now b{background:rgba(255,255,255,.28);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}70%{box-shadow:0 0 0 12px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.meter{height:10px;border-radius:5px;background:rgba(255,255,255,.3);overflow:hidden;margin:10px 0 4px}.meter i{display:block;height:100%;background:#fff;border-radius:5px}
+.fcard{display:grid;grid-template-columns:80px 1fr;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px;margin:8px 0;color:var(--ink);font-size:16px}
+.fthumb{width:80px;height:80px;border-radius:14px;background:linear-gradient(160deg,#0f3b63,#2f8f9d);padding:4px}
+.back{position:absolute!important;top:calc(22px + env(safe-area-inset-top));left:22px}
 .jthumbs img{width:72px;height:72px;object-fit:cover;border-radius:12px}
 
 </style>
@@ -109,6 +121,7 @@ html.storymode body{background:#14263a}
 <nav id="nav">
  <button data-v="heute" class="on"><b>☁︎</b>Heute</button>
  <button data-v="fliegen"><b>⛰︎</b>Fliegen</button>
+ <button data-v="training"><b>◎</b>Training</button>
  <button data-v="journal"><b>✎</b>Journal</button>
  <button data-v="mehr"><b>⚙︎</b>Mehr</button>
 </nav>
@@ -489,8 +502,8 @@ function airMass(day){
 
 /* ---------- Ansichten ---------- */
 let D=null, view='heute', fday=0, mapDay=0, err='';
-const views={heute:vHeute,fliegen:vFliegen,journal:vJournal,mehr:vMehr};
-function show(v){view=v;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('#hero').style.display='none';document.documentElement.classList.toggle('storymode',v==='heute'&&!!D);$('#view').innerHTML=views[v]();if(v==='heute'&&D)initStory();else if(v==='journal')fillPhotos()}
+const views={heute:vHeute,fliegen:vFliegen,training:vTraining,flug:vFlug,journal:vJournal,mehr:vMehr};
+function show(v){view=v;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('#hero').style.display='none';document.documentElement.classList.toggle('storymode',(v==='heute'&&!!D)||v==='flug');$('#view').innerHTML=views[v]();if((v==='heute'&&D)||v==='flug')initStory();else if(v==='journal')fillPhotos();else if(v==='training')fillThumbs()}
 function rec(){const k=dayKey();return S.days[k]||(S.days[k]={steps:{},topic:null,guess:null,seen:null,note:''})}
 
 /* ---------- Tagesgeschichte ---------- */
@@ -738,12 +751,219 @@ function vMehr(){
   '<p>Startplätze: '+(S.sitesAt?esc(S.sites.length+' im Umkreis aus OpenStreetMap, Stand '+S.sitesAt):'nur Hochries und Kössen (Umkreissuche nicht erreichbar)')+'</p></div>';
 }
 
+/* ---------- Training: IGC-Flüge ---------- */
+function parseIGC(txt){
+ let date=null; const fx=[];
+ for(const line of txt.split(/\r?\n/)){
+  if(line.startsWith('HFDTE')){const m=line.match(/(\d{2})(\d{2})(\d{2})/);if(m)date='20'+m[3]+'-'+m[2]+'-'+m[1]}
+  else if(line[0]==='B'&&line.length>=35){
+   const t=+line.slice(1,3)*3600+ +line.slice(3,5)*60+ +line.slice(5,7);
+   let lat=+line.slice(7,9)+ +line.slice(9,14)/60000; if(line[14]==='S')lat=-lat;
+   let lon=+line.slice(15,18)+ +line.slice(18,23)/60000; if(line[23]==='W')lon=-lon;
+   const pa=+line.slice(25,30), ga=+line.slice(30,35), alt=ga>0?ga:pa;
+   if(isFinite(t)&&isFinite(lat)&&isFinite(lon)&&isFinite(alt)&&lat) fx.push({t,lat,lon,alt});
+  }}
+ for(let i=1;i<fx.length;i++) if(fx[i].t<fx[i-1].t-43200) for(let k=i;k<fx.length;k++) fx[k].t+=86400;
+ return {date,fx};
+}
+const bear=(a,b)=>{const r=Math.PI/180,d=(b.lon-a.lon)*r,p=a.lat*r,q=b.lat*r;return (Math.atan2(Math.sin(d)*Math.cos(q),Math.cos(p)*Math.sin(q)-Math.sin(p)*Math.cos(q)*Math.cos(d))/r+360)%360};
+function analyzeFlight(fx){
+ if(fx.length<60) return null;
+ const sp=i=>{const a=fx[Math.max(0,i-5)],b=fx[Math.min(fx.length-1,i+5)];return b.t>a.t?distKm(a,b)*3600/(b.t-a.t):0};
+ let s=0,e=fx.length-1; while(s<fx.length-1&&sp(s)<12)s++; while(e>s&&sp(e)<12)e--;
+ const f=fx.slice(s,e+1); if(f.length<30) return null;
+ const P=[];for(const x of f) if(!P.length||x.t-P.at(-1).t>=5) P.push(x);
+ const raw=[];let i=0;
+ while(i+6<P.length){let j=i+1,prev=null,signed=0,abs=0,path=0,found=null;
+  while(j<P.length&&P[j].t-P[i].t<=120){const a=P[j-1],b=P[j],dt=b.t-a.t,d=distKm(a,b);
+   if(dt>15||d<0.015||d*3600/dt<12)break;
+   const hd=bear(a,b);if(prev!=null){const c=((hd-prev+540)%360)-180;signed+=c;abs+=Math.abs(c)}prev=hd;path+=d;
+   const dur=b.t-P[i].t,gain=b.alt-P[i].alt;
+   if(dur>=40&&gain>=20&&gain/dur>=.35&&Math.abs(signed)>=300&&Math.abs(signed)>=abs*.75&&distKm(P[i],b)<=path*.65) found={a:i,b:j,rot:signed};
+   j++}
+  if(found){raw.push(found);i=found.b}else i++}
+ const M=[];for(const x of raw){const l=M.at(-1);if(l&&P[x.a].t-P[l.b].t<=30&&Math.sign(x.rot)===Math.sign(l.rot)){l.b=x.b;l.rot+=x.rot}else M.push({...x})}
+ const rate=(p,q)=>(q.alt-p.alt)/Math.max(1,q.t-p.t);
+ const thermals=M.map(x=>{const pts=P.slice(x.a,x.b+1),dur=pts.at(-1).t-pts[0].t,gain=pts.at(-1).alt-pts[0].alt;
+  let acc=0,last=pts[0].t,prev=null;const circ=[];
+  for(let k=1;k<pts.length;k++){const hd=bear(pts[k-1],pts[k]);if(prev!=null){acc+=((hd-prev+540)%360)-180;if(Math.abs(acc)>=360){circ.push(pts[k].t-last);last=pts[k].t;acc-=Math.sign(acc)*360}}prev=hd}
+  const half=Math.floor(pts.length/2), lm=pts.filter(p=>p.t>=pts.at(-1).t-60);
+  return {a:x.a,b:x.b,t0:pts[0].t,t1:pts.at(-1).t,a0:pts[0].alt,a1:pts.at(-1).alt,dur,gain,climb:gain/Math.max(1,dur),dir:x.rot>0?'R':'L',circ,
+   first:rate(pts[0],pts[half]),second:rate(pts[half],pts.at(-1)),end:lm.length>1?rate(lm[0],lm.at(-1)):null,
+   lat:pts.reduce((s,p)=>s+p.lat,0)/pts.length,lon:pts.reduce((s,p)=>s+p.lon,0)/pts.length}});
+ const glides=[];let from=0;
+ for(const t of [...thermals,{a:P.length-1,b:P.length-1}]){const a=P[from],b=P[t.a];
+  if(b.t-a.t>=60){let path=0;for(let k=from+1;k<=t.a;k++)path+=distKm(P[k-1],P[k]);const d=distKm(a,b),loss=a.alt-b.alt;
+   glides.push({t0:a.t,t1:b.t,d,loss,ratio:loss>20?d*1000/loss:null,speed:d*3600/(b.t-a.t),straight:path>0?d/path:0})}
+  from=t.b}
+ const start=f[0],land=f.at(-1);let path=0;for(let k=1;k<P.length;k++)path+=distKm(P[k-1],P[k]);
+ return {P,thermals,glides,start,land,dur:land.t-start.t,maxAlt:Math.max(...f.map(p=>p.alt)),maxD:Math.max(...P.map(p=>distKm(start,p))),path,launchAlt:start.alt,landAlt:land.alt};
+}
+function flightStats(an){
+ const T=an.thermals, band=an.landAlt+(an.maxAlt-an.landAlt)/3;
+ const steady=T.filter(t=>t.circ.length>=4).map(t=>{const c=t.circ.slice(1),m=c.reduce((s,x)=>s+x,0)/c.length;return Math.sqrt(c.reduce((s,x)=>s+(x-m)**2,0)/c.length)/m});
+ const gl=an.glides.filter(x=>x.ratio&&x.d>=.5), tdur=T.reduce((s,t)=>s+t.dur,0);
+ return {n:T.length,big:T.filter(t=>t.gain>=100).length,steadyN:steady.filter(x=>x<=.2).length,
+  coreN:T.filter(t=>t.circ.length>=3&&t.second>=t.first&&t.second>0).length,
+  L:T.filter(t=>t.dir==='L'&&t.gain>=100).length,R:T.filter(t=>t.dir==='R'&&t.gain>=100).length,
+  leaveN:T.filter(t=>t.dur>=120&&t.end!=null&&t.end>=.6*t.climb&&t.climb>0).length,
+  glideN:an.glides.filter(g=>g.d>=1&&g.straight>=.85).length,highEntries:T.slice(1).filter(t=>t.a0>band).length,
+  maxD:an.maxD,path:an.path,avgClimb:tdur?T.reduce((s,t)=>s+t.gain,0)/tdur:0,bestClimb:Math.max(0,...T.map(t=>t.climb)),
+  avgGlide:gl.length?gl.reduce((s,x)=>s+x.ratio,0)/gl.length:null,dur:an.dur,maxAlt:an.maxAlt,gainSum:T.reduce((s,t)=>s+t.gain,0)};
+}
+const PATHS=[
+ {k:'thermik',name:'Thermik',c:['#d9572b','#f2b84b'],lv:[
+  {k:'t1',t:'Gleichmäßig kreisen',goal:'Drei Bärte mit je 100 m Höhengewinn, davon einer mit gleichmäßigen Kreisen.',
+   fly:'Such dir einen ruhigen Bart. Halte Schräglage und Tempo konstant und zähl im Kopf mit, wie lange ein Kreis dauert.',
+   p:s=>(Math.min(3,s.big)/3+Math.min(1,s.steadyN))/2,txt:s=>s.big+' von 3 Bärten'+(s.steadyN?', gleichmäßige Kreise erkannt':', Kreiszeiten noch unruhig')},
+  {k:'t2',t:'Den Kern finden',goal:'In zwei Bärten steigst du in der zweiten Hälfte besser als in der ersten.',
+   fly:'Merk dir beim Kreisen, wo es am stärksten trägt, und verschieb den Kreis ein Stück dorthin. Kleine Korrekturen, eine pro Kreis.',
+   p:s=>Math.min(2,s.coreN)/2,txt:s=>s.coreN+' von 2 Bärten nachzentriert'},
+  {k:'t3',t:'Beide Richtungen',goal:'Je ein Bart mit 100 m links- und rechtsherum.',
+   fly:'Nur wenn du allein im Bart bist. In gemeinsamer Thermik gilt die Richtung dessen, der zuerst kreist.',
+   p:s=>((s.L?1:0)+(s.R?1:0))/2,txt:s=>(s.L?'links ✓':'links offen')+' · '+(s.R?'rechts ✓':'rechts offen')},
+  {k:'t4',t:'Rechtzeitig gehen',goal:'Zwei Bärte verlassen, solange es noch mit mehr als 60 % des Durchschnitts trägt.',
+   fly:'Achte darauf, wann das Steigen nachlässt. Geh, bevor der Bart stirbt, wenn Höhe und Landemöglichkeiten es erlauben.',
+   p:s=>Math.min(2,s.leaveN)/2,txt:s=>s.leaveN+' von 2 Bärten rechtzeitig verlassen'}]},
+ {k:'strecke',name:'Strecke',c:['#1a74d2','#4fc3c7'],lv:[
+  {k:'s1',t:'Gleitphasen',goal:'Zwei gerade Gleitphasen von mindestens 1 km.',
+   fly:'Such dir einen Punkt am Horizont und flieg ihn ruhig an. Beobachte, wie viel Höhe dich der Kilometer kostet.',
+   p:s=>Math.min(2,s.glideN)/2,txt:s=>s.glideN+' von 2 Gleitphasen'},
+  {k:'s2',t:'Im Höhenband bleiben',goal:'Zweimal den nächsten Bart nehmen, bevor du ins untere Drittel deiner Höhe fällst.',
+   fly:'Teil deine Höhe in Gedanken in drei Stockwerke. Im unteren Stockwerk geht es nur noch um den nächsten sicheren Bart oder den Landeplatz.',
+   p:s=>Math.min(2,s.highEntries)/2,txt:s=>s.highEntries+' von 2 Einstiegen weit oben'},
+  {k:'s3',t:'Eine Linie fliegen',goal:'5 km vom Startplatz weg.',
+   fly:'Plane am Boden eine Linie mit Landemöglichkeiten. Flieg sie nur so weit, wie Höhe und Gelände es sicher zulassen.',
+   p:s=>Math.min(5,s.maxD)/5,txt:s=>'bisher '+s.maxD.toFixed(1)+' von 5 km'},
+  {k:'s4',t:'Die ersten 10 km',goal:'10 km vom Startplatz weg.',
+   fly:'Besprich die Strecke vorher mit jemandem, der sie kennt. Luftraum, Landeplätze und Rückweg stehen vor dem Abflug fest.',
+   p:s=>Math.min(10,s.maxD)/10,txt:s=>'bisher '+s.maxD.toFixed(1)+' von 10 km'}]}];
+function trainState(){ // pro Weg: erledigte Stufen der Reihe nach, beste Annäherung an die aktuelle
+ const F=S.flights||[];
+ return PATHS.map(pa=>{let cur=0;const done=[];
+  for(const lv of pa.lv){const hit=F.find(f=>lv.p(f.st)>=1);if(hit&&cur===done.length){done.push({k:lv.k,day:hit.date});cur++}}
+  const lv=pa.lv[cur]; let best=null;
+  if(lv) for(const f of F){const p=lv.p(f.st);if(!best||p>best.p)best={p,f}}
+  return {pa,cur,done,lv,best}});
+}
+function trackSVG(an,w,h,thin){
+ const P=an.P, la0=P[0].lat, c=Math.cos(la0*Math.PI/180);
+ const xy=p=>[(p.lon-P[0].lon)*c*111,-(p.lat-la0)*111];
+ const pts=P.map(xy), xs=pts.map(p=>p[0]), ys=pts.map(p=>p[1]);
+ const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys), pad=thin?4:18;
+ const k=Math.min((w-2*pad)/Math.max(.2,x1-x0),(h-2*pad)/Math.max(.2,y1-y0));
+ const ox=(w-(x1-x0)*k)/2, oy=(h-(y1-y0)*k)/2, X=p=>[(ox+(p[0]-x0)*k).toFixed(1),(oy+(p[1]-y0)*k).toFixed(1)];
+ const col=v=>v>=1.5?'#ffe066':v>=.5?'#a8f0a0':v>-1?'#ffffff':'#9fd0ff';
+ let s='<svg viewBox="0 0 '+w+' '+h+'" width="100%" aria-label="Flugspur">',seg='',cur=null;
+ for(let i=1;i<P.length;i++){const v=(P[i].alt-P[Math.max(0,i-4)].alt)/Math.max(1,P[i].t-P[Math.max(0,i-4)].t),cc=col(v),[a,b]=X(pts[i-1]),[x,y]=X(pts[i]);
+  if(cc!==cur){if(seg)s+=seg+'" stroke="'+cur+'"/>';seg='<polyline fill="none" stroke-width="'+(thin?1.5:2.4)+'" stroke-linejoin="round" stroke-linecap="round" points="'+a+','+b+' '+x+','+y;cur=cc}else seg+=' '+x+','+y}
+ if(seg)s+=seg+'" stroke="'+cur+'"/>';
+ if(!thin){for(const t of an.thermals){const [x,y]=X(xy(t));s+='<circle cx="'+x+'" cy="'+y+'" r="'+Math.max(5,Math.min(18,t.gain/40)).toFixed(0)+'" fill="#ffe066" fill-opacity=".25" stroke="#ffe066" stroke-width="1.5"/>'}
+  const [sx,sy]=X(pts[0]),[lx,ly]=X(pts.at(-1));
+  s+='<path d="M'+sx+' '+(sy-8)+'l7 12h-14z" fill="#fff"/><circle cx="'+lx+'" cy="'+ly+'" r="6" fill="#fff" stroke="#14263a" stroke-width="2"/>';
+  s+='<text x="'+(w-14)+'" y="22" fill="#fff" font-size="13" font-weight="800" text-anchor="middle">N</text><path d="M'+(w-14)+' 26l-5 12h10z" fill="#fff"/>';
+  const km=x1-x0>8?5:x1-x0>3?2:1;s+='<line x1="14" y1="'+(h-12)+'" x2="'+(14+km*k).toFixed(0)+'" y2="'+(h-12)+'" stroke="#fff" stroke-width="3"/><text x="14" y="'+(h-18)+'" fill="#fff" font-size="11">'+km+' km</text>'}
+ return s+'</svg>';
+}
+function profileSVG(an,fc){
+ const P=an.P,w=360,h=170,t0=P[0].t,t1=P.at(-1).t;
+ const hi=Math.max(an.maxAlt,fc?.top||0,fc?.base||0)+100, lo=Math.min(...P.map(p=>p.alt))-100;
+ const X=t=>((t-t0)/(t1-t0)*w).toFixed(1), Y=a=>(h-(a-lo)/(hi-lo)*h).toFixed(1);
+ let s='<svg viewBox="0 0 '+w+' '+(h+16)+'" width="100%" aria-label="Höhenprofil">';
+ for(const t of an.thermals) s+='<rect x="'+X(t.t0)+'" y="0" width="'+Math.max(1,X(t.t1)-X(t.t0))+'" height="'+h+'" fill="#ffe066" opacity=".22"/>';
+ s+='<path d="M0 '+h+' L'+P.map(p=>X(p.t)+' '+Y(p.alt)).join(' L')+' L'+w+' '+h+'Z" fill="rgba(255,255,255,.25)" stroke="#fff" stroke-width="2"/>';
+ const line=(a,txt)=>'<line x1="0" x2="'+w+'" y1="'+Y(a)+'" y2="'+Y(a)+'" stroke="#ffe066" stroke-width="2" stroke-dasharray="6 5"/><text x="4" y="'+(Y(a)-5)+'" fill="#ffe066" font-size="12" font-weight="700">'+txt+'</text>';
+ if(fc?.top) s+=line(fc.cu?fc.base:fc.top,(fc.cu?'Vorhergesagte Basis ':'Vorhergesagte Thermik bis ')+fmtM(fc.cu?fc.base:fc.top));
+ s+='<text x="'+(w-4)+'" y="14" fill="#fff" font-size="12" text-anchor="end">'+fmtM(an.maxAlt)+' max</text>';
+ const hh=t=>pad(Math.floor((t/3600)%24))+':'+pad(Math.floor(t%3600/60));
+ s+='<text x="0" y="'+(h+14)+'" fill="#fff" font-size="11">'+hh(t0)+'</text><text x="'+w+'" y="'+(h+14)+'" fill="#fff" font-size="11" text-anchor="end">'+hh(t1)+'</text>';
+ return s+'</svg>';
+}
+const FDB={p:null,open(){return this.p||(this.p=new Promise((res,rej)=>{const r=indexedDB.open('flugplan-flights',1);r.onupgradeneeded=()=>r.result.createObjectStore('igc');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))},
+ async get(k){const db=await this.open();return new Promise(res=>{const q=db.transaction('igc').objectStore('igc').get(k);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)})},
+ async put(k,v){const db=await this.open();return new Promise((res,rej)=>{const t=db.transaction('igc','readwrite');t.objectStore('igc').put(v,k);t.oncomplete=res;t.onerror=()=>rej(t.error)})}};
+function siteNameAt(p){const all=[...SEED,...(S.sites||[])];let b=null;for(const s of all){const d=distKm(s,p);if(d<3&&(!b||d<b.d))b={n:s.name,d}}return b?b.n:'Start auf '+fmtA(p.alt)}
+async function forecastFor(date,p){ // historische ICON-D2-Vorhersage für den Flugtag
+ const u='https://historical-forecast-api.open-meteo.com/v1/forecast?latitude='+p.lat.toFixed(3)+'&longitude='+p.lon.toFixed(3)+'&hourly='+HOURLY.join(',')+'&models=icon_seamless&timezone=Europe%2FBerlin&start_date='+date+'&end_date='+date;
+ const pt=norm((await omGet(u))[0]), h=at(pt,date,13)||pt.hours[13]; const th=h&&thermal(h,pt.z0);
+ return th?{top:th.top,base:th.base,cu:th.cu,w7:lvl(h,700)?.ws??null}:null;
+}
+async function importIGC(files){
+ S.flights=S.flights||[]; let added=0,last=null;
+ for(const file of files){try{const txt=await file.text(), {date,fx}=parseIGC(txt), an=analyzeFlight(fx);
+  if(!an||!date) continue; const id=date+'-'+an.start.t; if(S.flights.some(f=>f.id===id)){last=id;continue}
+  await FDB.put(id,txt);
+  const rec={id,date,site:siteNameAt(an.start),st:flightStats(an),lat:an.start.lat,lon:an.start.lon,note:''};
+  try{rec.fc=await forecastFor(date,an.start)}catch(x){}
+  S.flights.push(rec);added++;last=id}catch(x){}}
+ S.flights.sort((a,b)=>b.id.localeCompare(a.id));save();
+ return {added,last};
+}
+let curFlight=null, curAn=null;
+const hm=s=>s>=3600?Math.floor(s/3600)+' h '+pad(Math.floor(s%3600/60))+' min':Math.max(1,Math.round(s/60))+' min';
+function vTraining(){
+ const F=S.flights||[], TS=trainState(), hrs=F.reduce((s,f)=>s+f.st.dur,0)/3600;
+ let h='<div class="story"><section class="ch" style="--c1:#3b1f5e;--c2:#d9572b;min-height:auto;padding-bottom:34px"><div class="kick">Training</div><h1>'+(F.length?'Flug für Flug besser':'Deine Flüge erzählen mehr, als du denkst')+'</h1>'+
+  '<p>'+(F.length?'Jeder Flug zeigt, wo du gerade stehst. Die nächste Stufe wartet schon.':'Lade einen IGC-Flug hoch. Die App findet deine Bärte, Gleitphasen und Kreise und macht daraus deine Geschichte.')+'</p>'+
+  (F.length?'<div class="chips"><span class="chip">'+F.length+(F.length===1?' Flug':' Flüge')+'</span><span class="chip">'+hrs.toFixed(1).replace('.',',')+' h in der Luft</span><span class="chip">bestes Steigen '+Math.max(...F.map(f=>f.st.bestClimb)).toFixed(1).replace('.',',')+' m/s</span></div>':'')+
+  '<p style="margin-top:14px"><label class="cta">＋ IGC-Flug hinzufügen<input type="file" id="igc" multiple hidden></label></p><p class="small" style="opacity:.85">Die Datei bekommst du aus deinem Vario, aus XCTrack oder von XContest. Sie bleibt in diesem Browser.</p></section>';
+ for(const t of TS){const [c1,c2]=t.pa.c;
+  h+='<section class="ch" style="--c1:'+c1+';--c2:'+c2+';min-height:auto"><div class="kick">Weg '+esc(t.pa.name)+'</div>';
+  h+='<div class="route">'+t.pa.lv.map((lv,i)=>'<div class="stop'+(i<t.cur?' done':i===t.cur?' now':'')+'"><b>'+(i<t.cur?'✓':i+1)+'</b><span>'+esc(lv.t)+'</span></div>').join('<i></i>')+'</div>';
+  if(t.lv){const p=t.best?Math.round(t.best.p*100):0;
+   h+='<h2>Stufe '+(t.cur+1)+': '+esc(t.lv.t)+'</h2><p>'+esc(t.lv.goal)+'</p><div class="panel"><div class="kick" style="opacity:.9">Im nächsten Flug</div><p style="margin:.3em 0 0">'+esc(t.lv.fly)+'</p></div>'+
+    (t.best?'<div class="meter"><i style="width:'+p+'%"></i></div><p class="small">Bester Flug bisher: '+esc(t.lv.txt(t.best.f.st))+'</p>':'<p class="small">Noch kein Flug dazu. Dein erster IGC-Flug zeigt, wo du stehst.</p>');
+  } else h+='<h2>Weg geschafft 🎉</h2><p>Alle vier Stufen sind erledigt. Zeit für neue Ziele: sag Bescheid, dann bauen wir die nächste Etappe.</p>';
+  h+='</section>'}
+ h+='</div>';
+ if(F.length){h+='<h2 style="margin:22px 0 4px">Deine Flüge</h2>';
+  for(const f of F) h+='<button class="fcard" data-flight="'+f.id+'"><div class="fthumb" data-thumb="'+f.id+'"></div><div><b>'+esc(f.site)+'</b><br><span class="mute">'+new Date(f.date+'T12:00').toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short',year:'numeric'})+' · '+hm(f.st.dur)+'</span><br><span class="small">'+f.st.n+' Bärte · '+f.st.maxD.toFixed(1).replace('.',',')+' km weit · '+fmtA(f.st.maxAlt)+'</span></div></button>'}
+ h+='<p class="mute" style="margin:18px 0">Die Aufgaben sind Beobachtungsanregungen für Flüge, die du ohnehin machst. Sicherheit, Luftraum und Ausweichregeln gehen immer vor.</p>';
+ return h;
+}
+async function fillThumbs(){for(const el of document.querySelectorAll('[data-thumb]')){const txt=await FDB.get(el.dataset.thumb);if(!txt)continue;const an=analyzeFlight(parseIGC(txt).fx);if(an)el.innerHTML=trackSVG(an,80,80,true)}}
+async function openFlight(id){curFlight=(S.flights||[]).find(f=>f.id===id);const txt=await FDB.get(id);curAn=txt?analyzeFlight(parseIGC(txt).fx):null;show('flug');scrollTo(0,0)}
+function vFlug(){
+ const f=curFlight, an=curAn; if(!f||!an) return '<p style="margin-top:40px"><button class="btn" data-v="training">← Training</button> Flug nicht gefunden.</p>';
+ const st=f.st, T=an.thermals, best=T.slice().sort((a,b)=>b.climb-a.climb)[0], fc=f.fc;
+ const dstr=new Date(f.date+'T12:00').toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
+ let h='<div class="prog" aria-hidden="true">'+'<i></i>'.repeat(5)+'</div><div class="story">';
+ h+='<section class="ch" style="--c1:#0f3b63;--c2:#2f8f9d"><button class="linkbtn back" data-v="training">← Training</button><div class="kick">'+esc(dstr)+'</div><h1>'+esc(f.site)+', '+hm(st.dur)+'</h1>'+
+  '<div class="reveal-in">'+trackSVG(an,360,300)+'</div><div class="chips"><span class="chip">'+st.n+' Bärte</span><span class="chip">'+fmtA(st.maxAlt)+' max</span><span class="chip">'+st.maxD.toFixed(1).replace('.',',')+' km vom Start</span></div>'+
+  '<p class="small" style="opacity:.85">Gelb: Steigen ab 1,5 m/s · Grün: Steigen · Blau: Sinken · Kreise: deine Bärte</p><div class="next">Was der Tag versprochen hat ↓</div></section>';
+ // Vorhersage
+ const reach=fc?(fc.cu?fc.base:fc.top):null, diff=reach?st.maxAlt-reach:null;
+ h+='<section class="ch" style="--c1:#2c3e7a;--c2:#7a5fc4"><div class="kick">Kapitel 1 · Vorhersage und Wirklichkeit</div><h2>'+(reach?(Math.abs(diff)<150?'Du warst genau da, wo das Modell die Grenze sah':diff>0?'Du bist '+r50(diff)+' m über die Vorhersage gestiegen':'Die Vorhersage versprach '+r50(-diff)+' m mehr'):'Dein Höhenprofil')+'</h2>'+
+  '<div class="reveal-in">'+profileSVG(an,fc)+'</div><p>'+(reach?'ICON-D2 rechnete für 13 Uhr mit '+(fc.cu?'Quellwolken und einer Basis um ':'Thermik ohne Wolken bis etwa ')+fmtM(reach)+'. Du hast '+fmtM(st.maxAlt)+' erreicht. '+(diff>150?'Vielleicht war die Luft trockener oder wärmer als gerechnet, oder du hast den Tag besser genutzt als die Mittagswerte zeigen.':diff<-150?'Oft fehlt der Hang, der Zeitpunkt oder der Mut für den letzten Bart. Was davon war es heute?':'Gut zu wissen: An diesem Startplatz passte das Modell.'):'Für diesen Tag konnte die App keine Vorhersage laden.')+'</p><div class="next">Deine Bärte ↓</div></section>';
+ // Thermik
+ const Lr=T.filter(t=>t.dir==='L').length, Rr=T.length-Lr;
+ h+='<section class="ch" style="--c1:#d9572b;--c2:#f2b84b"><div class="kick">Kapitel 2 · Thermik</div>';
+ if(best){h+='<h2>Dein bester Bart: '+best.climb.toFixed(1).replace('.',',')+' m/s</h2><p>'+r0(best.gain)+' m in '+hm(best.dur)+', '+(best.dir==='L'?'linksherum':'rechtsherum')+'. '+(best.second>=best.first?'In der zweiten Hälfte bist du besser gestiegen: Du hast nachzentriert.':'Am Anfang trug es besser als am Ende. Hast du den Kern verloren, oder hat der Bart nachgelassen?')+'</p>'+
+  '<div class="panel reveal-in"><p style="margin:0">'+T.length+' Bärte, im Schnitt '+st.avgClimb.toFixed(1).replace('.',',')+' m/s. '+Lr+' links, '+Rr+' rechts. '+(st.steadyN?(st.steadyN===1?'Ein Bart':st.steadyN+' Bärte')+' mit sehr gleichmäßigen Kreisen.':'Deine Kreiszeiten schwankten noch deutlich.')+'</p></div>';}
+ else h+='<h2>Heute ohne erkannte Bärte</h2><p>Ein Gleitflug oder Soaring am Hang. Auch das zählt: Wie viel Höhe hat dich der Weg zum Landeplatz gekostet?</p>';
+ h+='<div class="next">Deine Strecke ↓</div></section>';
+ // Strecke
+ const gl=an.glides.filter(g=>g.ratio&&g.d>=.5), bg=gl.slice().sort((a,b)=>b.d-a.d)[0];
+ h+='<section class="ch" style="--c1:#1a74d2;--c2:#4fc3c7"><div class="kick">Kapitel 3 · Strecke</div><h2>'+(st.maxD>=1?st.maxD.toFixed(1).replace('.',',')+' km weit, '+st.path.toFixed(0)+' km geflogen':'Rund um den Hausberg')+'</h2>'+
+  (bg?'<p>Deine längste Gleitphase: '+bg.d.toFixed(1).replace('.',',')+' km mit '+r0(bg.speed)+' km/h und einer Gleitzahl von etwa '+bg.ratio.toFixed(1).replace('.',',')+'.</p>':'<p>Keine längere Gleitphase erkannt.</p>')+
+  '<div class="panel reveal-in"><p style="margin:0">'+(st.avgGlide?'Im Schnitt hast du mit '+st.avgGlide.toFixed(1).replace('.',',')+' geglitten. ':'')+(st.n>1?st.highEntries+' von '+(st.n-1)+' Bärten hast du im oberen Teil deiner Höhe angenommen.':'')+'</p></div><div class="next">Was das für dein Training heißt ↓</div></section>';
+ // Training
+ h+='<section class="ch" style="--c1:#3b1f5e;--c2:#a63e8c"><div class="kick">Kapitel 4 · Dein Training</div><h2>Was dieser Flug zeigt</h2>';
+ for(const t of trainState()){const lv=t.lv;const doneHere=t.done.filter(d=>d.day===f.date);
+  for(const d of doneHere) h+='<div class="panel" style="background:rgba(255,255,255,.95);color:#1d2833"><b>🎉 Geschafft: '+esc(t.pa.lv.find(x=>x.k===d.k).t)+'</b><br><span class="small">Weg '+esc(t.pa.name)+'</span></div>';
+  if(lv) h+='<div class="panel"><div class="kick">'+esc(t.pa.name)+' · Stufe '+(t.cur+1)+'</div><b>'+esc(lv.t)+'</b><div class="meter"><i style="width:'+Math.round(lv.p(st)*100)+'%"></i></div><span class="small">In diesem Flug: '+esc(lv.txt(st))+'</span></div>'}
+ h+='<label for="fnote" style="color:#fff">Was hast du im Flug gespürt?</label><textarea id="fnote" rows="2" placeholder="Ein Satz, solange die Erinnerung frisch ist">'+esc(f.note||'')+'</textarea><p><button class="cta" data-act="fnote">Speichern</button></p>'+
+  '<p class="small" style="opacity:.8">Erkannt aus GPS-Daten. Das ersetzt nicht den Blick deines Fluglehrers.</p></section></div>';
+ return h;
+}
+
 /* ---------- Ereignisse ---------- */
 const num=id=>+String($(id).value).replace(',','.');
 document.addEventListener('click',e=>{
  const b=e.target.closest('button'); if(!b) return;
  const R=rec(), y=scrollY;
  if(b.dataset.v){show(b.dataset.v);scrollTo(0,0);return}
+ if(b.dataset.flight){openFlight(b.dataset.flight);return}
  if(b.dataset.guess){R.guess=b.dataset.guess;save();show('heute');return}
  if(b.dataset.seen){R.seen=b.dataset.seen;try{R.model=resolveText(R.topic,signals(dayKey()))}catch(x){}S.history=S.history.filter(x=>x.day!==dayKey());S.history.push({day:dayKey(),topic:R.topic});save();show('heute');return}
  if(b.dataset.topic){if(R.found?.length) return;R.topic=b.dataset.topic;R.guess=null;R.peek=false;save();show('heute');scrollTo(0,0);return}
@@ -754,6 +974,7 @@ document.addEventListener('click',e=>{
  if(b.dataset.fday){fday=+b.dataset.fday;show('fliegen');return}
  const a=b.dataset.act;
  if(a==='reload') load();
+ if(a==='fnote'&&curFlight){curFlight.note=$('#fnote').value.trim();save();b.textContent='Gespeichert ✓'}
  if(a==='peek'){R.peek=true;save();show('heute');scrollTo(0,y)}
  if(a==='note'){R.note=$('#note').value.trim();save();show('journal');scrollTo(0,0)}
  if(a==='export'){const blob=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const u=URL.createObjectURL(blob);const l=document.createElement('a');l.href=u;l.download='flugplan-sicherung-'+dayKey()+'.json';l.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
@@ -767,6 +988,7 @@ document.addEventListener('click',e=>{
   save();load();show('heute');scrollTo(0,0)}
 });
 document.addEventListener('change',async e=>{
+ if(e.target.id==='igc'&&e.target.files.length){const lab=e.target.closest('label');if(lab)lab.firstChild.textContent='Flug wird gelesen … ';const r=await importIGC([...e.target.files]);if(r.last)openFlight(r.last);else{alert('In der Datei wurde kein Flug erkannt. Ist es eine IGC-Datei?');show('training')}}
  if(e.target.id==='snap'&&e.target.files[0]){const y=scrollY;try{const b=await shrink(e.target.files[0]);const k=dayKey();const ph=await PDB.get(k);ph.push({t:Date.now(),b});await PDB.put(k,ph.slice(-6));show('heute');scrollTo(0,y)}catch(x){alert('Foto konnte nicht gespeichert werden.')}}
  if(e.target.id==='imp'&&e.target.files[0]){try{const j=JSON.parse(await e.target.files[0].text());if(j&&j.days){S=Object.assign(structuredClone(defaults),j);save();show('journal')}}catch(x){alert('Diese Datei ist keine Flugplan-Sicherung.')}}
 });
