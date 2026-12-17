@@ -33,6 +33,7 @@ def km(a, b):
     x = math.sin(dl / 2) ** 2 + math.cos(math.radians(a[0])) * math.cos(math.radians(b[0])) * math.sin(dn / 2) ** 2
     return 2 * 6371 * math.asin(math.sqrt(x))
 GENERIC = re.compile(r'^(start|startplatz|startmöglichkeit|startgelände|takeoff|take-off|launch)?( ?\(.*\))?( ?\d+)?$', re.I)
+DIRNAME = re.compile(r'^(haupt|nord|süd|sued|ost|west|n|s|o|w|e|no|nw|so|sw|ne|se|oberer|unterer|obere|untere)?[- ]?(start|startplatz|startrampe|rampe|startplatte|takeoff)[- ]?(nord|süd|sued|ost|west|n|s|o|w|e|no|nw|so|sw|ne|se|oben|unten|haupt)?[- ]?\d*$', re.I)
 KOMPASS = ['N','NNO','NO','ONO','O','OSO','SO','SSO','S','SSW','SW','WSW','W','WNW','NW','NNW']
 sites = []
 for ep in ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter']:
@@ -50,7 +51,10 @@ for ep in ['https://overpass-api.de/api/interpreter', 'https://overpass.private.
         dirs = parse(t.get('free_flying:site_orientation') or t.get('direction') or '')
         ele = t.get('ele', '').replace(',', '.').split(' ')[0]
         name = (t.get('name') or '').strip()
-        if GENERIC.match(name):
+        near = min(((km((lat, lon), (pl, pn)), pname) for pl, pn, pname in peaks), default=(99, None))
+        if name and not GENERIC.match(name) and near[0] <= 3 and DIRNAME.match(name) and near[1].lower() not in name.lower():
+            name = near[1] + ', ' + name
+        elif GENERIC.match(name):
             near = min(((km((lat, lon), (pl, pn)), pname) for pl, pn, pname in peaks), default=(99, None))
             if near[0] <= 3: name = 'Startplatz am ' + near[1]
             elif re.fullmatch(r'\d+(\.\d+)?', ele): name = f'Startplatz auf {round(float(ele))} m'
