@@ -544,7 +544,7 @@ function vFliegen(){
    '<div class="small">'+(r.win?'Passendes Fenster '+r.win.a+'–'+(r.win.e+1)+' Uhr':r.win1?'Mit Einschränkungen '+r.win1.a+'–'+(r.win1.e+1)+' Uhr':'Kein Fenster')+'</div></summary>'+
    '<div class="scroll"><table class="small" style="border-collapse:collapse;width:100%;margin-top:8px"><tr class="mute"><td>Uhr</td><td>Start</td><td>Ausrichtung</td><td>3.000 m</td><td>Thermik bis</td><td>Hinweis</td></tr>'+
    r.hrs.filter(x=>x.s>=0).map(x=>'<tr style="border-top:1px solid var(--line);vertical-align:top"><td>'+x.hr+'</td><td class="nw">'+r0(x.w.ws)+' '+compass(x.w.wd)+'</td><td>'+esc(x.fit.txt)+'</td><td class="nw">'+(x.w7?r0(x.w7.ws)+' '+compass(x.w7.wd):'–')+'</td><td class="nw">'+(x.th?r100(x.th.ceiling).toLocaleString('de-DE'):'–')+'</td><td>'+esc(x.why.join(', ')||'–')+'</td></tr>').join('')+'</table></div>'+
-   '<p><a href="https://www.burnair.cloud/" target="_blank" rel="noopener">In burnair vergleichen</a> · <a href="https://www.google.com/maps?q='+r.site.lat+','+r.site.lon+'" target="_blank" rel="noopener">Karte</a></p></details>'};
+   '<p class="small" style="margin-bottom:4px"><b>Gegenprobe:</b> Was sagen die anderen zu '+esc(r.site.name)+'? Erst selbst einschätzen, dann nachsehen.</p><p><a href="https://www.burnair.cloud/" target="_blank" rel="noopener">burnair</a> · <a href="https://bestair.ai/de/" target="_blank" rel="noopener">BestAir</a> · <a href="https://www.google.com/maps?q='+r.site.lat+','+r.site.lon+'" target="_blank" rel="noopener">Karte</a></p></details>'};
  const known=res.filter(r=>r.known), unknown=res.filter(r=>!r.known);
  h+=known.map((r,i)=>card(r,false)).join('');
  if(unknown.length) h+='<details class="card"><summary><b>Ohne bekannte Startrichtung ('+unknown.length+')</b></summary><p class="mute">Diese Startplätze kann die App nicht mit dem Wind abgleichen und schlägt sie deshalb nicht vor.</p>'+unknown.map(r=>card(r,false)).join('')+'</details>';
@@ -569,8 +569,8 @@ function vMehr(){
   '<div class="card"><h3>Dein Tal für den Talwind</h3><label for="vn">Name</label><input id="vn" value="'+esc(V.name)+'"><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px"><div><label for="vla">Breite</label><input id="vla" inputmode="decimal" value="'+V.lat+'"></div><div><label for="vlo">Länge</label><input id="vlo" inputmode="decimal" value="'+V.lon+'"></div><div><label for="vup">Talwind aus (°)</label><input id="vup" type="number" value="'+V.up+'"></div></div><p class="mute">Talwind aus: Richtung, aus der der Wind tagsüber taleinwärts kommt. Im Inntal bei Oberaudorf etwa 20° (Nordnordost).</p></div>'+
   '<div class="card"><h3>Deine Grenzwerte</h3>'+[['launchWind','Startwind (km/h)'],['upperWind','Wind auf 3.000 m (km/h)'],['leeUpper','Lee: Wind von hinten über dem Grat (km/h)'],['gustSpread','Böenabstand (km/h)'],['foehnHpa','Föhn Bozen–Innsbruck (hPa)'],['cloudLow','Tiefe Wolken (%)']].map(([k,t])=>'<label for="l_'+k+'">'+t+'</label><input id="l_'+k+'" type="number" value="'+L[k]+'">').join('')+'</div>'+
   '<p><button class="btn" data-act="saveset">Speichern und neu laden</button></p>'+
-  '<div class="card small"><h3>Woher die Daten kommen</h3><p>Wetter: Modell ICON des DWD über <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0). Startplätze: <a href="https://www.paraglidingearth.com/" target="_blank" rel="noopener">Paragliding Earth</a> (CC BY-SA). Text: Deutscher Wetterdienst. Ländergrenzen: Natural Earth.</p>'+
-  '<p>Startplätze: '+(S.sitesAt?esc(S.sites.length+' aus Paragliding Earth, Stand '+S.sitesAt):'nur Hochries und Kössen (Umkreissuche nicht erreichbar)')+'</p></div>';
+  '<div class="card small"><h3>Woher die Daten kommen</h3><p>Wetter: Modell ICON des DWD über <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0). Startplätze: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL). Text: Deutscher Wetterdienst. Ländergrenzen: Natural Earth.</p>'+
+  '<p>Startplätze: '+(S.sitesAt?esc(S.sites.length+' im Umkreis aus OpenStreetMap, Stand '+S.sitesAt):'nur Hochries und Kössen (Umkreissuche nicht erreichbar)')+'</p></div>';
 }
 
 /* ---------- Ereignisse ---------- */
@@ -608,7 +608,7 @@ async function load(){
   let sites=SEED.map(s=>({...s,km:distKm(S.home,s)}));
   if(!DEMO){
    if(!S.sites||S.sitesAt!==dayKey()){try{S.sites=await fetchSites(S.home,S.radius);S.sitesAt=dayKey();save()}catch(x){S.sites=null}}
-   if(S.sites?.length){const near=S.sites.filter(p=>!sites.some(s=>distKm(s,p)<1.5)).sort((a,b)=>a.km-b.km).slice(0,13);sites=[...sites,...near]}
+   if(S.sites?.length){const rest=S.sites.filter(p=>!sites.some(s=>distKm(s,p)<1.5)).sort((a,b)=>a.km-b.km);const near=[...rest.filter(p=>p.dirs?.length).slice(0,11),...rest.filter(p=>!p.dirs?.length).slice(0,3)];sites=[...sites,...near]}
   }
   const pts=DEMO?demoData():await fetchForecast([S.home,BOZEN,INNSBRUCK,S.valley,...sites]);
   sites.forEach((s,i)=>{if(s.alt==null) s.alt=pts[NSITE+i]?.z0});
