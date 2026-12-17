@@ -97,7 +97,7 @@ const vmean=a=>{let u=0,v=0;for(const x of a){u+=x.ws*Math.sin(x.wd*Math.PI/180)
 
 const defaults={home:{name:'München',lat:48.137,lon:11.575},homeSet:false,radius:50,
  valley:{name:'Inntal bei Oberaudorf',lat:47.648,lon:12.172,up:20},
- lim:{launchWind:25,upperWind:30,gustSpread:14,foehnHpa:4,calmLaunch:12,leeUpper:15,cloudLow:90},
+ lim:{launchWind:25,upperWind:30,gustSpread:14,foehnHpa:4,calmLaunch:12,leeUpper:15,cloudLow:90},ch1:false,
  days:{},sites:null,sitesAt:null,history:[]};
 let S;
 try{S=Object.assign(structuredClone(defaults),JSON.parse(localStorage.getItem(KEY)||'{}'));S.lim=Object.assign({},defaults.lim,S.lim);S.valley=S.valley||defaults.valley}catch(e){S=structuredClone(defaults)}
@@ -122,9 +122,19 @@ const px=(lat,lon)=>[(lon-MAP.W)*MAP.c*MAP.k,(MAP.N-lat)*MAP.k];
 /* ---------- Daten laden ---------- */
 const HOURLY=['temperature_2m','dew_point_2m','cloud_cover','cloud_cover_low','cloud_cover_mid','cloud_cover_high','precipitation','cape','wind_speed_10m','wind_direction_10m','wind_gusts_10m','shortwave_radiation','is_day','pressure_msl',
  ...LEVELS.flatMap(p=>['temperature_'+p+'hPa','geopotential_height_'+p+'hPa','wind_speed_'+p+'hPa','wind_direction_'+p+'hPa'])];
-const omUrl=(pts,vars,days)=>'https://api.open-meteo.com/v1/forecast?latitude='+pts.map(p=>p.lat.toFixed(3)).join(',')+'&longitude='+pts.map(p=>p.lon.toFixed(3)).join(',')+'&hourly='+vars.join(',')+'&models=icon_seamless&timezone=Europe%2FBerlin&forecast_days='+days;
+const omUrl=(pts,vars,days,model='icon_seamless')=>'https://api.open-meteo.com/v1/forecast?latitude='+pts.map(p=>p.lat.toFixed(3)).join(',')+'&longitude='+pts.map(p=>p.lon.toFixed(3)).join(',')+'&hourly='+vars.join(',')+'&models='+model+'&timezone=Europe%2FBerlin&forecast_days='+days;
 async function omGet(u){const r=await fetch(u); if(!r.ok) throw new Error('Wetterdaten nicht erreichbar ('+r.status+')'); const j=await r.json(); return Array.isArray(j)?j:[j]}
 async function fetchForecast(points){return (await omGet(omUrl(points,HOURLY,3))).map(norm)}
+/* MeteoSchweiz ICON-CH1 (1 km): genauer für Startwind, Böen, tiefe Wolken und Niederschlag am Startplatz. Läuft rund 33 Stunden, deckt den Alpenraum ab. */
+async function addCH1(pts,sites){
+ if(!sites.length) return;
+ const j=await omGet(omUrl(sites,['wind_speed_10m','wind_direction_10m','wind_gusts_10m','cloud_cover_low','precipitation'],2,'meteoswiss_icon_ch1'));
+ j.forEach((g,i)=>{const pt=pts[NSITE+i],h=g.hourly; if(!pt||!h) return; const idx=new Map(h.time.map((t,k)=>[t,k]));
+  pt.hours.forEach(x=>{const k=idx.get(x.t); if(k==null) return; const ws=h.wind_speed_10m[k],wd=h.wind_direction_10m[k]; if(ws==null||wd==null) return;
+   x.c1={ws,wd,g:h.wind_gusts_10m[k]};
+   if(S.ch1){x.w10=ws;x.d10=wd;if(h.wind_gusts_10m[k]!=null)x.g10=h.wind_gusts_10m[k];if(h.cloud_cover_low[k]!=null)x.low=h.cloud_cover_low[k];if(h.precipitation[k]!=null)x.pr=h.precipitation[k];x.ch1=true}});
+  pt.ch1z=g.elevation});
+}
 async function fetchEurope(){
  const j=await omGet(omUrl(GRID,['pressure_msl','temperature_850hPa','wind_speed_700hPa','wind_direction_700hPa','precipitation'],2));
  return j.map((g,i)=>{const h=g.hourly;return {...GRID[i],hours:h.time.map((t,k)=>({day:t.slice(0,10),hr:+t.slice(11,13),msl:h.pressure_msl[k],t850:h.temperature_850hPa[k],ws:h.wind_speed_700hPa[k],wd:h.wind_direction_700hPa[k],pr:h.precipitation[k]}))}});
@@ -515,7 +525,7 @@ function vFliegen(){
  const day=dayKey(addDays(new Date(),fday)), dl=['heute','morgen','übermorgen'][fday], fd=foehnDiff(day,[11,14]);
  const res=D.sites.map((site,i)=>{const pt=D.pts[NSITE+i]; if(!pt) return null;
   const z0=site.alt??pt.z0, hrs=[];
-  for(let hr=8;hr<=19;hr++){const h=at(pt,day,hr); if(!h) continue; const r=rateHour(h,site,z0,fd); if(!h.isDay||hr<(site.first??9)||hr>(site.last??18)) r.s=-1; hrs.push(r)}
+  for(let hr=8;hr<=19;hr++){const h=at(pt,day,hr); if(!h) continue; const r=rateHour(h,site,z0,fd); r.ch1=!!h.ch1;r.c1=h.c1; if(!h.isDay||hr<(site.first??9)||hr>(site.last??18)) r.s=-1; hrs.push(r)}
   const ok=hrs.filter(r=>r.s>=0), good=ok.filter(r=>r.s===2&&(r.fit.f??0)>=0.6);
   const win=windows(ok.map(r=>({...r,s:r.s===2&&(r.fit.f??0)>=0.6?2:r.s})),2)||null, win1=windows(ok,1);
   const th=ok.filter(r=>r.th).map(r=>r.th.ceiling);
@@ -544,7 +554,7 @@ function vFliegen(){
    '<div class="small">'+(r.win?'Passendes Fenster '+r.win.a+'–'+(r.win.e+1)+' Uhr':r.win1?'Mit Einschränkungen '+r.win1.a+'–'+(r.win1.e+1)+' Uhr':'Kein Fenster')+'</div></summary>'+
    '<div class="scroll"><table class="small" style="border-collapse:collapse;width:100%;margin-top:8px"><tr class="mute"><td>Uhr</td><td>Start</td><td>Ausrichtung</td><td>3.000 m</td><td>Thermik bis</td><td>Hinweis</td></tr>'+
    r.hrs.filter(x=>x.s>=0).map(x=>'<tr style="border-top:1px solid var(--line);vertical-align:top"><td>'+x.hr+'</td><td class="nw">'+r0(x.w.ws)+' '+compass(x.w.wd)+'</td><td>'+esc(x.fit.txt)+'</td><td class="nw">'+(x.w7?r0(x.w7.ws)+' '+compass(x.w7.wd):'–')+'</td><td class="nw">'+(x.th?r100(x.th.ceiling).toLocaleString('de-DE'):'–')+'</td><td>'+esc(x.why.join(', ')||'–')+'</td></tr>').join('')+'</table></div>'+
-   '<p class="small" style="margin-bottom:4px"><b>Gegenprobe:</b> Was sagen die anderen zu '+esc(r.site.name)+'? Erst selbst einschätzen, dann nachsehen.</p><p><a href="https://www.burnair.cloud/" target="_blank" rel="noopener">burnair</a> · <a href="https://bestair.ai/de/" target="_blank" rel="noopener">BestAir</a> · <a href="https://www.google.com/maps?q='+r.site.lat+','+r.site.lon+'" target="_blank" rel="noopener">Karte</a></p></details>'};
+   (r.hrs.some(x=>x.ch1)?'<p class="mute" style="margin:8px 0 0">Startwind, Böen und tiefe Wolken aus dem Schweizer Modell ICON-CH1 (1 km, Gitterpunkt auf '+fmtA(D.pts[NSITE+D.sites.indexOf(r.site)]?.ch1z)+'). Thermik und Höhenwind aus ICON-D2.</p>':((c=>c?'<p class="small" style="margin:8px 0 0"><b>Zweite Meinung:</b> Das Schweizer Modell ICON-CH1 (1 km) sieht um '+c.hr+' Uhr '+r0(c.c1.ws)+' km/h aus '+DIRTXT(c.c1.wd)+(c.c1.g!=null?', Böen '+r0(c.c1.g):'')+'. ICON-D2 rechnet hier '+r0(c.w.ws)+' km/h aus '+DIRTXT(c.w.wd)+'.</p>':'')(r.hrs.find(x=>x.hr===13&&x.c1)||r.hrs.find(x=>x.c1))))+'<p class="small" style="margin-bottom:4px"><b>Gegenprobe:</b> Was sagen die anderen zu '+esc(r.site.name)+'? Erst selbst einschätzen, dann nachsehen.</p><p><a href="https://www.burnair.cloud/" target="_blank" rel="noopener">burnair</a> · <a href="https://bestair.ai/de/" target="_blank" rel="noopener">BestAir</a> · <a href="https://www.google.com/maps?q='+r.site.lat+','+r.site.lon+'" target="_blank" rel="noopener">Karte</a></p></details>'};
  const known=res.filter(r=>r.known), unknown=res.filter(r=>!r.known);
  h+=known.map((r,i)=>card(r,false)).join('');
  if(unknown.length) h+='<details class="card"><summary><b>Ohne bekannte Startrichtung ('+unknown.length+')</b></summary><p class="mute">Diese Startplätze kann die App nicht mit dem Wind abgleichen und schlägt sie deshalb nicht vor.</p>'+unknown.map(r=>card(r,false)).join('')+'</details>';
@@ -568,8 +578,9 @@ function vMehr(){
   '<p><button class="btn ghost" data-act="gps">Aktuellen Standort nehmen</button></p><label for="rad">Fluggebiete im Umkreis (km)</label><input id="rad" type="number" min="10" max="150" value="'+S.radius+'"></div>'+
   '<div class="card"><h3>Dein Tal für den Talwind</h3><label for="vn">Name</label><input id="vn" value="'+esc(V.name)+'"><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px"><div><label for="vla">Breite</label><input id="vla" inputmode="decimal" value="'+V.lat+'"></div><div><label for="vlo">Länge</label><input id="vlo" inputmode="decimal" value="'+V.lon+'"></div><div><label for="vup">Talwind aus (°)</label><input id="vup" type="number" value="'+V.up+'"></div></div><p class="mute">Talwind aus: Richtung, aus der der Wind tagsüber taleinwärts kommt. Im Inntal bei Oberaudorf etwa 20° (Nordnordost).</p></div>'+
   '<div class="card"><h3>Deine Grenzwerte</h3>'+[['launchWind','Startwind (km/h)'],['upperWind','Wind auf 3.000 m (km/h)'],['leeUpper','Lee: Wind von hinten über dem Grat (km/h)'],['gustSpread','Böenabstand (km/h)'],['foehnHpa','Föhn Bozen–Innsbruck (hPa)'],['cloudLow','Tiefe Wolken (%)']].map(([k,t])=>'<label for="l_'+k+'">'+t+'</label><input id="l_'+k+'" type="number" value="'+L[k]+'">').join('')+'</div>'+
+  '<div class="card"><h3>Wettermodell</h3><p class="small">Gerechnet wird mit ICON-D2 des DWD (2 km), übermorgen mit ICON-EU. Das Schweizer ICON-CH1 (1 km) erscheint als zweite Meinung beim Startplatz.</p><label style="display:flex;gap:8px;align-items:center"><input id="ch1" type="checkbox"'+(S.ch1?' checked':'')+' style="width:auto"> Startwind, Böen und tiefe Wolken aus ICON-CH1 nehmen</label></div>'+
   '<p><button class="btn" data-act="saveset">Speichern und neu laden</button></p>'+
-  '<div class="card small"><h3>Woher die Daten kommen</h3><p>Wetter: Modell ICON des DWD über <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0). Startplätze: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL). Text: Deutscher Wetterdienst. Ländergrenzen: Natural Earth.</p>'+
+  '<div class="card small"><h3>Woher die Daten kommen</h3><p>Wetter: ICON-D2 und ICON-EU des DWD, ICON-CH1 von MeteoSchweiz, über <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0). Startplätze: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL). Text: Deutscher Wetterdienst. Ländergrenzen: Natural Earth.</p>'+
   '<p>Startplätze: '+(S.sitesAt?esc(S.sites.length+' im Umkreis aus OpenStreetMap, Stand '+S.sitesAt):'nur Hochries und Kössen (Umkreissuche nicht erreichbar)')+'</p></div>';
 }
 
@@ -595,6 +606,7 @@ document.addEventListener('click',e=>{
   S.radius=Math.max(10,Math.min(150,+$('#rad').value||50));
   const vla=num('#vla'),vlo=num('#vlo'),vup=num('#vup');if(isFinite(vla)&&isFinite(vlo)&&isFinite(vup))S.valley={name:$('#vn').value.trim()||'Tal',lat:vla,lon:vlo,up:((vup%360)+360)%360};
   for(const k in S.lim){const v=num('#l_'+k);if(isFinite(v)&&v>0)S.lim[k]=v}
+  S.ch1=!!$('#ch1')?.checked;
   save();load();show('heute');scrollTo(0,0)}
 });
 document.addEventListener('change',async e=>{
@@ -611,6 +623,7 @@ async function load(){
    if(S.sites?.length){const rest=S.sites.filter(p=>!sites.some(s=>distKm(s,p)<1.5)).sort((a,b)=>a.km-b.km);const near=[...rest.filter(p=>p.dirs?.length).slice(0,11),...rest.filter(p=>!p.dirs?.length).slice(0,3)];sites=[...sites,...near]}
   }
   const pts=DEMO?demoData():await fetchForecast([S.home,BOZEN,INNSBRUCK,S.valley,...sites]);
+  if(!DEMO) try{await addCH1(pts,sites)}catch(x){}
   sites.forEach((s,i)=>{if(s.alt==null) s.alt=pts[NSITE+i]?.z0});
   D={pts,sites,europe:null,at:new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}),dwd:null};
   if(DEMO){D.europe=demoEurope();D.dwd='Demodaten: Ein Hoch über Frankreich bestimmt das Wetter. Über dem Nordmeer liegt ein Tief, dessen Kaltfront übermorgen die Alpen erreicht.'}
