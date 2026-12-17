@@ -8,42 +8,11 @@ permissions:
 jobs:
   daten:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Startplätze und DWD-Text holen
-        run: |
-          python3 - <<'PY'
-          import json, urllib.request, xml.etree.ElementTree as ET
-          def get(u):
-              return urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'flugplan-app'}), timeout=60).read()
-          deg = {'N':0,'NE':45,'E':90,'SE':135,'S':180,'SW':225,'W':270,'NW':315}
-          punkte = [(47.75,10.6),(47.7,11.4),(47.7,12.2),(47.7,13.1),(47.35,11.2),(47.35,12.3),(47.35,13.4),(47.0,11.6),(47.1,10.4)]
-          sites = {}
-          for la, lo in punkte:
-              try:
-                  root = ET.fromstring(get(f'https://www.paraglidingearth.com/api/getAroundLatLngSites.php?lat={la}&lng={lo}&distance=60&limit=50'))
-              except Exception as e:
-                  print('Fehler', la, lo, e); continue
-              for t in root.iter('takeoff'):
-                  try:
-                      lat = float(t.findtext('lat')); lon = float(t.findtext('lng') or t.findtext('lon'))
-                  except (TypeError, ValueError):
-                      continue
-                  o = t.find('orientations'); dirs = []
-                  if o is not None:
-                      for c in o:
-                          if (c.text or '').strip() in ('1','2') and c.tag.upper() in deg: dirs.append(deg[c.tag.upper()])
-                  name = (t.findtext('name') or 'Startplatz').strip()[:80]
-                  sites[(round(lat,3), round(lon,3))] = {'name': name, 'lat': lat, 'lon': lon, 'dirs': dirs}
-          if sites:
-              json.dump({'quelle': 'Paragliding Earth, CC BY-SA', 'sites': list(sites.values())}, open('sites.json','w'), ensure_ascii=False)
-          try:
-              txt = get('https://opendata.dwd.de/weather/text_forecasts/txt/SXDL31_DWAV_LATEST').decode('iso-8859-1')
-              open('dwd.txt','w', encoding='utf-8').write(txt)
-          except Exception as e:
-              print('DWD nicht erreichbar', e)
-          print(len(sites), 'Startplätze')
-          PY
+      - name: Startplätze (OpenStreetMap) und DWD-Text holen
+        run: python3 fetch_sites.py
       - name: Speichern
         run: |
           git config user.name 'flugplan-daten'
