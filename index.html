@@ -783,6 +783,7 @@ function vHeute(){
  if(best){const w=best.win||best.win1, mid=best.hrs.find(x=>x.hr===13)||best.hrs[0];
   h+='<h2>'+esc(best.site.name)+', '+w.a+' bis '+(w.e+1)+' Uhr</h2><div class="panel reveal-in" style="display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center">'+rose(best.site.dirs||[],mid?.w,72)+'<p style="margin:0">'+(best.win?'Startrichtung und Wind passen zusammen.':'Geht, mit Einschränkungen: '+esc([...new Set(best.hrs.flatMap(x=>x.why))].slice(0,2).join(', '))+'.')+(best.ceil?' Thermik bis etwa '+fmtM(best.ceil)+'.':'')+'</p></div>'}
  else h+='<h2>Heute ist Bodentag</h2><p>'+esc([...new Set(siteResults(day).flatMap(r=>r.hrs.flatMap(x=>x.why)).map(x=>x.replace(/ \d+ km\/h/,'')))].slice(0,3).join(', ')||'Kein Startplatz passt zum Wind.')+'. Bodentage sind die besten Beobachtungstage.</p>';
+ {const L=D.pg?.[day];if(L?.length){const pb=L.slice().sort((a,b)=>b.fly-a.fly)[0];h+='<div class="panel"><div class="kick" style="opacity:.9">Dritte Meinung: Paraglidable</div><p style="margin:.3em 0 0;font-size:16px">'+esc(pb.name)+': <b>'+pct(pb.fly)+'</b> Flugwahrscheinlichkeit.'+(!best?.win&&pb.fly>=.6?' Paraglidable sieht mehr als das Modell hier. Wer hat recht?':best?.win&&pb.fly<.35?' Paraglidable ist deutlich skeptischer. Woran könnte das liegen?':'')+'</p></div>'}}
  h+='<p><button class="cta" data-v="fliegen">Alle Startplätze ansehen</button></p><p class="small" style="opacity:.85">Modellvorschlag. Ob es fliegbar ist, entscheidest du am Start.</p><div class="next">Zum Abschluss ↓</div></section>';
  // 6 Auflösung und Ausblick
  let tom=null; try{const d2=dayKey(addDays(new Date(),1)),g2=signals(d2),k2=scoreTopics(g2)[0].k;const t2=headline(k2,g2);tom={k:k2,h:t2.h.replace(/^Heute /,'Morgen '),s:t2.s.replace(/\bheute\b/g,'morgen').replace(/\bHeute\b/g,'Morgen')}}catch(x){}
@@ -860,6 +861,7 @@ function vFliegen(){
  h+='<div class="opts">'+['Heute','Morgen','Übermorgen'].map((t,i)=>'<button class="opt'+(fday===i?' on':'')+'" data-fday="'+i+'">'+t+'</button>').join('')+'</div>';
  if(mw) h+='<section class="card" style="display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center">'+rose([],mw,72)+'<div><h3 style="margin:0">'+(mw.ws>=6?'Auf Starthöhe meist '+r0(mw.ws)+' km/h aus '+DIRTXT(mw.wd):'Auf Starthöhe kaum Wind')+'</h3><p class="small" style="margin:4px 0 0">'+
   (mw.ws>=6?'Dazu passen Startplätze, die nach '+DIRTXT(mw.wd)+' ausgerichtet sind'+(mw.ws<12?'. Bei so wenig Wind zählt auch die Sonne am Hang.':'.'):'Die Sonne entscheidet: vormittags Osthänge, mittags Südhänge, nachmittags Westhänge.')+'</p></div></section>';
+ h+=pgCard(day);
  const top=res.filter(r=>r.known&&r.win).slice(0,3);
  if(top.length){
   h+='<section class="card" style="border-color:var(--go)"><p class="mute">Vorschlag: Startrichtung passt zum Wind</p>';
@@ -903,11 +905,30 @@ function vMehr(){
   '<div class="card"><h3>Dein Tal für den Talwind</h3><label for="vn">Name</label><input id="vn" value="'+esc(V.name)+'"><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px"><div><label for="vla">Breite</label><input id="vla" inputmode="decimal" value="'+V.lat+'"></div><div><label for="vlo">Länge</label><input id="vlo" inputmode="decimal" value="'+V.lon+'"></div><div><label for="vup">Talwind aus (°)</label><input id="vup" type="number" value="'+V.up+'"></div></div><p class="mute">Talwind aus: Richtung, aus der der Wind tagsüber taleinwärts kommt. Im Inntal bei Oberaudorf etwa 20° (Nordnordost).</p></div>'+
   '<div class="card"><h3>Deine Grenzwerte</h3>'+[['launchWind','Startwind (km/h)'],['upperWind','Wind auf 3.000 m (km/h)'],['leeUpper','Lee: Wind von hinten über dem Grat (km/h)'],['gustSpread','Böenabstand (km/h)'],['foehnHpa','Föhn Bozen–Innsbruck (hPa)'],['cloudLow','Tiefe Wolken (%)']].map(([k,t])=>'<label for="l_'+k+'">'+t+'</label><input id="l_'+k+'" type="number" value="'+L[k]+'">').join('')+'</div>'+
   '<div class="card"><h3>Wettermodell</h3><p class="small">Gerechnet wird mit ICON-D2 des DWD (2 km), übermorgen mit ICON-EU. Das Schweizer ICON-CH1 (1 km) erscheint als zweite Meinung beim Startplatz.</p><label style="display:flex;gap:8px;align-items:center"><input id="ch1" type="checkbox"'+(S.ch1?' checked':'')+' style="width:auto"> Startwind, Böen und tiefe Wolken aus ICON-CH1 nehmen</label></div>'+
+  '<div class="card"><h3>Paraglidable</h3><p class="small">Dein API-Schlüssel gilt für bis zu 10 Spots, die du auf <a href="https://paraglidable.com/?api" target="_blank" rel="noopener">paraglidable.com</a> auf der Karte anlegst. Der Schlüssel bleibt nur in dieser App auf diesem Gerät.</p><label for="pgk">API-Schlüssel</label><input id="pgk" autocomplete="off" autocapitalize="off" spellcheck="false" value="'+esc(S.pgKey||'')+'"></div>'+
   '<p><button class="btn" data-act="saveset">Speichern und neu laden</button></p>'+
-  '<div class="card small"><h3>Woher die Daten kommen</h3><p>Wetter: ICON-D2 und ICON-EU des DWD, ICON-CH1 von MeteoSchweiz, über <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0). Startplätze: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL). Text: Deutscher Wetterdienst. Ländergrenzen: Natural Earth.</p>'+
+  '<div class="card small"><h3>Woher die Daten kommen</h3><p>Wetter: ICON-D2 und ICON-EU des DWD, ICON-CH1 von MeteoSchweiz, über <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0). Flugwahrscheinlichkeit: <a href="https://paraglidable.com/" target="_blank" rel="noopener">Paraglidable</a>. Startplätze: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL). Text: Deutscher Wetterdienst. Ländergrenzen: Natural Earth.</p>'+
   '<p>Startplätze: '+(S.sitesAt?esc(S.sites.length+' im Umkreis aus OpenStreetMap, Stand '+S.sitesAt):'nur Hochries und Kössen (Umkreissuche nicht erreichbar)')+'</p></div>';
 }
 
+/* ---------- Paraglidable (dritte Meinung, Schlüssel bleibt nur in dieser App) ---------- */
+async function fetchPG(){
+ const r=await fetch('https://paraglidable.com/apps/api/get.php?key='+encodeURIComponent(S.pgKey)+'&format=JSON&version=1');
+ const t=await r.text(); if(!t.trim().startsWith('{')&&!t.trim().startsWith('[')) throw new Error(t.trim().slice(0,80)||'leere Antwort');
+ const j=JSON.parse(t), out={};
+ for(const d in j){if(!Array.isArray(j[d]))continue;
+  out[d]=j[d].map(x=>({name:x.name||x.spot||x.title||'Spot',lat:+(x.lat??x.latitude),lon:+(x.lon??x.lng??x.longitude),fly:x.forecast?.fly??x.fly,xc:x.forecast?.XC??x.forecast?.xc??null})).filter(x=>x.fly!=null)}
+ return out;
+}
+const pct=v=>Math.round(v*100)+' %';
+function pgCard(day){
+ if(D?.pgErr) return '<section class="card"><p class="small">Paraglidable: '+esc(D.pgErr)+'. Prüf den Schlüssel unter „Mehr“.</p></section>';
+ const L=D?.pg?.[day]; if(!L?.length) return '';
+ const srt=L.slice().sort((a,b)=>b.fly-a.fly);
+ return '<section class="card"><p class="mute">Dritte Meinung: Paraglidable</p><h3 style="margin:.2em 0 .6em">Wie wahrscheinlich wird geflogen?</h3>'+
+  srt.map(x=>'<div style="display:grid;grid-template-columns:1fr 54px;gap:8px;align-items:center;margin:6px 0"><div><b>'+esc(x.name)+'</b><div class="meter" style="background:var(--line);margin:4px 0 0"><i style="width:'+Math.round(x.fly*100)+'%;background:'+(x.fly>=.6?'var(--go)':x.fly>=.35?'#e0a800':'#c0504d')+'"></i></div></div><b style="text-align:right">'+pct(x.fly)+'</b></div>').join('')+
+  '<p class="mute" style="margin-top:8px">Paraglidable hat aus echten Flügen gelernt, an welchen Tagen tatsächlich geflogen wurde. Vergleiche mit dem Modellvorschlag: Wo sind sich beide einig, wo nicht?</p></section>';
+}
 /* ---------- Training: IGC-Flüge ---------- */
 function parseIGC(txt){
  let date=null; const fx=[];
@@ -1145,7 +1166,7 @@ document.addEventListener('click',e=>{
   S.radius=Math.max(10,Math.min(150,+$('#rad').value||50));
   const vla=num('#vla'),vlo=num('#vlo'),vup=num('#vup');if(isFinite(vla)&&isFinite(vlo)&&isFinite(vup))S.valley={name:$('#vn').value.trim()||'Tal',lat:vla,lon:vlo,up:((vup%360)+360)%360};
   for(const k in S.lim){const v=num('#l_'+k);if(isFinite(v)&&v>0)S.lim[k]=v}
-  S.ch1=!!$('#ch1')?.checked;
+  S.ch1=!!$('#ch1')?.checked;S.pgKey=($('#pgk')?.value||'').trim();
   save();load();show('heute');scrollTo(0,0)}
 });
 document.addEventListener('change',async e=>{
@@ -1167,8 +1188,9 @@ async function load(){
   if(!DEMO) try{await addCH1(pts,sites)}catch(x){}
   sites.forEach((s,i)=>{if(s.alt==null) s.alt=pts[NSITE+i]?.z0});
   D={pts,sites,europe:null,at:new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}),dwd:null};
-  if(DEMO){D.europe=demoEurope();D.dwd='Demodaten: Ein Hoch über Frankreich bestimmt das Wetter. Über dem Nordmeer liegt ein Tief, dessen Kaltfront übermorgen die Alpen erreicht.'}
+  if(DEMO){D.pg={[dayKey()]:[{name:'Hochries',fly:.72},{name:'Brauneck',fly:.41},{name:'Wank',fly:.18}],[dayKey(addDays(new Date(),1))]:[{name:'Hochries',fly:.35},{name:'Brauneck',fly:.55}]};D.europe=demoEurope();D.dwd='Demodaten: Ein Hoch über Frankreich bestimmt das Wetter. Über dem Nordmeer liegt ein Tief, dessen Kaltfront übermorgen die Alpen erreicht.'}
   else{
+   if(S.pgKey) fetchPG().then(x=>{D.pg=x;D.pgErr=null;if(view==='fliegen'||view==='heute'){const y=scrollY;show(view);scrollTo(0,y)}}).catch(e=>{D.pgErr=String(e.message||e).includes('unknown key')?'Schlüssel unbekannt':'nicht erreichbar'});
    fetchEurope().then(E=>{D.europe=E;if(view==='heute'){const y=scrollY;show('heute');scrollTo(0,y)}}).catch(()=>{});
    fetchDWD().then(t=>{D.dwd=t;if(view==='heute'){const y=scrollY;show('heute');scrollTo(0,y)}}).catch(()=>{});
   }
