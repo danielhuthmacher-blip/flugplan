@@ -1138,7 +1138,7 @@ function vFlug(){
 }
 
 /* ---------- Ereignisse ---------- */
-const num=id=>+String($(id).value).replace(',','.');
+const num=id=>{const e=$(id);return e?+String(e.value).replace(',','.'):NaN};
 document.addEventListener('click',e=>{
  const b=e.target.closest('button'); if(!b) return;
  const R=rec(), y=scrollY;
