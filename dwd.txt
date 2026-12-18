@@ -1,89 +1,83 @@
-SXEU31 DWAV 171810
+SXEU31 DWAV 180810
+
 
 S Y N O P T I S C H E   Ü B E R S I C H T    K U R Z F R I S T
-ausgegeben am Donnerstag, den 17.12.2026 um 18 UTC
+ausgegeben am Freitag, den 18.12.2026 um 08 UTC
 
 Schlagzeile:
-Föhn in den Alpen. Samstag vermehrt Windböen und Sturmböen im Bergland und nach 
-Westen hin. Nach Südosten Grenzschichtwetter, Nebel, Frost, stellenweise Glätte.
-
+FLORI und GERTRUD - labberige Troglage mit ausgedienten Potenzialminima und vor 
+allem im Westen sehr milder Meeresluft. In den Alpen Südföhn.  
 
 GWL und markante Wettererscheinungen:
-Tr W 
+Mittelding zwischen SWa und SWz (Südwest antizyklonal/zyklonal) mit Hang zu TrW 
+(Trog Westeuropa)
 
-Synoptische Entwicklung bis Sonntag 06 UTC
+Synoptische Entwicklung bis Freitag 24 UTC
 --------------------------------------------------------------
-
-Donnerstag, den 17.12.2026
-
-Synoptische Entwicklung:
-Wir liegen unter einer antizyklonalen südwestlichen Strömung zwischen einem 
-abziehenden Höhenrücken und einem Trog über Westeuropa. Der Trog nähert sich an 
-um Verlauf der Nacht auf Freitag an und ein zugehöriges Bodentief wandert davor 
-von der Iberischen Halbinsel in den westlichen Mittelmeerraum. Das Feuchtefeld 
-eines Tiefausläufer diagonal über Deutschland wird dabei über der Mitte zunächst
-fast stationär und bewegt sich mit der südlicheren Strömung wieder etwas nach 
-Norden. Größere Niederschläge sind damit nicht verbunden, weil die Dynamik 
-fehlt.
-
-
-Potentielle Warnelemente:
-In der Nacht auf Freitag baut sich in den Alpen Föhn auf. Grund dafür ist, dass 
-die Höhenströmung eine zunehmende Südkomponente bekommt, sodass sich ein 
-Druckgradient zwischen der Alpensüd- und der Alpennordseite aufbauen kann. Auf 
-den Alpengipfeln sind dann Sturmböen aus Süd möglich, in einigen Tälern 
-Windböen. Für eine stärkere Föhnentwicklung ist der Druckgradient allerdings zu 
-schwach.
-Im Südosten dominiert die Grenzschicht mit Nebel, Frost und lokaler Glätte.
-
-
-Modellvergleich:
-Warn- und prognoserelevante Modelldifferenzen lassen sich kaum ausmachen. 
-
-Konsistenz:
-Auch die Modellkonsistenz ist gegeben. 
-
 
 Freitag, den 18.12.2026
 
-
 Synoptische Entwicklung:
-Am Freitag verlagert sich die Achse des stark amplifizierten Höhentroges über 
-Westeuropa langsam ostwärts. Zur Mittagszeit erstreckt sich diese noch von den 
-Britischen Inseln, über Frankeich bis in den westlichen Mittelmeerraum. In der 
-Nacht auf Samstag erreicht diese den Westen von Deutschland, verliert aber 
-zunehmend an Kontur. Das liegt auch daran, dass sich das Höhentief knapp 
-westlich der Britischen Inseln neu organisiert und damit die Hauptenergie in 
-diesen Beriech konzentriert wird. Dazu gehört auch ein kräftiges Sturmtief bei 
-Irland, dass sich in der Nacht auf Samstag bis unter 965 hPa vertiefen kann.
-Für Deutschland ändert sich am Wettercharakter nur wenig. Durch den sich 
-annähernden Trog und daran gekoppelte Tiefausläufer sind die Regionen mit Sonne 
-und die Andauer des Sonnenscheins im Vergleich zum Vortag reduziert. 
-Niederschläge in Form von Regen konzentrieren sich auf den Westen des Landes. 
-Zwar kommen diese mit Übergreifen des Troges in der Nacht auf Samstag ostwärts 
-voran, sind aufgrund der Trogabschwächung nur gering.
-Der Südosten bleibt weiterhin leicht antizyklonal geprägt.
+... steuern wir mit großen Schritten auf das vierte Adventswochenende zu, doch von
+Adventsstimmung sind wir zumindest wettertechnisch meilenweit entfernt. Nicht 
+Fisch, nicht Fleisch, einfach nur zyklonale Pampe ohne Pepp, ohne Pfiff, ohne 
+Winter und das wenige Tage vor Heiligabend. Dabei tummeln sich auf der 
+Wetterkarte einige imposante Persönlichkeiten, insbesondere über dem nahen 
+Atlantik. FLORI und GERTRUD heißen die beiden Adventsengel, die sich im Falle 
+GERTRUDs als fettes Orkantief mit Kerndruck dicht bei 960 hPa, im Falle FLORIs 
+als alterndes gemäßigtes Sturmtief verkleidet haben. Während FLORI heute knapp 
+nördlich von Schottland ihre Verabschiedung bekannt gibt - sie füllt sich 
+zunehmend auf und zieht als Randtief nordwärts gen Jan Mayen -, wird bei der 
+etwas weiter westlich positionierten GERTRUD in die Zukunft investiert. Deutlich
+wird das an den korrespondierenden Potenzialtrögen der beiden Tiefs. FLORI 
+sendet uns heute ihren Trog, der aber rückseitig mit Warmluft gepampert wird, 
+was Trögen selten gut bekommt. Kurzum, der Trog verliert mehr und mehr an 
+Kontur, was natürlich seine Wirksamkeit hemmt. Ganz anders Trog #2 (GERTRUD), 
+der über dem nahen Atlantik im Tagesverlauf erst so richtig nach Süden ausholt 
+und dabei zu einem stattlichen Exemplar mit abgeschlossenem Höhentief erwächst. 
+So oder so, wenn die Tiefs und Tröge westlich von uns agieren und das Hoch über 
+Osteuropa liegt (und das tut es aktuell weit weg über den Weiten Russlands), 
+resultiert bei uns daraus eine südliche Anströmung, mit der selten Kaltluft und 
+somit an Winter erinnernde Wettererscheinungen den Weg nach Deutschland finden.
+
+Nun gut, wir nehmen´s wie´s kommt und machen das Beste draus. Das Frontensystem,
+das gestern den Weg zu uns gefunden hat, löst sich vor Ort zusehends auf. Es 
+bleiben aber ausreichend Feuchtereste übrig, die für ein klares Überangebot an 
+Wolken sorgen. Oder anders ausgedrückt, Aufhellungen oder gar Auflockerungen 
+sind in der Minderzahl und bedürfen auch etwas Glück, um überhaupt mal halbwegs 
+substanziell in Erscheinung zu treten. Stattdessen wird gerade in der 
+Westhälfte, kommende Nacht dann auch im Norden etwas Hebung generiert 
+(Vorderseite des sich nähernden FLORI-Trogs), die hin und wieder hier und da für
+ein paar Tropfen Regen gut ist. Nach Osten hin bleibt es trocken, in Bayern 
+stellenweise ganztägig neblig-trüb.              
+
+Tageshöchsttemperatur um 2°C bei Dauernebel in Teilen Bayerns, sonst zwischen 
+rund 5°C im deutsch-polnischen Grenzbereich und bis zu 12 oder 13°C zwischen 
+Ruhrpott und Selfkant bzw. am föhnigen Alpenrand.
+Tiefsttemperatur der kommenden Nacht im Westen und Nordwesten punktuell nicht 
+unter 8°C, im Süden und Südosten um oder unter dem Gefrierpunkt. 
 
 Potentielle Warnelemente:
-In der Nacht auf Samstag, wenn die Niederschläge mit dem Trog ostwärts 
-vorankommen, kann es im Grenzbereich zur Kaltluft bevorzugt in Teilen von Bayern
-örtlich zu gefrierenden Regen kommen. Die Frage ist, inwiefern es vorher mit 
-Auflockerungen ausreicht, die Beläge in den negativen Bereich zu drücken. Das 
-SWS MOS zeigt vornehmlich positive Belagstemnperaturprognosen, ist aber gerne 
-auch mal etwas zu hoch.
-Das ICON zeigt weniger gefrierenden Regen, als in den Vorläufen. Die 
-Wahrscheinlichkeiten für markante Warnungen hat abgenommen. Entschieden werden 
-kann das aber wohl erst im Nowcasting.
-Daneben ist noch der Föhn zu erwähnen, der auf den Alpengipfeln Sturmböen und 
-schwere Sturmböen und in den Täler Windböen, vereinzelt stürmische Böen kann. 
-Daneben könnte der Böhmische Wind mit südöstlicher Strömung zeitweise stark böig
-anspringen.
+WIND: In und an den Alpen Südföhnlage (Druckdifferenz Bozen-Innsbruck bis nahe 
+an 10 hPa heran, was äußerst stattlich ist) mit Böen 8-9 Bft, zum Abend und 
+kommende Nacht bis 10 Bft in exponierten Gipfel- und Kretenlagen sowie Böen 7-8 
+Bft in föhnanfälligen Tälern. Darüber hinaus auf der freien Nordsee frischer 
+Südostwind mit Böen 7 Bft (Helgoland). Kommende Nacht vor allem nach Westen hin 
+Gradientverschärfung => vor allem in Hoch- und Leelagen auffrischender 
+Süd-Südostwind mit Spitzen 7, vereinzelt 8 Bft. 
+
+GLATTEIS/GLÄTTE: In der Nacht zum Samstag im Süden (am ehesten in Schwaben) 
+geringe Wahrscheinlichkeit für gefrierenden (Niesel)Regen mit Glatteis. Zudem im
+Süden lokal Glätte durch Reif (Nebelrandgebiete) oder gefrierende Nässe (im 
+Nebel) möglich.
+
+NEBEL: In der Nacht zum Samstag im Süden teils neblig, Sichtweiten stellenweise 
+unter 150 m.      
 
 
 Modellvergleich:
-Der gefrierende Regen im Südosten ist unsicher. Die letzten beiden ICON Läufe 
-simulieren deutlich weniger, als der 00z Lauf und nähern sich damit externen 
-Lösungen. 
+Der gefrierende Regen im Süden ist unsicherer denn je. Die letzten Läufe sind 
+immer weiter zurückgerudert. 
 
 Konsistenz:
 Gut.
@@ -93,62 +87,123 @@ Samstag, den 19.12.2026
 
 
 Synoptische Entwicklung:
-Am Samstag ziehen die Reste des Troges aus Deutschland ab. Für die 
-Wetterentwicklung im Tagesverlauf ist die Entwicklung über West- und 
-Nordwesteuropa relevanter. Das Höhentief samt achsensenkrechtem Bodentief 
-verlagert seinen Schwerpunkt im Laufe des Tages und in der Nacht auf Sonntag von
-Irland zum Ärmelkanal. Im Vorfeld sorgt kräftige Warmluftadvektion für 
-Aufgleitbewölkung. Im Laufe des Vormittags setzen im Westen und Südwesten 
-Niederschläge ein. Diese greifen im weiteren Tagesverlauf unter Abschwächung 
-weiter nordostwärts aus. Im äußersten Osten und im Alpenvorland kommt davon 
-allerdings kaum etwas oder gar nichts an.
-Durch die erneute Drehung der Strömung auf südliche bis südwestliche Richtungen 
-sorgen Leeeffekte an den Nordrändern von Erzgebirge, Thüringer Wald und Harz für
-sonnige Auflockerungen.
-In der Nacht auf Sonntag überquert bereits die nachfolgende Kaltfront 
-Deutschland. Durch den Abtropfprozess des westeuropäischen Troges fehlt dieser 
-allerdings der nötige dynamische Antrieb für eine stärkere Wetterwirksamkeit. 
-Nennenswerte Niederschläge konzentrieren sich daher eher auf den Südwesten des 
-Landes.
+Am Samstag ziehen die kümmerlichen Reste des ehemaligen FLORI-Troges 
+ost-nordostwärts ab. Damit rücken wir mehr und mehr in den Fokus von GERTRUD, 
+die am Mittag die Keltische See erreicht. Mittlerweile hat sie sich bis in die 
+obere Troposphäre hineingebohrt und weist mithin eine senkrechte Achse auf. 
+Womit klar ist, dass Madame ihren Karrierehöhepunkt zwar überschritten hat, mit 
+etwas unter 970 hPa aber immer noch äußerst prominent aufgestellt ist. Der 
+Chronistenpflicht halber auch noch ein kurzes Statement zu "Schwester" FLORI, 
+der die Kreuzfahrt gen Norden offensichtlich neues Lebenselixier einhaucht. 
+Jedenfalls vertieft sie sich dicht bei Jan Mayen nochmal, was für uns hier aber 
+keine Relevanz hat. Hier sind die Vorderseite des neuen Trogs sowie das zu 
+GERTRUD gehörende okkludierende Frontensystem Trumpf, welche die morgigen 
+Abläufe vor Ort bestimmen.   
+
+So setzen bereits im Laufe des Vormittags von Frankreich und Benelux her 
+stratiforme, vor allem durch WLA gepushte Regenfälle ein, die sich 
+ost-nordostwärts ausbreiten. Weitgehend ausgespart bleiben die Regionen zwischen
+Thüringer Wald/Erzgebirge und Ostsee sowie der Südosten und auch 
+Schleswig-Holstein mit dem Großraum Hamburg bekommen bis zum Abend 
+wahrscheinlich nicht allzu viel ab. Teilweise lockert die Wolkendecke in diesen 
+Regionen sogar mal auf, vornehmlich, aber nicht ausschließlich an den 
+Nordrändern der Mittelgebirge. Der Übergang zu postfrontalen Schauern - die 
+einfließende "Kaltluft" ist mit T850 von 0 bis +2°C und guter Durchmischung 
+alles andere als kalt, weil sie einen Riesenbogen um das Tief schlagen muss - 
+erfolgt nahezu geräuschlos. Akkumuliert über 24 Stunden fällt der meiste Regen 
+in Teilen Südbadens und Oberschwabens (örtlich bis zu 25 l/m², je nach Modell im
+Südschwarzwald bis zu 30 l/m²), was vor allem daran liegt, dass die Kaltfront 
+unter der zunehmend austeilenden südwestlichen Höhenströmung ins Schleifen 
+respektive Wellen gelangt. Nichtsdestotrotz kommt die Front im Süden in der 
+Nacht zum Sonntag langsam ostwärts voran. Sollte der Regen auf bayerischer Seite
+dabei auf Frostluft respektive negativ temperierte Beläge treffen, was aus 
+heutiger Sicht noch vollkommen unsicher ist (Reste der kalten Grundschicht sind 
+zweifelsfrei vorhanden, aber reicht die vorherige Abkühlung), besteht 
+kleinräumig die Gefahr von Glatteis.    
+
+Höchsttemperatur im Südosten gebietsweise nur 2 bis 5°C, sonst 5 bis 11°C mit 
+den höchsten Werten im Westen und Südwesten sowie in einige Leelagen. Am 
+Oberrhein bis zu 13°C.
+Tiefsttemperatur in der Nacht zum Sonntag im Westen und Nordwesten um 7°C, sonst
+6 bis 1°C, am Alpenrand sowie in Teilen Altbayerns leichter Frost.  
 
 
 Potentielle Warnelemente:
+WIND: Im Vorfeld von GERTRUD weitere Gradientzunahme. Insbesondere in und an 
+(Lee) den Mittelgebirgen sowie auf der freien Nordsee flotter Süd-Südostwind mit
+Böen 7-8 Bft, exponierte Hochlagen wie z.B. Brocken oder Feldberg/Schwarzwald 
+9-10 Bft. In und an den Alpen weiterhin Südföhn mit Böen 9-10 Bft in Gipfellagen
+und 7-8 Bft in anfälligen Tälern. 
+In der Nacht zum Sonntag auffächernder Gradient (Auffüllen des Bodentiefs) und 
+nachlassender Wind. In den Alpen von Westen her allmählicher Föhnzusammenbruch. 
 
-Von den morgendlichen Grenzschicht- und Glätteproblematiken abgesehen (wurde 
-bereits am Vortag diskutiert), steht als Warnkriterium nur noch der Wind auf dem
-Tableau.
-Gerade im Westen nimmt mit Annäherung des Bodentiefs der Gradient vorübergehend 
-etwas zu, sodass häufiger Windböen der Stärke Bft 7 zu erwarten sind. Im höheren
-Bergland sind es stürmische Böen, exponiert und je nach Gipfellage auch 
-Sturmböen bis hin zu schweren Sturmböen. Da der südöstliche Wind an der Nordsee 
-zumeist ablandig unterwegs ist, muss dort allenfalls mit Windböen, über der 
-freien See auch mit stürmischen Böen gerechnet werden.
-Bereits in der Nacht lässt der Wind aufgrund des raschen Auffüllens des 
-Bodentiefs wieder nach.
-An den Alpen kann der Föhn mit der Drehung der Höhenströmung auf südliche 
-Richtungen vorübergehend noch einmal aufleben, sodass in Gipfellagen Sturmböen 
-und schwere Sturmböen, in Tallagen starke bis vereinzelt stürmische Böen zu 
-erwarten sind. Im Laufe der Nacht lässt der Föhn allerdings bereits wieder nach.
-
-Im Südosten und Osten bleibt es weiterhin schwachgradientig. Dort sind als 
-Warnkriterien je nach Aufklaren leichter Nachtfrost, lokale Glätte und 
-Nebelfelder in der Nacht auf Sonntag zu erwarten.
+GLATTEIS/GLÄTTE/NEBEL: Im Süden und Südosten weiterhin gradientschwache 
+Verhältnisse mit Nebelneigung und lokaler Glätte (Reif/gefrierende 
+(Nebel)Nässe). In der Nacht auf Sonntag mit Annäherung der schleifenden 
+Kaltfront in Teilen Bayerns lokal gefrierender Regen mit Glatteis nicht 
+ausgeschlossen.  
 
 
 Modellvergleich:
-Grundlegend sind die Modelle weiterhin sehr ähnlich. Die kleineren Differenzen 
-mit der Verlagerung der Kaltfront und den Niederschlägen in der Nacht auf 
-Sonntag, brauchen kaum erwähnt zu werden. 
+Wie erwähnt ist das Auftreten von Glatteis im Süden weiterhin sehr unsicher. Der
+Rest passt soweit. 
 
 Konsistenz:
 Weiterhin gut.
 
+
+Sonntag, den 20.12.2026
+
+
+Synoptische Entwicklung:
+Am Sonntag dem vierten Advent bequemt sich langsam aber sicher der o.e. 
+Höhentrog zu uns nach Deutschland rein. Aus dem ehemals so stolzen Gebilde ist 
+ein langer "Spargel" übriggeblieben, der seine Wellenlänge deutlich und 
+zwangsläufig verkürzt hat. Was soll Trog tun, wenn über Osteuropa Blockade 
+gespielt wird und über Ostatlantik das Potenzial ansteigt. Aber nicht nur der 
+Trog hat erheblich an Farbe verloren, auch GERTRUD muss schwere Einbußen 
+erleiden. Als nur noch schmales, fast rinnenartiges Resttief finden wir GERTRUD 
+mit etwas unter 995 hPa zum Lunch (Krabben mit Schwarzbrot und Spiegelei böte 
+sich an) auf der Nordsee.    
+
+Doll ist es folgerichtig nicht, was Trog und Reste-GERTRUD uns gemeinsam mit der
+weiterhin als mild zu bezeichnenden Meeresluft (T850 im Süden bis zu 6, sonst 1 
+bis 4°C) zum 4. Advent kredenzen. Wechselnde, vor allem im Osten und Süden im 
+Umfeld der nur langsam scheidenden Front überwiegend starke bis geschlossene 
+Bewölkung lautet das Kurzmotto. Der Süden und Osten sind es auch, wo es zeit- 
+und gebietsweise mal regnen kann. Aber auch der äußerste Westen ist mit einigen 
+Schauern nicht aus dem Schneider. In der Nacht zum Montag, wenn der Föhn in den 
+Alpen endgültig zusammengebrochen ist, könnte die Schneefallgrenze dort auf 
+1200, vielleicht 1000 m sinken - die einzige Meldung mit bedingtem 
+Lichtblickcharakter in Sachen Winter. 
+
+Höchsttemperatur Westen/Südwesten weiterhin zweistellig mit bis zu 13°C zwischen
+Baden-Baden und Basel. Sonst 4 bis 10°C mit den niedrigsten Werten im östlichen 
+Bayern. 
+Tiefsttemperatur in der Nacht zum Montag 7 bis 1°C, Frost nur in den östlichen 
+und südöstlichen Mittelgebirgen (lokal).    
+
+
+Potentielle Warnelemente:
+
+Nichts Nennenswertes. 
+
+
+Modellvergleich:
+Einigkeit unter den Modellen: Kein Bock auf Winter!  
+
+Konsistenz:
+Gut bis sehr gut.
+
 ___________________________
 
 Fazit:
-Nach Südosten antizyklonaler Wetterabschnitt mit Grenzschichtphänomenen und 
-kühl. Sonst leicht unbeständig und zeitweise windig, vor allem im Westen und im 
-Bergland. In den Alpen Föhn. Abgesehen vom Südosten sehr mild. 
+Wolkenreiches und überwiegend mildes bis sehr mildes Adventswochenende. Nur im 
+Süden und Südosten zunächst noch abgekoppelte Grundschicht mit Nachtfrost und 
+Nebel sowie mit geringer Wahrscheinlichkeit und sehr kleinräumig gefrierendem 
+Regen/Glatteis. Vor allem zum Samstag hin in und an einigen Mittelgebirgen 
+mitunter etwas auflebender Süd-Südostwind. In den Alpen Südföhn. 
 
+	
 Vorhersage- und Beratungszentrale Offenbach
-Dipl. Met. Bernd Zeuschner 
+Dipl. Met. Jens Hoffmann
