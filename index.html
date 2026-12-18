@@ -114,6 +114,17 @@ html.storymode body{background:#14263a}
 .chain .dot{width:14px;height:14px;border-radius:50%;border:2px solid #fff;margin-top:4px}
 .chain .bridge{font-style:italic;opacity:.88;font-size:14px;margin:2px 0 2px 6px;border-left:2px solid rgba(255,255,255,.55);padding-left:16px}
 .fbtn{display:block;width:100%;text-align:left;color:#fff;border:0;font-size:16px}
+
+.bridge-in{font-style:italic;opacity:.92;border-left:3px solid rgba(255,255,255,.7);padding-left:12px;font-size:16px!important}
+.actpic{justify-content:flex-end}
+
+.longread{background:linear-gradient(180deg,var(--c1),var(--c2))}
+.longread .act{min-height:auto;justify-content:flex-start;padding-top:34px;padding-bottom:30px;background:linear-gradient(180deg,var(--c1),var(--c2))}
+.longread .act p{font-size:18px;line-height:1.55;max-width:40ch}
+.longread .why{border-left:3px solid rgba(255,255,255,.6);padding-left:14px;opacity:.95}
+.longread .turn{font-weight:700;font-style:italic;margin-top:18px}
+.actimg{height:200px;margin:-34px -22px 18px;background-size:cover;background-position:center;position:relative}
+.actimg span{position:absolute;right:8px;bottom:6px;font-size:10px;background:rgba(0,0,0,.35);padding:1px 6px;border-radius:6px}
 .jthumbs img{width:72px;height:72px;object-fit:cover;border-radius:12px}
 
 </style>
@@ -525,7 +536,7 @@ function airMass(day){
 /* ---------- Ansichten ---------- */
 let D=null, view='heute', fday=0, mapDay=0, err='';
 const views={woche:vWoche,heute:vHeute,fliegen:vFliegen,training:vTraining,flug:vFlug,journal:vJournal,mehr:vMehr};
-function show(v){view=v;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('#hero').style.display='none';document.documentElement.classList.toggle('storymode',(v==='heute'&&!!D)||v==='flug'||v==='woche');$('#view').innerHTML=views[v]();if((v==='heute'&&D)||v==='flug'||v==='woche')initStory();else if(v==='journal')fillPhotos();else if(v==='training')fillThumbs()}
+function show(v){view=v;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('#hero').style.display='none';document.documentElement.classList.toggle('storymode',(v==='heute'&&!!D)||v==='flug');$('#view').innerHTML=views[v]();if((v==='heute'&&D)||v==='flug'||v==='woche')initStory();else if(v==='journal')fillPhotos();else if(v==='training')fillThumbs()}
 function rec(){const k=dayKey();return S.days[k]||(S.days[k]={steps:{},topic:null,guess:null,seen:null,note:''})}
 
 /* ---------- Fortsetzungen: dieselbe Lage an mehreren Tagen ---------- */
@@ -968,11 +979,13 @@ async function loadWeek(){
   W={days,a,b,station:'Demo-Station',err:null,story:days.map((d,i)=>({day:d,k:ks[i],h:'Demo: '+TNAME[ks[i]],s:''})),
    obs:Object.fromEntries(days.map((d,i)=>[d,{tmax:[3,1,2,11,13,6,5][i],tmin:[-4,-3,-2,2,4,1,0][i],pr:[0,0,0,0,0.2,7.5,0.4][i],sun:[6,1,0.5,7,8,1,4][i],gust:[15,10,12,48,62,55,30][i]}])),
    top:Object.fromEntries(days.map((d,i)=>[d,{tmax:[-6,-5,-4,-1,0,-9,-10][i],gust:[40,30,35,90,110,80,50][i]}])),
+   syn:Object.fromEntries([dayKey(addDays(new Date(),-8)),...days].map((d,i)=>[d,{t850:[-3,-2,1,2,3,6,8,1][i],msl:[1032,1031,1030,1027,1018,1014,1009,1016][i],mid:[5,5,10,10,20,30,95,40][i],high:[5,10,10,15,30,40,90,30][i],pr:[0,0,0,0,0,0.2,7,0.4][i],ws7:[8,6,7,9,30,38,35,25][i],wd7:[300,280,250,200,190,185,240,300][i],d10:[90,90,90,90,180,180,240,300][i]}])),
    fc:Object.fromEntries(days.map((d,i)=>[d,{t1:[3,2,3,10,12,7,5][i],t3:[2,4,4,6,7,9,4][i],p1:[0,0,0,0,0,5,0][i],p3:[0,0,0,0,0,0.2,1][i]}]))};
   return}
  const out={days,a,b,story:[],obs:{},top:{},fc:{},err:null};
  try{
-  const pts=(await omGet(histUrl([S.home,BOZEN,INNSBRUCK,S.valley],a,b))).map(norm);
+  const pts=(await omGet(histUrl([S.home,BOZEN,INNSBRUCK,S.valley],dayKey(addDays(new Date(),-8)),b))).map(norm);
+  out.syn=synOf(pts[0],[dayKey(addDays(new Date(),-8)),...days]);
   out.story=days.map(d=>{try{return {day:d,...dayStory(pts,d)}}catch(x){return {day:d,k:'ruhig',h:'',s:''}}});
  }catch(x){out.err='Modelldaten nicht erreichbar'}
  const agg=(rows)=>{const by={};for(const r of rows){const d=r.timestamp.slice(0,10);(by[d]=by[d]||[]).push(r)}
@@ -1001,59 +1014,124 @@ function weekChart(days,obs,fc){
  days.forEach((d,i)=>{if(isFinite(obs[d]?.tmax))s+='<circle cx="'+X(i)+'" cy="'+Y(obs[d].tmax)+'" r="4" fill="#fff"/><text x="'+X(i)+'" y="'+(Y(obs[d].tmax)-8)+'" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">'+r0(obs[d].tmax)+'°</text>'});
  return s+'</svg><p class="small" style="opacity:.9;margin:4px 0 0">Weiß: gemessene Höchsttemperatur · Orange gestrichelt: Prognose von drei Tagen vorher · Gelb gepunktet: vom Vortag · Blaue Balken: Regen</p>';
 }
+const TURN={
+ 'foehn>front':'Der Föhn brach zusammen, und die Front, nach deren Vorboten du gesucht hattest, war da.',
+ 'foehn>regen':'Der Föhn brach zusammen, und es begann zu regnen. Die Luft kam jetzt von Westen.',
+ 'foehn>schnee':'Der Föhn brach zusammen, und mit der Kaltluft kam Schnee.',
+ 'front>regen':'Den Vorboten folgte der Regen: Die Front erreichte die Alpen.',
+ 'front>schnee':'Die Front brachte kalte Luft, aus Regen wurde Schnee.',
+ 'regen>quellwolken':'Hinter dem Regen kam die Rückseite: kühle, labile Luft, und mit ihr die Quellwolken.',
+ 'front>quellwolken':'Die Front zog durch. Auf ihrer Rückseite wurde die Luft kühl und labil, und Quellwolken schossen auf.',
+ 'regen>blau':'Der Regen hörte auf, die Luft war wie frisch gewaschen.',
+ 'regen>ruhig':'Nach dem Regen baute sich ein Hoch auf.',
+ 'schnee>ruhig':'Nach dem Schnee kam das Hoch, kalt, klar und still.',
+ 'ruhig>inversion':'Das Hoch blieb, und unten bildete sich ein Deckel, wie fast immer nach ein paar Hochdrucktagen.',
+ 'inversion>nebel':'Unter dem Deckel wurde es so feucht, dass sich Nebel bildete.',
+ 'nebel>inversion':'Der Nebel löste sich, der Deckel blieb.',
+ 'ruhig>foehn':'Das Hoch zog ab, im Süden staute sich Luft an den Alpen, und der Föhn kam.',
+ 'inversion>foehn':'Der Deckel bekam Besuch von oben: Der Föhn kam auf.',
+ 'nebel>foehn':'Der Föhn kam und machte dem Nebel ein Ende.',
+ 'quellwolken>gewitter':'Die Quellwolken wuchsen weiter, die Luft wurde immer labiler.',
+ 'blau>quellwolken':'Die Luft wurde feuchter, und plötzlich zeigten Wolken, wo die Bärte standen.',
+ 'quellwolken>blau':'Die Luft trocknete ab, die Wolken verschwanden, die Bärte blieben unsichtbar.',
+ 'gewitter>front':'Nach den Gewittern kam eine Front und räumte die feuchtwarme Luft aus.',
+ 'gewitter>regen':'Aus einzelnen Gewittern wurde großflächiger Regen.',
+ 'gewitter>quellwolken':'Die Gewitter hatten die Luft beruhigt, die Wolken blieben kleiner.',
+ 'ruhig>blau':'Das Hoch blieb, aber die Sonne heizte jetzt kräftig: Thermik ohne Wolken.',
+ 'blau>ruhig':'Die Thermik schlief ein, das Hoch drückte die Luft von oben zusammen.'};
+const ACT={nebel:'Im Nebel',inversion:'Der Deckel',ruhig:'Die Ruhe des Hochs',foehn:'Der Südwind',front:'Die Front',regen:'Der Regen',schnee:'Der Schnee',quellwolken:'Die Quellwolken',gewitter:'Die Gewitter',blau:'Die unsichtbare Thermik',talwind:'Das atmende Tal',wind:'Der Höhenwind'};
+const OPEN={nebel:'lag Nebel in den Tälern, und die Sonne musste sich jeden Tag neu durchkämpfen.',
+ inversion:'lag ein Deckel über dem Tal. Warme Luft oben, kalte unten, und dazwischen sammelte sich der Dunst.',
+ ruhig:'hatte ein Hoch das Sagen. Die Luft sank, der Himmel blieb leer, und nichts schien zu passieren.',
+ foehn:'drückte der Süden über die Alpen. Warme, trockene Luft fiel in die Täler, und der Wind wurde böig.',
+ front:'kam etwas von Westen. Erst hohe Schleier, dann wurde es dichter, und der Druck fiel.',
+ regen:'regnete es. Die Wolken hingen tief, und die Berge verschwanden.',
+ schnee:'schneite es. Die Grenze zwischen Regen und Schnee wanderte an den Hängen auf und ab.',
+ quellwolken:'bauten sich Quellwolken auf. Jede einzelne zeigte, wo die Luft vom Boden aufstieg.',
+ gewitter:'wuchsen die Wolken in den Himmel. Die Luft war geladen, und am Nachmittag wurde es ernst.',
+ blau:'stieg die Luft unsichtbar. Thermik ohne Wolken, nur Vögel und Dunst verrieten sie.',
+ talwind:'atmete das Tal. Vormittags drehte der Wind taleinwärts, abends wieder hinaus.',
+ wind:'wehte es oben anders als unten. Die Wolken zogen schneller und aus einer anderen Richtung als der Wind am Boden.'};
+const spanTxt=ds=>ds.length===1?'Am '+wd(ds[0]):(ds.length===2?'Am '+wd(ds[0])+' und '+wd(ds[1]):'Von '+wd(ds[0])+' bis '+wd(ds.at(-1)));
+function measureTxt(k,ds){
+ const O=W.obs,T=W.top,o=ds.filter(d=>O[d]);if(!o.length)return '';
+ const mx=f=>o.reduce((a,d)=>f(d)>f(a)?d:a), sum=f=>o.reduce((s,d)=>s+f(d),0);
+ if(k==='inversion'||k==='nebel'){const d=mx(d=>O[d].tmax);const t=T[d]?.tmax;return 'Die Messung zeigt den Deckel: Im Tal kam das Thermometer nicht über '+r0(O[d].tmax)+' °C'+(isFinite(t)?', oben auf der Zugspitze waren es '+r0(t)+' °C. Normal wären dort gut 15 Grad weniger als unten.':'.')+' Sonne gab es insgesamt nur '+f1(sum(d=>O[d].sun))+' Stunden.'}
+ if(k==='foehn'){const d=mx(d=>O[d].tmax),g=mx(d=>O[d].gust);return 'Am '+wd(d)+' stieg das Thermometer im Tal auf '+r0(O[d].tmax)+' °C, mitten im Winter. Die stärkste Böe kam am '+wd(g)+' mit '+r0(O[g].gust)+' km/h'+(T[g]?.gust?', auf der Zugspitze waren es '+r0(T[g].gust)+' km/h':'')+'.'}
+ if(k==='front'||k==='regen'||k==='schnee'){const p=sum(d=>O[d].pr),d=mx(d=>O[d].pr);return p>=1?'Insgesamt fielen '+f1(p)+' mm Regen'+(o.length>1?', die meisten am '+wd(d)+' ('+f1(O[d].pr)+' mm)':'')+'.':'Am Ende fiel kaum etwas, nur '+f1(p)+' mm. Die Front blieb harmloser, als sie aussah.'}
+ if(k==='wind'){const g=mx(d=>T[d]?.gust??O[d].gust);return 'Auf der Zugspitze erreichten die Böen am '+wd(g)+' '+r0(T[g]?.gust??O[g].gust)+' km/h, unten im Tal nur '+r0(O[g].gust)+' km/h.'}
+ return 'Die Sonne schien '+f1(sum(d=>O[d].sun))+' Stunden, die höchste Temperatur im Tal lag bei '+r0(O[mx(d=>O[d].tmax)].tmax)+' °C.';
+}
+function forecastTxt(k,ds){
+ const O=W.obs,F=W.fc,c=ds.filter(d=>O[d]&&F[d]&&isFinite(F[d].t3)&&isFinite(O[d].tmax));if(!c.length)return '';
+ const m=c.reduce((a,d)=>Math.abs(F[d].t3-O[d].tmax)>Math.abs(F[a].t3-O[a].tmax)?d:a),dv=O[m].tmax-F[m].t3;
+ const rain=c.find(d=>O[d].pr>=2&&F[d].p3<0.5),dry=c.find(d=>O[d].pr<0.3&&F[d].p3>=3);
+ if(Math.abs(dv)>=3) return '<b>Und hier lag das Modell daneben:</b> Drei Tage vorher hatte es für '+wd(m)+' '+r0(F[m].t3)+' °C ausgerechnet, gemessen wurden '+r0(O[m].tmax)+' °C. '+(MISSWHY[k]||'')+(isFinite(F[m].t1)&&Math.abs(O[m].tmax-F[m].t1)<Math.abs(dv)-1?' Am Vorabend hatte es sich auf '+r0(F[m].t1)+' °C korrigiert.':'');
+ if(rain) return '<b>Überraschung:</b> Für '+wd(rain)+' war drei Tage vorher kein Regen angesagt, gemessen wurden '+f1(O[rain].pr)+' mm. '+(MISSWHY[k]||'');
+ if(dry) return '<b>Falscher Alarm:</b> Für '+wd(dry)+' hatte das Modell '+f1(F[dry].p3)+' mm Regen angekündigt, es blieb trocken.';
+ return 'Das Modell hatte diesen Abschnitt gut kommen sehen: Drei Tage vorher lag es höchstens '+r0(Math.abs(dv))+' Grad daneben.';
+}
+function youTxt(ds){const m=ds.filter(d=>S.days[d]?.seen||S.days[d]?.found?.length);
+ if(!m.length) return '';
+ return '<p><b>Du warst dabei.</b> '+m.map(d=>{const R=S.days[d];return 'Am '+wd(d)+' hast du „'+esc(R.seen||R.found.join(', '))+'“ entdeckt'+(R.note?' und notiert: „'+esc(R.note)+'“':'')}).join('. ')+'.</p><div class="thumbs" style="margin:6px 0" data-photos="'+m[0]+'"></div>'+m.slice(1).map(d=>'<div class="thumbs" style="margin:6px 0" data-photos="'+d+'"></div>').join('');}
+function synOf(pt,days){const o={};for(const d of days){const H=pt.hours.filter(h=>h.day===d);if(!H.length)continue;
+ const t=H.map(h=>lvl(h,850)?.T).filter(isFinite),w=H.map(h=>lvl(h,700)).filter(l=>l&&isFinite(l.ws));
+ const u=w.reduce((s,l)=>s+l.ws*Math.sin(l.wd*Math.PI/180),0)/Math.max(1,w.length),v=w.reduce((s,l)=>s+l.ws*Math.cos(l.wd*Math.PI/180),0)/Math.max(1,w.length);
+ o[d]={t850:t.reduce((s,x)=>s+x,0)/Math.max(1,t.length),msl:H.reduce((s,h)=>s+h.msl,0)/H.length,mid:H.reduce((s,h)=>s+h.mid,0)/H.length,high:H.reduce((s,h)=>s+h.high,0)/H.length,
+  pr:H.reduce((s,h)=>s+h.pr,0),ws7:Math.hypot(u,v),wd7:(Math.atan2(u,v)*180/Math.PI+360)%360,d10:H.find(h=>h.hr===15)?.d10}}return o}
+function airTxt(a,said){said=said||new Set();const S7=W.syn||{},ds=a.ds.filter(d=>S7[d]);if(!ds.length)return '';
+ const ws=ds.reduce((s,d)=>s+S7[d].ws7,0)/ds.length,t=ds.reduce((s,d)=>s+S7[d].t850,0)/ds.length,msl=ds.reduce((s,d)=>s+S7[d].msl,0)/ds.length;
+ const u=ds.reduce((s,d)=>s+Math.sin(S7[d].wd7*Math.PI/180),0),v=ds.reduce((s,d)=>s+Math.cos(S7[d].wd7*Math.PI/180),0),wd=(Math.atan2(u,v)*180/Math.PI+360)%360;
+ let s='';
+ if(msl>=1025&&said.has('hoch')) s+='Das Hoch hielt sich mit '+r0(msl)+' hPa. '; else if(msl>=1025&&said.add('hoch')) s+='Über allem lag ein kräftiges Hoch mit '+r0(msl)+' hPa. In einem Hoch sinkt die Luft großräumig ab und erwärmt sich dabei, deshalb bleibt der Himmel leer, und oben legt sich warme Luft wie ein Deckel auf die kalte im Tal. ';
+ else if(msl<=1005) s+='Der Luftdruck fiel auf '+r0(msl)+' hPa: Ein Tief zog nicht weit entfernt vorbei. ';
+ if(ws<15){if(!said.has('still')){said.add('still');s+='In der Höhe rührte sich kaum etwas, die Luft blieb liegen und veränderte sich vor Ort. '}}
+ else{const src=wd>=200&&wd<290?['Südwesten','vom Atlantik über Frankreich',t>-2?'milde, feuchte Atlantikluft':'Atlantikluft, die auf ihrem Weg abgekühlt ist']:
+   (wd>=290||wd<20)?['Nordwesten','von der Nordsee, mit Ursprung weit im Norden',t<-6?'kalte Meeresluft polaren Ursprungs':'kühle, feuchte Meeresluft']:
+   wd>=20&&wd<110?['Osten','über das osteuropäische Festland',t<-6?'trockene Kaltluft vom Kontinent':'trockene Festlandsluft']:
+   ['Süden','vom Mittelmeer',t>0?'warme Luft subtropischen Ursprungs':'Mittelmeerluft'];
+  s+='Die Luft kam in 3.000 m aus '+src[0]+', '+src[1]+': '+src[2]+'. In 1.500 m hatte sie im Schnitt '+r0(t)+' °C. ';}
+ return s;}
+function frontTxt(a,prevDay){const S7=W.syn||{};let s='';
+ const all=[prevDay,...a.ds].filter(d=>S7[d]);
+ for(let i=1;i<all.length;i++){const d=all[i],dT=S7[d].t850-S7[all[i-1]].t850,cl=S7[d].mid+S7[d].high;
+  if(dT>=3&&(cl>=90||S7[d].pr>=1)) s+='Am '+wd(d)+' glitt wärmere Luft auf die kalte am Boden auf: eine Warmfront. In 1.500 m wurde es '+r0(dT)+' Grad wärmer. Die warme Luft steigt dabei langsam schräg nach oben und kühlt ab, so entstehen die flachen, grauen Schichtwolken'+(S7[d].pr>=1?' und der gleichmäßige Landregen':'')+'. ';
+  else if(dT>=3) s+='Am '+wd(d)+' wurde es in der Höhe deutlich wärmer, um '+r0(dT)+' Grad in 1.500 m: Eine wärmere Luftmasse übernahm. ';
+  else if(dT<=-4) s+='Am '+wd(d)+' schob sich kalte Luft wie ein Keil unter die warme: eine Kaltfront. In 1.500 m wurde es '+r0(-dT)+' Grad kälter'+(S7[d].d10!=null&&S7[d].d10>=270?', und der Wind drehte auf West bis Nordwest':'')+'. Die warme Luft wird dabei schlagartig gehoben, daher kommen Schauer, Böen und danach oft glasklare Sicht. ';}
+ return s;}
+const CONNECT=['Es begann so: ','Dann ','Danach ','Und dann ','Schließlich '];
 function vWoche(){
- if(!W){loadWeek();if(W) return vWoche();return '<div class="story"><section class="ch" style="--c1:#1d2b4a;--c2:#4a3f7a"><div class="kick">Wochenrückblick</div><h1>Deine Woche wird geladen …</h1><p>Messwerte vom DWD, alte Prognosen und die Wetterlagen der letzten sieben Tage.</p></section></div>'}
- const st=W.story, chain=[];st.forEach(x=>{if(!chain.length||chain.at(-1)!==x.k)chain.push(x.k)});
+ if(!W){loadWeek();if(W) return vWoche();return '<div class="story"><section class="ch" style="--c1:#1d2b4a;--c2:#4a3f7a"><div class="kick">Wochenrückblick</div><h1>Deine Woche wird erzählt …</h1><p>Die App holt Messwerte vom DWD, alte Prognosen und die Wetterlagen der letzten sieben Tage. Das dauert etwa 20 Sekunden.</p></section></div>'}
+ const st=W.story, acts=[];st.forEach(x=>{const l=acts.at(-1);if(l&&l.k===x.k)l.ds.push(x.day);else acts.push({k:x.k,ds:[x.day]})});
+ const O=W.obs,F=W.fc,c=W.days.filter(d=>O[d]&&F[d]&&isFinite(F[d].t3)&&isFinite(O[d].tmax));
+ const miss=c.length?c.reduce((a,d)=>Math.abs(F[d].t3-O[d].tmax)>Math.abs(F[a].t3-O[a].tmax)?d:a):null, mv=miss?O[miss].tmax-F[miss].t3:0;
+ const od=W.days.filter(d=>O[d]), gust=od.length?od.reduce((a,d)=>O[d].gust>O[a].gust?d:a):null, wet=od.length?od.reduce((a,d)=>O[d].pr>O[a].pr?d:a):null;
+ const hook=Math.abs(mv)>=3?'Die Woche, in der sich das Modell um '+r0(Math.abs(mv))+' Grad verschätzte':gust&&O[gust].gust>=60?'Die Woche mit Böen bis '+r0(O[gust].gust)+' km/h':wet&&O[wet].pr>=10?'Die Woche, in der '+f1(O[wet].pr)+' mm an einem Tag fielen':acts.length>=3?'Eine Woche, '+acts.length+' Wetterlagen':'Eine Woche, eine Wetterlage';
  const range=new Date(W.a+'T12:00').toLocaleDateString('de-DE',{day:'numeric',month:'long'})+' bis '+new Date(W.b+'T12:00').toLocaleDateString('de-DE',{day:'numeric',month:'long'});
- const mine=W.days.filter(d=>S.days[d]?.seen||S.days[d]?.found?.length), fl=(S.flights||[]).filter(f=>f.date>=W.a&&f.date<=W.b);
- const M=MOOD[chain[0]]||MOOD.ruhig, M2=MOOD[chain.at(-1)]||MOOD.ruhig;
- let h='<div class="prog" aria-hidden="true">'+'<i></i>'.repeat(6)+'</div><div class="story">';
- h+='<section class="ch cover" style="--c1:'+M[0]+';--c2:'+M2[1]+'"><button class="linkbtn back" data-v="journal">← Journal</button><div class="kick">Wochenrückblick · '+esc(range)+'</div><h1>'+(chain.length?esc(chain.map(k=>TNAME[k]).join(' → ')):'Deine Woche')+'</h1><p>'+
-  (chain.length>2?'Eine bewegte Woche: '+chain.length+' Wetterlagen hintereinander. Hier ist ihre Geschichte, mit dem, was die Stationen wirklich gemessen haben.':chain.length===2?'Eine Woche mit einem Wechsel. Hier ist, was passiert ist und was die Stationen gemessen haben.':'Eine Woche mit einer einzigen Wetterlage. Hier ist, wie sie sich angefühlt hat und was die Stationen gemessen haben.')+'</p>'+
-  '<div class="chips">'+(mine.length?'<span class="chip">🔭 '+mine.length+' Tage beobachtet</span>':'')+(fl.length?'<span class="chip">🪂 '+fl.length+(fl.length===1?' Flug':' Flüge')+'</span>':'')+'</div><div class="next">Die Woche Tag für Tag ↓</div></section>';
- // Kette
- h+='<section class="ch" style="--c1:#24365e;--c2:#4f6ea6"><div class="kick">Kapitel 1 · Die Wetterkette</div><h2>Sieben Tage, '+chain.length+(chain.length===1?' Wetterlage':' Wetterlagen')+'</h2><div class="chain reveal-in">';
- st.forEach((x,i)=>{const prev=st[i-1],R=S.days[x.day];
-  if(prev&&prev.k!==x.k) h+='<p class="bridge">'+esc(BRIDGE[prev.k+'>'+x.k]||('Aus '+TNAME[prev.k]+' wird '+TNAME[x.k]+'.'))+'</p>';
-  h+='<div class="crow"><span class="dot" style="background:'+(MOOD[x.k]||MOOD.ruhig)[0]+'"></span><div><b>'+wd(x.day)+': '+TNAME[x.k]+'</b>'+(R?.seen?' <span class="small">🔭 '+esc(R.seen)+'</span>':'')+'<br><span class="small">'+esc((x.h||'').replace(/^Heute /,''))+'</span></div></div>'});
- h+='</div>'+(W.err?'<p class="small">'+esc(W.err)+'</p>':'')+'<div class="next">Was wirklich gemessen wurde ↓</div></section>';
- // Messungen
- const O=W.obs, od=W.days.filter(d=>O[d]);
- h+='<section class="ch" style="--c1:#0f5c6e;--c2:#3aa0a8"><div class="kick">Kapitel 2 · Was die Stationen gemessen haben</div>';
- if(od.length){const warm=od.reduce((a,d)=>O[d].tmax>O[a].tmax?d:a),wet=od.reduce((a,d)=>O[d].pr>O[a].pr?d:a),sunny=od.reduce((a,d)=>O[d].sun>O[a].sun?d:a),windy=od.reduce((a,d)=>O[d].gust>O[a].gust?d:a);
-  const td=W.days.filter(d=>W.top[d]);
-  h+='<h2>'+wd(warm)+' war mit '+r0(O[warm].tmax)+' °C der wärmste Tag</h2><div class="panel reveal-in"><p style="margin:0">'+
-   (O[wet].pr>=1?'Am meisten Regen fiel am '+wd(wet)+' mit '+f1(O[wet].pr)+' mm. ':'Die Woche blieb fast trocken. ')+
-   (O[sunny].sun>=1?'Die meiste Sonne gab es am '+wd(sunny)+' mit '+f1(O[sunny].sun)+' Stunden. ':'Die Sonne kam kaum durch. ')+
-   (O[windy].gust>=30?'Die stärkste Böe kam am '+wd(windy)+' mit '+r0(O[windy].gust)+' km/h.':'')+'</p></div>'+
-   (td.length?'<div class="panel reveal-in"><div class="kick" style="opacity:.9">Oben auf der Zugspitze (2.956 m)</div><p style="margin:.3em 0 0">'+(()=>{const w=td.reduce((a,d)=>W.top[d].gust>W.top[a].gust?d:a),t=td.reduce((a,d)=>W.top[d].tmax>W.top[a].tmax?d:a);return 'Am wärmsten am '+wd(t)+' mit '+r0(W.top[t].tmax)+' °C, der stärkste Wind am '+wd(w)+' mit Böen bis '+r0(W.top[w].gust)+' km/h. '+(W.top[t].tmax>-2&&O[t]&&O[t].tmax-W.top[t].tmax<12?'Oben fast so mild wie unten: ein Hinweis auf warme Luft in der Höhe oder einen Deckel über dem Tal.':'')})()+'</p></div>':'')+
-   '<p class="small" style="opacity:.85">Messungen: DWD-Station '+esc(W.station||'')+' und Zugspitze, über Bright Sky.</p>';
- } else h+='<h2>Keine Messwerte</h2><p>Die Stationsdaten des DWD waren gerade nicht erreichbar. Versuch es später noch einmal.</p>';
- h+='<div class="next">Hat die Prognose gestimmt? ↓</div></section>';
- // Prognose gegen Wirklichkeit
- const F=W.fc, cmp=W.days.filter(d=>O[d]&&F[d]&&isFinite(F[d].t3)&&isFinite(O[d].tmax));
- h+='<section class="ch" style="--c1:#5a2d6e;--c2:#c0567a"><div class="kick">Kapitel 3 · Prognose gegen Wirklichkeit</div>';
- if(cmp.length>=3){const e1=cmp.reduce((s,d)=>s+Math.abs(F[d].t1-O[d].tmax),0)/cmp.length,e3=cmp.reduce((s,d)=>s+Math.abs(F[d].t3-O[d].tmax),0)/cmp.length;
-  const miss=cmp.reduce((a,d)=>Math.abs(F[d].t3-O[d].tmax)>Math.abs(F[a].t3-O[a].tmax)?d:a), mk=st.find(x=>x.day===miss)?.k, dv=O[miss].tmax-F[miss].t3;
-  const rainMiss=cmp.find(d=>O[d].pr>=2&&F[d].p3<0.5)||null, dryMiss=cmp.find(d=>O[d].pr<0.3&&F[d].p3>=3)||null;
-  h+='<h2>'+(Math.abs(dv)>=3?wd(miss)+': '+(dv>0?r0(dv)+' Grad wärmer':r0(-dv)+' Grad kälter')+' als angesagt':'Die Prognosen lagen diese Woche gut')+'</h2>'+
-   '<div class="panel light reveal-in" style="background:rgba(20,30,50,.35);color:#fff">'+weekChart(W.days,O,F)+'</div>'+
-   '<p>'+(Math.abs(dv)>=3?'Drei Tage vorher rechnete das Modell für '+wd(miss)+' mit '+r0(F[miss].t3)+' °C, gemessen wurden '+r0(O[miss].tmax)+' °C. '+(mk&&MISSWHY[mk]?'Es war ein '+TNAME[mk]+'-Tag. '+MISSWHY[mk]:'')+' ':'')+
-   'Im Schnitt lag die Höchsttemperatur drei Tage vorher '+f1(e3)+' Grad daneben, am Vortag nur noch '+f1(e1)+' Grad. '+(e3>e1+0.5?'Je näher der Tag, desto besser die Prognose: Darum lohnt der Blick am Vorabend.':'')+'</p>'+
-   (rainMiss?'<p>Am '+wd(rainMiss)+' war es drei Tage vorher trocken angesagt, gemessen wurden '+f1(O[rainMiss].pr)+' mm Regen.</p>':dryMiss?'<p>Am '+wd(dryMiss)+' waren drei Tage vorher '+f1(F[dryMiss].p3)+' mm Regen angesagt, es blieb trocken.</p>':'');
- } else h+='<h2>Noch zu wenig Daten</h2><p>Für den Vergleich braucht die App Messwerte und alte Prognosen von mindestens drei Tagen.</p>';
- h+='<div class="next">Und du? ↓</div></section>';
- // Deine Woche
- h+='<section class="ch" style="--c1:#3b1f5e;--c2:#a63e8c"><div class="kick">Kapitel 4 · Deine Woche</div>';
- if(mine.length||fl.length){h+='<h2>'+(mine.length?mine.length+(mine.length===1?' Tag':' Tage')+' am Himmel':'')+(mine.length&&fl.length?', ':'')+(fl.length?fl.length+(fl.length===1?' Flug':' Flüge'):'')+'</h2>';
-  for(const d of mine){const R=S.days[d];h+='<div class="panel"><b>'+wd(d)+': '+esc(TNAME[R.topic]||'')+'</b><br><span class="small">Entdeckt: '+esc(R.seen||R.found.join(', '))+'</span>'+(R.note?'<p class="small" style="margin:.3em 0 0">„'+esc(R.note)+'“</p>':'')+'<div class="thumbs" data-photos="'+d+'" style="margin-top:6px"></div></div>'}
-  for(const f of fl) h+='<button class="panel fbtn" data-flight="'+f.id+'"><b>🪂 '+wd(f.date)+': '+esc(f.site)+'</b><br><span class="small">'+hm(f.st.dur)+(f.wx?' · ein '+esc(TNAME[f.wx.k])+'-Tag':'')+' · bester Bart '+f1(f.st.bestClimb)+' m/s</span></button>';
- } else h+='<h2>Diese Woche warst du nicht am Himmel</h2><p>Kein Problem: Die Geschichte oben war trotzdem deine Woche. Vielleicht erkennst du jetzt im Rückblick, was du an einem der Tage gesehen hast.</p>';
- h+='<div class="next">Wie geht es weiter? ↓</div></section>';
- // Ausblick
- let nx=[];try{nx=[0,1,2].map(i=>{const d=dayKey(addDays(new Date(),i)),g=signals(d),k=scoreTopics(g,true)[0].k;return {d,k}})}catch(x){}
- h+='<section class="ch" style="--c1:'+(MOOD[nx[0]?.k]||MOOD.ruhig)[0]+';--c2:'+(MOOD[nx[0]?.k]||MOOD.ruhig)[1]+'"><div class="kick">Kapitel 5 · Die nächste Geschichte</div><h2>'+(nx.length?(nx[0].k===chain.at(-1)?'Die '+TNAME[nx[0].k]+'-Geschichte geht weiter':'Es beginnt etwas Neues: '+TNAME[nx[0].k]):'Wie geht es weiter?')+'</h2>'+
-  (nx.length?'<p>'+nx.map((x,i)=>['Heute','Morgen','Übermorgen'][i]+': '+TNAME[x.k]).join(' · ')+'</p>':'')+'<p><button class="cta" data-v="heute">Zur Geschichte von heute</button></p></section></div>';
+ const fl=(S.flights||[]).filter(f=>f.date>=W.a&&f.date<=W.b), M0=MOOD[acts[0]?.k]||MOOD.ruhig, ML=MOOD[acts.at(-1)?.k]||MOOD.ruhig;
+ let h='<div class="prog" aria-hidden="true">'+'<i></i>'.repeat(acts.length+2)+'</div><div class="story longread" style="--c1:'+M0[0]+';--c2:'+ML[1]+'">';
+ h+='<section class="ch cover" style="--c1:'+M0[0]+';--c2:'+M0[1]+';min-height:calc(100svh - 56px)"><button class="linkbtn back" data-v="journal">← Journal</button><div class="kick">Wochenrückblick · '+esc(range)+'</div><h1>'+esc(hook)+'</h1><p>'+esc(acts.map(a=>ACT[a.k]).join(' · '))+'</p><p class="small" style="opacity:.9">Erzählt aus dem, was die Stationen gemessen haben, was das Modell vorher gesagt hat, und was du gesehen hast.</p><div class="next">Lies die Geschichte ↓</div></section>';
+ const said=new Set();
+ acts.forEach((a,i)=>{const M=MOOD[a.k]||MOOD.ruhig,P=PHOTO[a.k],next=acts[i+1],prevDay=dayKey(addDays(new Date(a.ds[0]+'T12:00'),-1));
+  const scene=spanTxt(a.ds)+' '+OPEN[a.k];
+  const why=airTxt(a,said)+frontTxt(a,prevDay)+(a.k==='foehn'?(()=>{const g=Math.max(...st.filter(x=>a.ds.includes(x.day)).map(x=>x.g?.fd||0));return g>0?'Zwischen Bozen und Innsbruck lagen bis zu '+f1(g)+' hPa Druckunterschied. Er presste die Luft über den Alpenhauptkamm: Auf der Südseite regnete sie sich aus, auf unserer Seite fiel sie trocken und warm herab. ':''})():'');
+  const ft=forecastTxt(a.k,a.ds).replace(/<\/?b>/g,'');
+  h+='<section class="ch act" style="--c1:'+M[0]+';--c2:'+M[1]+'">'+(P?'<div class="actimg" style="background-image:url(img/'+P[0]+'.jpg)"><span>Foto: '+esc(P[1])+', '+P[2]+'</span></div>':'')+
+   '<div class="kick">Akt '+(i+1)+' · '+esc(a.ds.length===1?wd(a.ds[0]):wds(a.ds[0])+' bis '+wds(a.ds.at(-1)))+'</div><h2>'+esc(ACT[a.k])+'</h2>'+
+   '<p>'+esc(scene[0].toUpperCase()+scene.slice(1))+'</p>'+(why?'<p class="why">'+esc(why)+'</p>':'')+
+   '<p>'+esc(measureTxt(a.k,a.ds))+(ft?' '+esc(ft):'')+'</p>'+youTxt(a.ds)+
+   fl.filter(f=>a.ds.includes(f.date)).map(f=>'<button class="panel fbtn" data-flight="'+f.id+'">🪂 Mittendrin bist du geflogen: '+esc(f.site)+', '+hm(f.st.dur)+', bester Bart '+f1(f.st.bestClimb)+' m/s →</button>').join('')+
+   (next?'<p class="turn">Doch am '+wd(next.ds[0])+' kippte die Lage. '+esc(TURN[a.k+'>'+next.k]||('Aus '+TNAME[a.k]+' wurde '+TNAME[next.k]+'.'))+'</p>':'')+'</section>'});
+ const e1=c.length?c.reduce((s,d)=>s+Math.abs(F[d].t1-O[d].tmax),0)/c.length:null,e3=c.length?c.reduce((s,d)=>s+Math.abs(F[d].t3-O[d].tmax),0)/c.length:null;
+ const ck=acts.map(a=>a.k), typical=ck.slice(1).filter((k,i)=>TYPICAL.includes(ck[i]+'>'+k)).length;
+ let nx=[];try{nx=[0,1,2].map(i=>scoreTopics(signals(dayKey(addDays(new Date(),i))),true)[0].k)}catch(x){}
+ h+='<section class="ch act" style="--c1:#1d2b4a;--c2:#6a4fa0"><div class="kick">Epilog</div><h2>Was diese Woche erzählt</h2><p>'+
+  esc((typical?'Du hast '+(typical===1?'einen typischen Übergang':typical+' typische Übergänge')+' erlebt, wie sie in den Alpen immer wieder vorkommen. Wer die Kette einmal kennt, erkennt sie beim nächsten Mal früher. ':'')+
+  (miss&&Math.abs(mv)>=3?'Die wichtigste Lektion lieferte der '+wd(miss)+': Drei Tage vorher lag das Modell '+r0(Math.abs(mv))+' Grad daneben. ':'')+
+  (e3!=null?'Über die ganze Woche lag die Prognose drei Tage vorher im Schnitt '+f1(e3)+' Grad daneben, am Vorabend nur '+f1(e1)+' Grad. '+(e3>e1+0.5?'Der Blick am Vorabend lohnt sich also.':''):''))+'</p>'+
+  (nx.length?'<p class="turn">'+esc(nx[0]===acts.at(-1)?.k?'Und die Geschichte ist noch nicht zu Ende: Es geht weiter mit „'+ACT[nx[0]]+'“.':'Und schon beginnt ein neuer Akt: „'+ACT[nx[0]]+'“.')+'</p>':'')+
+  '<details class="panel"><summary>Die Woche in Zahlen</summary>'+weekChart(W.days,O,F)+'<p class="small">Messungen: DWD-Station '+esc(W.station||'')+' und Zugspitze über Bright Sky. Alte Prognosen und Höhenwerte: Open-Meteo.</p></details>'+
+  '<p><button class="cta" data-v="heute">Zur Geschichte von heute</button></p></section></div>';
  return h;
 }
 
