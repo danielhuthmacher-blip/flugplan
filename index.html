@@ -1040,7 +1040,7 @@ const TURN={
  'ruhig>blau':'Das Hoch blieb, aber die Sonne heizte jetzt kräftig: Thermik ohne Wolken.',
  'blau>ruhig':'Die Thermik schlief ein, das Hoch drückte die Luft von oben zusammen.'};
 const ACT={nebel:'Im Nebel',inversion:'Der Deckel',ruhig:'Die Ruhe des Hochs',foehn:'Der Südwind',front:'Die Front',regen:'Der Regen',schnee:'Der Schnee',quellwolken:'Die Quellwolken',gewitter:'Die Gewitter',blau:'Die unsichtbare Thermik',talwind:'Das atmende Tal',wind:'Der Höhenwind'};
-const OPEN={nebel:'lag Nebel in den Tälern, und die Sonne musste sich jeden Tag neu durchkämpfen.',
+const OPEN={nebel:'lag Nebel in den Tälern, und die Sonne musste sich erst durchkämpfen.',
  inversion:'lag ein Deckel über dem Tal. Warme Luft oben, kalte unten, und dazwischen sammelte sich der Dunst.',
  ruhig:'hatte ein Hoch das Sagen. Die Luft sank, der Himmel blieb leer, und nichts schien zu passieren.',
  foehn:'drückte der Süden über die Alpen. Warme, trockene Luft fiel in die Täler, und der Wind wurde böig.',
@@ -1056,7 +1056,8 @@ const spanTxt=ds=>ds.length===1?'Am '+wd(ds[0]):(ds.length===2?'Am '+wd(ds[0])+'
 function measureTxt(k,ds){
  const O=W.obs,T=W.top,o=ds.filter(d=>O[d]);if(!o.length)return '';
  const mx=f=>o.reduce((a,d)=>f(d)>f(a)?d:a), sum=f=>o.reduce((s,d)=>s+f(d),0);
- if(k==='inversion'||k==='nebel'){const d=mx(d=>O[d].tmax);const t=T[d]?.tmax;return 'Die Messung zeigt den Deckel: Im Tal kam das Thermometer nicht über '+r0(O[d].tmax)+' °C'+(isFinite(t)?', oben auf der Zugspitze waren es '+r0(t)+' °C. Normal wären dort gut 15 Grad weniger als unten.':'.')+' Sonne gab es insgesamt nur '+f1(sum(d=>O[d].sun))+' Stunden.'}
+ if(k==='inversion'||k==='nebel'){const d=mx(d=>O[d].tmax);const t=T[d]?.tmax;const diff=isFinite(t)?O[d].tmax-t:null, sun=sum(d=>O[d].sun);
+  return 'Im Tal kam das Thermometer nicht über '+r0(O[d].tmax)+' °C'+(diff==null?'. ':', oben auf der Zugspitze waren es '+r0(t)+' °C. '+(diff<12?'Nur '+r0(diff)+' Grad Unterschied auf 2.400 Höhenmeter, normal wären rund 15: Die Messung zeigt den Deckel. ':'Ein ganz normaler Unterschied von '+r0(diff)+' Grad. Der Deckel lag also tief und wurde am Nachmittag zumindest zeitweise durchbrochen. '))+(sun<2?'Sonne gab es insgesamt nur '+f1(sun)+' Stunden.':'Immerhin kam die Sonne '+f1(sun)+' Stunden durch.')}
  if(k==='foehn'){const d=mx(d=>O[d].tmax),g=mx(d=>O[d].gust);return 'Am '+wd(d)+' stieg das Thermometer im Tal auf '+r0(O[d].tmax)+' °C, mitten im Winter. Die stärkste Böe kam am '+wd(g)+' mit '+r0(O[g].gust)+' km/h'+(T[g]?.gust?', auf der Zugspitze waren es '+r0(T[g].gust)+' km/h':'')+'.'}
  if(k==='front'||k==='regen'||k==='schnee'){const p=sum(d=>O[d].pr),d=mx(d=>O[d].pr);return p>=1?'Insgesamt fielen '+f1(p)+' mm Regen'+(o.length>1?', die meisten am '+wd(d)+' ('+f1(O[d].pr)+' mm)':'')+'.':'Am Ende fiel kaum etwas, nur '+f1(p)+' mm. Die Front blieb harmloser, als sie aussah.'}
  if(k==='wind'){const g=mx(d=>T[d]?.gust??O[d].gust);return 'Auf der Zugspitze erreichten die Böen am '+wd(g)+' '+r0(T[g]?.gust??O[g].gust)+' km/h, unten im Tal nur '+r0(O[g].gust)+' km/h.'}
@@ -1069,7 +1070,7 @@ function forecastTxt(k,ds){
  if(Math.abs(dv)>=3) return '<b>Und hier lag das Modell daneben:</b> Drei Tage vorher hatte es für '+wd(m)+' '+r0(F[m].t3)+' °C ausgerechnet, gemessen wurden '+r0(O[m].tmax)+' °C. '+(MISSWHY[k]||'')+(isFinite(F[m].t1)&&Math.abs(O[m].tmax-F[m].t1)<Math.abs(dv)-1?' Am Vorabend hatte es sich auf '+r0(F[m].t1)+' °C korrigiert.':'');
  if(rain) return '<b>Überraschung:</b> Für '+wd(rain)+' war drei Tage vorher kein Regen angesagt, gemessen wurden '+f1(O[rain].pr)+' mm. '+(MISSWHY[k]||'');
  if(dry) return '<b>Falscher Alarm:</b> Für '+wd(dry)+' hatte das Modell '+f1(F[dry].p3)+' mm Regen angekündigt, es blieb trocken.';
- return 'Das Modell hatte diesen Abschnitt gut kommen sehen: Drei Tage vorher lag es höchstens '+r0(Math.abs(dv))+' Grad daneben.';
+ return 'Das Modell hatte diesen Abschnitt gut kommen sehen: Drei Tage vorher lag es '+(Math.abs(dv)<1?'kaum ein Grad':'höchstens '+r0(Math.abs(dv))+' Grad')+' daneben.';
 }
 function youTxt(ds){const m=ds.filter(d=>S.days[d]?.seen||S.days[d]?.found?.length);
  if(!m.length) return '';
