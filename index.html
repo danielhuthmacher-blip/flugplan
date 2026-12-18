@@ -343,7 +343,12 @@ const EXPECT={ // welche Beobachtung das Modell erwarten lässt (Index in TOPICS
  foehn:g=>g.fd>=4?0:g.fd>=2?1:3,
  front:g=>g.trend<=-3?1:g.trend<=-1?0:3,
  regen:g=>g.pr<0.5?2:g.capeMax>300?0:1,
- inversion:g=>g.inv?(g.inv.z<1800?0:1):2};
+ inversion:g=>g.inv?(g.inv.z<1800?0:1):2,
+ schnee:g=>g.pr<0.3?3:g.zero!=null&&g.zero<=700?0:g.zero!=null&&g.zero<=1600?1:2,
+ nebel:g=>g.noon.low>=85?2:g.lowAvg>=50?1:0,
+ talwind:g=>g.vt?.turn==null?3:g.vt.turn<10?0:g.vt.turn<=12?1:2,
+ wind:g=>g.shear>=60?1:g.w7&&g.w7.ws>3*Math.max(5,g.noon.w10)?2:0,
+ ruhig:g=>g.noon.cc<15?0:g.noon.high>=40?1:2};
 const TOPICS={
  gewitter:{t:'Wachsen die Wolken heute in die Höhe?',look:'Schau gegen 11 und gegen 14 Uhr auf die Wolken über den Bergen. Achte auf harte, blumenkohlartige Ränder und darauf, wie schnell sie nach oben wachsen.',
   guess:['Bleiben flach','Werden dicke Türme','Ich bin unsicher'],seen:['Flache Quellwolken','Hohe Türme mit harten Rändern','Ambosse oder Schauer','Kaum Wolken'],safe:'Bei Türmen am Horizont gilt: landen, nicht starten. Gewitter nur aus dem Haus beobachten.'},
@@ -519,6 +524,55 @@ function rec(){const k=dayKey();return S.days[k]||(S.days[k]={steps:{},topic:nul
 
 /* ---------- Fortsetzungen: dieselbe Lage an mehreren Tagen ---------- */
 const EPISODES={
+ gewitter:[null,
+  {h:'Tag X: Die Luft bleibt geladen',s:(g,y)=>'Wieder stecken bis zu '+r50(g.capeMax)+' J/kg in der Luft. Heute geht es um die Frage: Wann geht es los?',
+   deep:'Gewitter folgen der Sonne. Erst bilden sich Quellwolken, dann wachsen einzelne zu Türmen mit harten Rändern (Congestus), bis oben ein Amboss ausläuft. Wie früh der erste Turm kommt, verrät, wie labil die Luft ist. Für Piloten ist genau dieser Zeitpunkt entscheidend.',
+   look:'Notier dir die Uhrzeit, wann der erste Turm über die Gipfel wächst, und wann es den ersten Schauer oder Donner gibt.',
+   seen:['Erster Turm vor 13 Uhr','Erster Turm am Nachmittag','Schauer oder Donner','Heute keine Türme'],exp:g=>g.capeMax>=1500?0:g.capeMax>=600?1:3},
+  {h:'Tag X: Gewitter in Serie',s:(g,y)=>'Der nächste Gewittertag. Nach Regen ist der Boden feucht, das verändert den Tag.',
+   deep:'Nach Gewittertagen verdunstet viel Wasser: Die Basis liegt tiefer, Schauer kommen oft früher. Vor jedem Gewitter fällt kalte Luft aus der Wolke und breitet sich am Boden aus: die Böenfront. Sie kann Kilometer vor dem Regen ankommen, mit plötzlichem, kühlem Wind.',
+   look:'Achte auf die Böenfront: Wann kommt plötzlich kühler Wind auf, bevor es regnet? Kamen die Schauer früher als gestern?',
+   seen:['Böenfront gespürt','Schauer früher als gestern','Wie gestern','Ruhiger als gestern'],exp:null}],
+ schnee:[null,
+  {h:'Tag X: Wo liegt die Grenze heute?',s:(g,y)=>'Die Nullgradgrenze liegt heute bei '+(g.zero?fmtM(g.zero):'Talhöhe')+(y?.zero?' (gestern '+fmtM(y.zero)+')':'')+'.',
+   deep:'Schnee fällt meist 300 bis 500 m tiefer, als die Nullgradgrenze liegt. Die Flocken brauchen Zeit zum Schmelzen. Bei starkem Niederschlag kühlt das Schmelzen die Luft zusätzlich, und die Schneefallgrenze rutscht nach unten.',
+   look:'Vergleiche die Schneegrenze mit gestern. Und schau auf Süd- und Nordhänge: Wo schmilzt es zuerst?',
+   seen:['Grenze tiefer als gestern','Grenze höher als gestern','Südhänge schon frei','Kein Unterschied'],exp:(g,y)=>y?.zero&&g.zero?(g.zero<y.zero-200?0:g.zero>y.zero+200?1:3):null}],
+ front:[null,
+  {h:'Tag X: Die Front ist da',s:(g,y)=>'Der Luftdruck ändert sich um '+g.trend.toFixed(1).replace('.',',')+' hPa. Heute siehst du, in welcher Stufe der Front du gerade steckst.',
+   deep:'Eine Warmfront kündigt sich lange an: erst Federwolken, dann ein Schleier mit Halo, dann eine graue Schicht, aus der es zu regnen beginnt. Eine Kaltfront kommt schneller: Böen, kräftige Schauer, danach klart es auf und die Sicht wird glasklar.',
+   look:'Ordne den Himmel ein: Welche Stufe siehst du gerade? Kommt der Regen langsam oder schlagartig?',
+   seen:['Hohe Schleier','Graue, dichte Schicht','Regen hat eingesetzt','Schon aufgeklart'],exp:g=>g.pr>=1?2:g.trend<=-1?1:0}],
+ regen:[null,
+  {h:'Tag X: Was kommt nach dem Regen?',s:(g,y)=>'Noch einmal nass. Hinter dem Regen wartet oft die spannendste Luft der Woche.',
+   deep:'Nach einer Kaltfront fließt kühle, labile Luft ein: Rückseitenwetter. Die Sicht wird glasklar, Schauer und Quellwolken wechseln sich ab, die Thermik ist oft kräftig. An den Alpen kann sich die Luft noch eine Weile stauen, dann hängen die Wolken an den Bergen fest.',
+   look:'Wie ist die Fernsicht? Hängen Wolken an den Bergen fest? Bilden sich neue Quellwolken zwischen den Schauern?',
+   seen:['Glasklare Fernsicht','Wolken hängen an den Bergen','Neue Quellwolken','Es regnet weiter'],exp:g=>g.pr>=2?3:g.th?.cu?2:0}],
+ nebel:[null,
+  {h:'Tag X: Wieder Nebel',s:(g,y)=>'Auch heute Morgen liegt Nebel. Die Frage ist: Hält er länger als gestern?',
+   deep:'Nebel entsteht in klaren, windstillen Nächten, wenn der Boden auskühlt und die Luft darüber bis zum Taupunkt abkühlt. Je länger die Nacht und je feuchter der Boden, desto zäher hält er sich. Im Winter schafft es die Sonne oft nicht mehr, ihn aufzulösen. Dann hebt er sich nur zu Hochnebel.',
+   look:'Wann löst sich der Nebel heute auf, früher oder später als gestern? Reißt er von oben auf oder vom Rand her?',
+   seen:['Früher als gestern','Später als gestern','Hebt sich zu Hochnebel','Bleibt den ganzen Tag'],exp:null}],
+ talwind:[null,
+  {h:'Tag X: Wie stark atmet das Tal heute?',s:(g,y)=>'Wieder ein Talwindtag'+(g.vt?.turn?', Drehung gegen '+g.vt.turn+' Uhr':'')+'. Heute schauen wir auf den Abend.',
+   deep:'Ein Tal hat weniger Luft als das flache Vorland. Die Sonne erwärmt sie deshalb schneller, es entsteht ein kleines Druckgefälle, und Luft strömt taleinwärts. Abends kehrt sich das um: Die Hänge kühlen aus, kalte Luft fließt als Bergwind talauswärts.',
+   look:'Vergleiche die Stärke am Nachmittag mit gestern. Und spür am Abend: Wann dreht der Wind wieder talauswärts?',
+   seen:['Stärker als gestern','Schwächer als gestern','Abends Bergwind gespürt','Kein Talwind'],exp:null}],
+ blau:[null,
+  {h:'Tag X: Wo stehen die unsichtbaren Bärte?',s:(g,y)=>'Wieder blau, wieder Thermik bis etwa '+(g.th?fmtM(g.th.top):'–')+'. Heute suchst du die Auslöser.',
+   deep:'Thermik löst sich dort ab, wo sich warme Luft sammelt und an einer Kante losreißt: an Felsen, Waldrändern, sonnigen Hängen, Ortschaften. Kreisende Vögel zeigen dir, wo es gerade steigt.',
+   look:'Such die Auslöser: Wo kreisen Vögel? Über Felsen, Waldkanten oder Ortschaften? Merk dir zwei Stellen.',
+   seen:['Über Felsen oder Kanten','Über Waldrändern','Über Ortschaften oder Feldern','Nichts gefunden'],exp:null}],
+ wind:[null,
+  {h:'Tag X: Der Wind in Stockwerken',s:(g,y)=>'Auch heute weht es oben anders. Heute vergleichst du drei Stockwerke.',
+   deep:'Am Boden bremst die Reibung den Wind. Mit der Höhe wird er stärker und dreht meist nach rechts. In den Alpen lenken die Täler ihn zusätzlich um. Wo die Richtung schnell wechselt, entsteht Scherung, und damit Turbulenz.',
+   look:'Vergleiche Boden (Fahne), mittlere Wolken und hohe Schleier: Ziehen alle in dieselbe Richtung und gleich schnell?',
+   seen:['Alle gleich','Oben dreht es nach rechts','Oben viel schneller','Keine Wolken zum Vergleichen'],exp:null}],
+ ruhig:[null,
+  {h:'Tag X: Das Hoch bleibt',s:(g,y)=>'Wieder ein ruhiger Tag. Hinter der Ruhe steckt ein Hochdruckgebiet, und es verändert die Luft von Tag zu Tag.',
+   deep:'Im Hoch sinkt die Luft großräumig ab und erwärmt sich dabei. Sie wird trockener, und oben bildet sich ein Deckel. Die Thermik bleibt flach, und weil sich unten nichts mehr mischt, nimmt der Dunst Tag für Tag zu.',
+   look:'Ist es dunstiger als gestern? Schau dir den Sonnenuntergang an: Je mehr Dunst, desto kräftiger die Farben.',
+   seen:['Dunstiger als gestern','Klarer als gestern','Kräftiges Abendrot','Kaum Unterschied'],exp:null}],
  foehn:[null,
   {h:'Tag 2: Der Süden drückt weiter',s:(g,y)=>'Zwischen Bozen und Innsbruck liegen heute '+g.fd.toFixed(1).replace('.',',')+' hPa'+(y?.fd!=null?' (gestern '+y.fd.toFixed(1).replace('.',',')+')':'')+'. '+(y?.fd!=null&&g.fd>y.fd+0.5?'Das Gefälle wird sogar stärker.':y?.fd!=null&&g.fd<y.fd-0.5?'Das Gefälle lässt langsam nach.':'Das Gefälle hält.')+' Heute gehen wir der Frage nach, warum Föhn so warm und trocken ist.',
    deep:'Auf der Südseite wird die Luft an den Bergen hochgedrückt. Sie kühlt ab, die Feuchte kondensiert, es regnet sich aus. Beim Kondensieren wird Wärme frei, die Luft kühlt nur um etwa 0,6 °C pro 100 m ab. Auf der Nordseite sinkt die nun trockene Luft ab und erwärmt sich um volle 1 °C pro 100 m. Ergebnis: Sie kommt wärmer und viel trockener im Tal an, als sie im Süden gestartet ist.',
@@ -667,7 +721,7 @@ function vHeute(){
   '<p><label class="cta">📷 Himmel festhalten<input type="file" id="snap" accept="image/*" capture="environment" hidden></label></p><div class="thumbs" id="thumbs"></div>'+
   (T.safe?'<p class="small" style="opacity:.92">⚠︎ '+esc(T.safe)+'</p>':'')+
   '<h3 style="margin-top:14px">Was hast du entdeckt?</h3><div class="finds">'+T.seen.map(o=>'<button class="find'+(R.found.includes(o)?' on':'')+'" data-find="'+esc(o)+'">'+(R.found.includes(o)?'✓ ':'')+esc(o)+'</button>').join('')+'</div>'+
-  (done?'<div class="panel light reveal-card" id="reveal"><div class="kick" style="color:var(--alp)">🔭 Das steckt dahinter</div><p style="margin:.4em 0">'+esc(E?.res?E.res(g,y):resolveText(k,g))+'</p>'+((e=>e==null?'':R.found.includes(T.seen[e])?'<p style="margin:0 0 8px;font-weight:700">🎯 Treffer: Du hast gesehen, was das Modell gerechnet hat.</p>':'<p style="margin:0 0 8px;font-weight:700">🤔 Spannend: Das Modell rechnete eher mit „'+esc(T.seen[e])+'“. Wer liegt richtig? Schau später noch einmal hin, das ist genau der Moment, in dem du lernst.</p>')((()=>{try{return E?(E.exp?E.exp(g,y):null):EXPECT[k]?.(g)}catch(x){return null}})()))+'<p class="small" style="margin:0 0 12px">Dein Fund: '+esc(R.found.join(', '))+'. Wenn sich der Himmel ändert, tipp einfach neu.</p><button class="cta dark" data-goto="4">Weiter: was macht dein Tal? ↓</button></div>':'<div class="next">Tipp an, was du siehst. Dann erfährst du, was dahintersteckt.</div>')+'</section>';
+  (done?'<div class="panel light reveal-card" id="reveal"><div class="kick" style="color:var(--alp)">🔭 Das steckt dahinter</div><p style="margin:.4em 0">'+esc(E?.res?E.res(g,y):resolveText(k,g))+'</p>'+((e=>e==null?'<p style="margin:0 0 8px;font-weight:700">📝 Hier misst nur dein Blick, das Modell kennt die Antwort nicht. Schreib in Kapitel 6 einen Satz dazu, dann kannst du morgen vergleichen.</p>':R.found.includes(T.seen[e])?'<p style="margin:0 0 8px;font-weight:700">🎯 Treffer: Du hast gesehen, was das Modell gerechnet hat.</p>':'<p style="margin:0 0 8px;font-weight:700">🤔 Spannend: Das Modell rechnete eher mit „'+esc(T.seen[e])+'“. Wer liegt richtig? Schau später noch einmal hin, das ist genau der Moment, in dem du lernst.</p>')((()=>{try{return E?(E.exp?E.exp(g,y):null):EXPECT[k]?.(g)}catch(x){return null}})()))+'<p class="small" style="margin:0 0 12px">Dein Fund: '+esc(R.found.join(', '))+'. Wenn sich der Himmel ändert, tipp einfach neu.</p><button class="cta dark" data-goto="4">Weiter: was macht dein Tal? ↓</button></div>':'<div class="next">Tipp an, was du siehst. Dann erfährst du, was dahintersteckt.</div>')+'</section>';
  // 4 Tal
  const v=steps[3], vt=g.vt;
  h+='<section class="ch" '+st('#13806e','#58b88d')+'><div class="kick">Kapitel 4 · '+esc(S.valley.name)+'</div><h2>'+esc(vt?.turn?'Gegen '+vt.turn+' Uhr atmet das Tal ein':'Heute bleibt der Talwind aus')+'</h2><div class="panel light reveal-in">'+v.answer+'</div><p class="small">Dein Mini-Auftrag: Such dir eine Fahne, Rauch oder Baumwipfel und vergleiche mit den Pfeilen.</p><div class="next">Kann man heute fliegen? ↓</div></section>';
@@ -780,7 +834,7 @@ function vFliegen(){
 function vJournal(){
  const items=Object.entries(S.days).filter(([,r])=>r.topic&&(r.seen||r.note)).sort((a,b)=>b[0].localeCompare(a[0]));
  let h='<h1 style="margin-top:calc(20px + env(safe-area-inset-top))">Dein Wetterjournal</h1>';
- if(!items.length) h+='<div class="card"><p>Noch leer. Lies auf „Heute“ die Geschichte des Tages, schau raus und tipp an, was du entdeckt hast. Jeder Tag landet hier, mit deinen Fotos.</p></div>';
+ if(!items.length) h+='<div class="card"><p>Noch leer. Lies auf „Heute“ die Geschichte des Tages, schau raus und tipp an, was du entdeckt hast. Jeder Tag landet hier, mit deinen Fotos.</p><p><button class="btn" data-v="heute">Zur Geschichte von heute</button></p></div>';
  items.forEach(([d,r])=>{h+='<div class="card"><p class="mute">'+new Date(d+'T12:00').toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short'})+'</p><h3>'+esc(TOPICS[r.topic]?.t||r.topic)+'</h3>'+(r.seen?'<p class="small">'+(r.guess?'<b>Vermutet:</b> '+esc(r.guess)+' · ':'')+'<b>Entdeckt:</b> '+esc(r.seen)+'</p>':'')+'<div class="jthumbs" data-photos="'+d+'"></div>'+(r.model?'<p class="small">'+esc(r.model)+'</p>':'')+(r.note?'<p><b>Mitgenommen:</b> '+esc(r.note)+'</p>':'')+'</div>'});
  h+='<div class="card"><h3>Sicherung</h3><p class="small">Deine Daten liegen nur in diesem Browser. Sichere sie ab und zu. Fotos bleiben im Browser und sind in der Sicherung nicht enthalten.</p><div class="opts"><button class="btn ghost" data-act="export">Sicherung herunterladen</button><label class="btn ghost" style="margin:0;display:inline-flex;align-items:center">Sicherung laden<input type="file" id="imp" accept="application/json" hidden></label></div></div>';
  return h;
@@ -961,7 +1015,8 @@ function vTraining(){
   if(t.lv){const p=t.best?Math.round(t.best.p*100):0;
    h+='<h2>Stufe '+(t.cur+1)+': '+esc(t.lv.t)+'</h2><p>'+esc(t.lv.goal)+'</p><div class="panel"><div class="kick" style="opacity:.9">Im nächsten Flug</div><p style="margin:.3em 0 0">'+esc(t.lv.fly)+'</p></div>'+
     (t.best?'<div class="meter"><i style="width:'+p+'%"></i></div><p class="small">Bester Flug bisher: '+esc(t.lv.txt(t.best.f.st))+'</p>':'<p class="small">Noch kein Flug dazu. Dein erster IGC-Flug zeigt, wo du stehst.</p>');
-  } else h+='<h2>Weg geschafft 🎉</h2><p>Alle vier Stufen sind erledigt. Zeit für neue Ziele: sag Bescheid, dann bauen wir die nächste Etappe.</p>';
+  } else {const F=S.flights||[], th=t.pa.k==='thermik', rec=th?Math.max(...F.map(f=>f.st.bestClimb)):Math.max(...F.map(f=>f.st.maxD));
+  h+='<h2>Weg geschafft 🎉</h2><p>Alle vier Stufen sind erledigt. Ab jetzt trainierst du gegen dich selbst.</p><div class="panel"><div class="kick" style="opacity:.9">Dein Rekord</div><p style="margin:.3em 0 0;font-size:22px;font-weight:800">'+(th?rec.toFixed(1).replace('.',',')+' m/s Steigen':rec.toFixed(1).replace('.',',')+' km vom Start')+'</p><p class="small" style="margin:.3em 0 0">Nächstes Ziel: '+(th?(rec+0.3).toFixed(1).replace('.',',')+' m/s im besten Bart. Such dir dafür den stärksten Bart des Tages, nicht den erstbesten.':Math.ceil(rec/5+1)*5+' km. Plane die Strecke am Boden mit Landemöglichkeiten.')+'</p></div>'}
   h+='</section>'}
  h+='</div>';
  if(F.length){h+='<h2 style="margin:22px 0 4px">Deine Flüge</h2>';
@@ -1001,7 +1056,8 @@ function vFlug(){
   for(const d of doneHere) h+='<div class="panel" style="background:rgba(255,255,255,.95);color:#1d2833"><b>🎉 Geschafft: '+esc(t.pa.lv.find(x=>x.k===d.k).t)+'</b><br><span class="small">Weg '+esc(t.pa.name)+'</span></div>';
   if(lv) h+='<div class="panel"><div class="kick">'+esc(t.pa.name)+' · Stufe '+(t.cur+1)+'</div><b>'+esc(lv.t)+'</b><div class="meter"><i style="width:'+Math.round(lv.p(st)*100)+'%"></i></div><span class="small">In diesem Flug: '+esc(lv.txt(st))+'</span></div>'}
  h+='<label for="fnote" style="color:#fff">Was hast du im Flug gespürt?</label><textarea id="fnote" rows="2" placeholder="Ein Satz, solange die Erinnerung frisch ist">'+esc(f.note||'')+'</textarea><p><button class="cta" data-act="fnote">Speichern</button></p>'+
-  '<p class="small" style="opacity:.8">Erkannt aus GPS-Daten. Das ersetzt nicht den Blick deines Fluglehrers.</p></section></div>';
+  '<p class="small" style="opacity:.8">Erkannt aus GPS-Daten. Das ersetzt nicht den Blick deines Fluglehrers.</p>'+
+  ((F,i)=>'<p style="display:flex;gap:10px;flex-wrap:wrap"><button class="cta" data-v="training">Zu deinem Trainingsweg</button>'+(F[i+1]?'<button class="linkbtn" data-flight="'+F[i+1].id+'">Älterer Flug ansehen →</button>':'')+'</p>')(S.flights||[],(S.flights||[]).findIndex(x=>x.id===f.id))+'</section></div>';
  return h;
 }
 
