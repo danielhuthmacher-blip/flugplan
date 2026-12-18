@@ -71,7 +71,7 @@ html.storymode body{background:#14263a}
 .panel{background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:20px;padding:14px;margin:10px 0}
 .panel.light{background:rgba(255,255,255,.95);color:#1d2833}.panel.light a{color:var(--alp)}
 .cover{background-size:cover;background-position:center;justify-content:flex-end;padding-bottom:40px}
-.cover::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 25%,rgba(8,18,36,.78));z-index:0}
+.cover::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,18,36,.15),rgba(8,18,36,.45) 35%,rgba(8,18,36,.82));z-index:0}
 .cover>*{position:relative;z-index:1}.cover>.coverSky{position:absolute;inset:0;width:100%;height:100%;z-index:0}
 .credit{position:absolute!important;top:calc(22px + env(safe-area-inset-top));right:12px;font-size:11px;opacity:.8}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
@@ -108,6 +108,7 @@ html.storymode body{background:#14263a}
 .reveal-card{animation:slidein .5s ease-out}
 @keyframes slidein{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .cta.dark{background:#14263a;color:#fff}
+.wmap svg{color:var(--ink)}
 .jthumbs img{width:72px;height:72px;object-fit:cover;border-radius:12px}
 
 </style>
@@ -604,6 +605,57 @@ const EPISODES={
 function episodeNo(k){let n=0;for(let d=addDays(new Date(),-1);;d=addDays(d,-1)){const r=S.days[dayKey(d)];if(r&&r.topic===k){n++;if(n>9)break}else break}return n}
 function snapOf(g){return {fd:g.fd,T:g.noon?.T??null,base:g.th?.base??null,top:g.th?.top??null,zero:g.zero,trend:g.trend}}
 
+/* ---------- Gesamtgeschichte: Brücken und Wetterkarte ---------- */
+const TNAME={gewitter:'Gewitter',foehn:'Föhn',schnee:'Schnee',front:'Front',regen:'Regen',nebel:'Nebel',inversion:'Inversion',quellwolken:'Quellwolken',talwind:'Talwind',blau:'Blauthermik',wind:'Höhenwind',ruhig:'Hochdruck'};
+const BRIDGE={
+ 'foehn>front':'Gestern Föhn, heute ist die Front da. Genau das Ende, nach dessen Vorboten du gesucht hast. Hast du es kommen sehen?',
+ 'foehn>regen':'Der Föhn ist zusammengebrochen, jetzt regnet es. Die Luft, die gestern über die Alpen gedrückt wurde, kommt heute von Westen.',
+ 'foehn>schnee':'Der Föhn ist zusammengebrochen, und mit der Kaltluft kommt Schnee. Ein typisches Ende einer Föhnlage im Winter.',
+ 'front>regen':'Gestern die Vorboten, heute der Regen. Die Front hat dich erreicht.',
+ 'front>schnee':'Die Front hat kalte Luft gebracht. Aus Regen wird Schnee.',
+ 'regen>quellwolken':'Nach dem Regen kommt die Rückseite: kühlere, labile Luft. Heute zeigt sie sich in Quellwolken.',
+ 'front>quellwolken':'Die Front ist durch. Auf der Rückseite ist die Luft kühl und labil, und das siehst du heute an den Quellwolken.',
+ 'regen>blau':'Nach dem Regen klart es auf. Die Luft ist frisch gewaschen, die Sicht weit.',
+ 'regen>ruhig':'Nach dem Regen baut sich ein Hoch auf. Ruhe nach dem Wetter.',
+ 'schnee>ruhig':'Nach dem Schnee kommt das Hoch: kalt, klar und still.',
+ 'ruhig>inversion':'Das Hoch hält sich, und jetzt bildet sich unten ein Deckel. Das kommt im Hoch fast immer nach ein paar Tagen.',
+ 'inversion>nebel':'Unter dem Deckel ist es so feucht geworden, dass sich Nebel bildet.',
+ 'nebel>inversion':'Der Nebel hat sich gelöst, der Deckel bleibt.',
+ 'ruhig>foehn':'Das Hoch zieht ab, und im Süden staut sich Luft an den Alpen: Föhn kommt auf.',
+ 'inversion>foehn':'Der Deckel bekommt Besuch von oben: Föhn kommt auf und räumt die Täler manchmal frei.',
+ 'nebel>foehn':'Föhn kommt auf, und mit ihm oft das Ende des Nebels.',
+ 'quellwolken>gewitter':'Gestern Quellwolken, heute wachsen sie weiter. Die Luft ist labiler geworden.',
+ 'blau>quellwolken':'Gestern blau, heute zeigen sich die Bärte: Die Luft ist feuchter geworden.',
+ 'quellwolken>blau':'Gestern Wolken, heute blau: Die Luft ist trockener, die Bärte bleiben unsichtbar.',
+ 'gewitter>front':'Nach den Gewittern kommt eine Front und räumt die feuchtwarme Luft aus.',
+ 'gewitter>regen':'Aus einzelnen Gewittern ist großflächiger Regen geworden.',
+ 'gewitter>quellwolken':'Die Gewitter haben die Luft beruhigt. Heute bleiben die Wolken kleiner.',
+ 'ruhig>blau':'Das Hoch bleibt, aber die Sonne heizt jetzt kräftig: Thermik ohne Wolken.',
+ 'blau>ruhig':'Die Thermik schläft ein. Das Hoch drückt die Luft von oben zusammen.'};
+// typische Wege durchs Wetter (für die Karte)
+const TYPICAL=['ruhig>inversion','inversion>nebel','nebel>inversion','ruhig>foehn','inversion>foehn','foehn>front','front>regen','front>schnee','regen>quellwolken','regen>blau','schnee>ruhig','quellwolken>gewitter','gewitter>front','blau>quellwolken','ruhig>blau','blau>talwind','front>wind'];
+const MAPXY={ruhig:[70,46],inversion:[34,128],nebel:[56,196],foehn:[186,30],front:[300,62],schnee:[330,150],regen:[288,224],quellwolken:[186,252],gewitter:[104,290],blau:[150,150],talwind:[232,150],wind:[330,282]};
+function observedDays(){return Object.entries(S.days).filter(([,r])=>r.topic&&(r.seen||r.found?.length)).sort((a,b)=>a[0].localeCompare(b[0]))}
+function transitions(){const o=observedDays(),t={};for(let i=1;i<o.length;i++){const [d0,a]=o[i-1],[d1,b]=o[i];if(a.topic!==b.topic&&dayKey(addDays(new Date(d0+'T12:00'),1))===d1){const k=a.topic+'>'+b.topic;t[k]=(t[k]||0)+1}}return t}
+function bridgeText(k){const yR=S.days[dayKey(addDays(new Date(),-1))];if(!yR?.topic||yR.topic===k)return null;
+ return BRIDGE[yR.topic+'>'+k]||('Gestern '+TNAME[yR.topic]+', heute '+TNAME[k]+'. Das Wetter hat die Seite gewechselt. Was hat sich verändert?')}
+function weatherMapSVG(big){
+ const o=observedDays(),cnt={};o.forEach(([,r])=>cnt[r.topic]=(cnt[r.topic]||0)+1);const tr=transitions();
+ let s='<svg viewBox="0 0 370 320" width="100%" aria-label="Deine Wetterkarte"><defs><marker id="wa" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="currentColor"/></marker></defs>';
+ const edge=(a,b,on)=>{const [x1,y1]=MAPXY[a],[x2,y2]=MAPXY[b],dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,mx=(x1+x2)/2-uy*14,my=(y1+y2)/2+ux*14;
+  return '<path d="M'+(x1+ux*24).toFixed(0)+' '+(y1+uy*24).toFixed(0)+' Q'+mx.toFixed(0)+' '+my.toFixed(0)+' '+(x2-ux*26).toFixed(0)+' '+(y2-uy*26).toFixed(0)+'" fill="none" stroke="currentColor" stroke-width="'+(on?3:1.2)+'" opacity="'+(on?.95:.3)+'" '+(on?'':'stroke-dasharray="4 5" ')+'marker-end="url(#wa)"/>'};
+ for(const e of TYPICAL){if(!tr[e]){const [a,b]=e.split('>');s+=edge(a,b,false)}}
+ for(const e in tr){const [a,b]=e.split('>');if(MAPXY[a]&&MAPXY[b])s+=edge(a,b,true)}
+ for(const k in MAPXY){const [x,y]=MAPXY[k],n=cnt[k]||0,[c1,c2]=MOOD[k]||MOOD.ruhig;
+  s+='<g><circle cx="'+x+'" cy="'+y+'" r="22" fill="'+(n?c1:'none')+'" stroke="'+(n?c2:'currentColor')+'" stroke-width="'+(n?4:1.5)+'" opacity="'+(n?1:.45)+'" '+(n?'':'stroke-dasharray="3 3"')+'/>'+
+   (n?'<text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">'+n+'</text>':'<text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-size="14" fill="currentColor" opacity=".5">?</text>')+
+   '<text x="'+x+'" y="'+(y+(y>270?-28:36))+'" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor" opacity="'+(n?1:.6)+'">'+TNAME[k]+'</text></g>'}
+ return s+'</svg>';
+}
+function mapSummary(){const o=observedDays(),kinds=new Set(o.map(([,r])=>r.topic)),tr=Object.keys(transitions());
+ const miss=Object.keys(TNAME).filter(k=>!kinds.has(k));
+ return {kinds:kinds.size,days:o.length,tr:tr.length,miss};}
+
 /* ---------- Tagesgeschichte ---------- */
 const MOOD={gewitter:['#2a1b4d','#d9653b'],foehn:['#f08a4b','#4b3a9e'],schnee:['#5b84b8','#22344f'],front:['#3a63b0','#a98fd6'],regen:['#334355','#6b87a3'],nebel:['#c98f52','#4d5f7a'],inversion:['#e3a35f','#4d5f7a'],quellwolken:['#1a74d2','#62b8f5'],talwind:['#13806e','#6cc59a'],blau:['#0a56c9','#33a9f2'],wind:['#22597d','#7cc0b0'],ruhig:['#f0a65a','#3f73b5']};
 const PHOTO={gewitter:['gewitter','Bidgee','CC BY 3.0','https://commons.wikimedia.org/wiki/File:Cumulonimbus_incus_cloud.jpg'],
@@ -698,7 +750,7 @@ function vHeute(){
  h+='<section class="ch cover" id="cover" style="--c1:'+M[0]+';--c2:'+M[1]+(P?';background-image:url(img/'+P[0]+'.jpg)':'')+'">'+(P?'':'<svg class="coverSky" viewBox="0 0 400 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+skySVG(nowH,g.th)+'</svg>')+
   '<div class="credit" id="coverCredit">'+(P?'Foto: <a href="'+P[3]+'" target="_blank" rel="noopener">'+esc(P[1])+'</a>, '+P[2]:'')+'</div>'+
   '<div class="kick">'+esc(S.home.name)+' · '+new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})+(DEMO?' · Demo':'')+'</div>'+
-  '<h1>'+esc(H.h)+'</h1><p>'+esc(H.s)+'</p>'+(n&&yR?.seen?'<p class="small" style="opacity:.92">Gestern hast du entdeckt: '+esc(yR.seen)+'.</p>':'')+'<div class="chips">'+facts.map(f=>'<span class="chip">'+esc(f)+'</span>').join('')+(streak()>1?'<span class="chip">🔭 '+streak()+' Tage am Himmel</span>':'')+'</div>'+
+  '<h1>'+esc(H.h)+'</h1><p>'+esc(H.s)+'</p>'+(n&&yR?.seen?'<p class="small" style="opacity:.92">Gestern hast du entdeckt: '+esc(yR.seen)+'.</p>':'')+((b=>b?'<div class="panel" style="margin:4px 0 10px"><div class="kick" style="opacity:.9">Gestern → heute</div><p style="margin:.3em 0 0;font-size:16px">'+esc(b)+'</p>'+(yR?.seen?'<p class="small" style="margin:.4em 0 0;opacity:.9">Gestern hast du entdeckt: '+esc(yR.seen)+'.</p>':'')+'</div>':'')(bridgeText(k)))+'<div class="chips">'+facts.map(f=>'<span class="chip">'+esc(f)+'</span>').join('')+(streak()>1?'<span class="chip">🔭 '+streak()+' Tage am Himmel</span>':'')+'</div>'+
   (S.homeSet?'':'<p class="small" style="opacity:.9">Noch rechnet die App mit München. <button class="linkbtn" data-v="mehr">Deinen Ort einstellen</button></p>')+
   '<div class="next">Die Geschichte des Tages ↓</div></section>';
  // 1 Europa
@@ -738,6 +790,7 @@ function vHeute(){
  if(open) h+='<h2>'+(done?'Dein Tag in einem Satz':'Was der Himmel heute erzählt')+'</h2>'+(done?'':'<div class="panel reveal-in"><p style="margin:0">'+esc(resolveText(k,g))+'</p></div>')+
   '<label for="note" style="color:#fff">Ein Satz für dein Journal</label><textarea id="note" rows="2" placeholder="Was nimmst du mit?">'+esc(R.note)+'</textarea><p><button class="cta" data-act="note">Ins Journal</button></p>';
  else h+='<h2>Erst schauen, dann lesen</h2><p>Die Auflösung öffnet sich, sobald du in Kapitel 3 etwas entdeckt hast. So hast du die Antwort selbst gesehen, bevor du sie liest.</p><p><button class="cta" data-goto="3">Zurück zum Auftrag ↑</button></p><p><button class="linkbtn" data-act="peek">Trotzdem jetzt lesen</button></p>';
+ {const ms=mapSummary();h+='<div class="panel" style="margin-top:18px;display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center"><div style="color:#fff">'+weatherMapSVG()+'</div><div><div class="kick">Deine Wetterkarte</div><p style="margin:.2em 0;font-size:16px"><b>'+ms.kinds+' von 12</b> Wetterlagen erlebt'+(ms.tr?', '+ms.tr+' Übergänge':'')+'.</p>'+(ms.miss.length?'<p class="small" style="margin:0">Noch offen: '+esc(ms.miss.slice(0,3).map(x=>TNAME[x]).join(', '))+(ms.miss.length>3?' …':'')+'</p>':'')+'<button class="linkbtn" data-v="journal">Karte ansehen →</button></div></div>'}
  if(tom) h+='<div class="panel" style="margin-top:18px"><div class="kick">Morgen</div><h3 style="margin:.2em 0">'+esc(tom.h)+'</h3><p class="small" style="margin:0">'+esc(tom.s)+'</p></div>';
  const alt=list.filter(x=>x.k!==k&&x.v>=40).slice(0,2);
  if(alt.length&&!done) h+='<p class="small" style="margin-top:14px">Andere Geschichte für heute: '+alt.map(x=>'<button class="linkbtn" data-topic="'+x.k+'">'+esc(headline(x.k,g).h)+'</button>').join(' · ')+'</p>';
@@ -834,6 +887,8 @@ function vFliegen(){
 function vJournal(){
  const items=Object.entries(S.days).filter(([,r])=>r.topic&&(r.seen||r.note)).sort((a,b)=>b[0].localeCompare(a[0]));
  let h='<h1 style="margin-top:calc(20px + env(safe-area-inset-top))">Dein Wetterjournal</h1>';
+ {const ms=mapSummary();h+='<div class="card wmap"><h3 style="margin-top:0">Deine Wetterkarte</h3><p class="small" style="margin:0 0 6px">Jeder Kreis ist eine Wetterlage, die Zahl zeigt, wie oft du sie beobachtet hast. Durchgezogene Pfeile sind Übergänge, die du selbst erlebt hast, gestrichelte die typischen Wege des Wetters, die noch auf dich warten.</p>'+weatherMapSVG(true)+
+  '<p style="margin:8px 0 0"><b>'+ms.kinds+' von 12</b> Wetterlagen, <b>'+ms.days+'</b> Beobachtungstage, <b>'+ms.tr+'</b> erlebte Übergänge.</p>'+(ms.miss.length?'<p class="small" style="margin:4px 0 0">Noch nicht erlebt: '+esc(ms.miss.map(x=>TNAME[x]).join(', '))+'. Wenn eine davon kommt, erzählt die App sie dir als neue Geschichte.</p>':'<p class="small">Alle zwölf erlebt. Jetzt geht es um die seltenen Übergänge.</p>')+'</div>';}
  if(!items.length) h+='<div class="card"><p>Noch leer. Lies auf „Heute“ die Geschichte des Tages, schau raus und tipp an, was du entdeckt hast. Jeder Tag landet hier, mit deinen Fotos.</p><p><button class="btn" data-v="heute">Zur Geschichte von heute</button></p></div>';
  items.forEach(([d,r])=>{h+='<div class="card"><p class="mute">'+new Date(d+'T12:00').toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short'})+'</p><h3>'+esc(TOPICS[r.topic]?.t||r.topic)+'</h3>'+(r.seen?'<p class="small">'+(r.guess?'<b>Vermutet:</b> '+esc(r.guess)+' · ':'')+'<b>Entdeckt:</b> '+esc(r.seen)+'</p>':'')+'<div class="jthumbs" data-photos="'+d+'"></div>'+(r.model?'<p class="small">'+esc(r.model)+'</p>':'')+(r.note?'<p><b>Mitgenommen:</b> '+esc(r.note)+'</p>':'')+'</div>'});
  h+='<div class="card"><h3>Sicherung</h3><p class="small">Deine Daten liegen nur in diesem Browser. Sichere sie ab und zu. Fotos bleiben im Browser und sind in der Sicherung nicht enthalten.</p><div class="opts"><button class="btn ghost" data-act="export">Sicherung herunterladen</button><label class="btn ghost" style="margin:0;display:inline-flex;align-items:center">Sicherung laden<input type="file" id="imp" accept="application/json" hidden></label></div></div>';
