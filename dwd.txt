@@ -1,160 +1,236 @@
-SXEU31 DWAV 181810
+SXEU31 DWAV 190810
+
 
 S Y N O P T I S C H E   Ü B E R S I C H T    K U R Z F R I S T
-ausgegeben am Freitag, den 18.12.2026 um 18 UTC
+ausgegeben am Samstag, den 19.12.2026 um 08 UTC
 
 Schlagzeile:
-Trog Westeuropa mit ausgedienten Potenzialminima und vor allem im Westen sehr 
-milder Meeresluft. In den Alpen Südföhn.
-
+Trogwetterlage mit zeitweiligen Regenfällen und insgesamt mild. Im Südosten noch
+kalte und stabile Grenzschicht mit etwas Glatteisrisiko. Heute recht windig, auf
+den Bergen stürmisch, in den Alpen Föhn.
 
 GWL und markante Wettererscheinungen:
-Mittelding zwischen SWa und SWz (Südwest antizyklonal/zyklonal) mit Hang zu TrW 
-(Trog Westeuropa).
+Trog Westeuropa (TrW)
 
-
-Synoptische Entwicklung bis Montag 06 UTC
+Synoptische Entwicklung bis Samstag 24 UTC
 --------------------------------------------------------------
-
-Freitag, den 18.12.2026
-
-Synoptische Entwicklung:
-Wir liegen aktuell unter einer südlichen bis südwestlichen Strömung vor einem 
-Trogkomplex über Westeuropa. Ein Randtrog schwenkt von Frankreich über 
-Deutschland hinweg nach Nordosten, dahinter hat sich ein neuer breiter Trog über
-dem Atlantik formiert, der die Regie übernommen hat. Rest von Tiefausläufern 
-lösen sich über Deutschland auf, übrig bleiben lediglich Feuchtefelder. Dabei 
-wird sehr milde Luft herangeführt, die sich nach Westen und Norden gut und 
-überall durchgesetzt hat, nach Südosten zu ist das eher oberhalb der zähen und 
-kälteren Grenzschicht der Fall. 
-
-Potentielle Warnelemente:
-In und an den Alpen herrscht eine Südföhnlage (Druckdifferenz Bozen-Innsbruck 
-bis nahe 10 hPa)  mit Böen 8-9 Bft, zum Abend und kommende Nacht bis 10 Bft in 
-exponierten Gipfel- und Kretenlagen sowie Böen 7-8 Bft in föhnanfälligen Tälern.
-Darüber hinaus treten auf der freien Nordsee bei frischem Südostwind Böen 7 Bft 
-(Helgoland) auf. Kommende Nacht verschärft sich zudem vor allem nach Westen hin 
-der Gradient. Vor allem in Hoch- und Leelagen muss mit Süd-Südostwind mit 
-Spitzen 7, vereinzelt 8 Bft gerechnet werden. In der Nacht zum Samstag kommt 
-dazu im Süden bei gebietsweise leichtem Frost am ehesten in Schwaben eine 
-geringe Wahrscheinlichkeit für gefrierenden (Niesel)Regen mit Glatteis. Zudem im
-Süden lokal Glätte durch Reif (Nebelrandgebiete) oder gefrierende Nässe (im 
-Nebel) möglich. Dazu kann es teils neblig werden mit Sichtweiten stellenweise 
-unter 150 m. 
-
-Modellvergleich:
-Der gefrierende Regen im Süden ist unsicher. Die letzten Läufe zeigen fast 
-nichts außer "vereinzelte Schlangenlinien". 
-
-Konsistenz:
-Gut.
-
 
 Samstag, den 19.12.2026
 
-
 Synoptische Entwicklung:
-Am Samstag ziehen die Reste des vorlaufenden Troges aus Deutschland ab. Für die 
-Wetterentwicklung im Tagesverlauf ist die Entwicklung über West- und 
-Nordwesteuropa relevanter. Der große Trog mit Höhentief samt achsensenkrechtem 
-Bodentief verlagert seinen Schwerpunkt im Laufe des Tages und in der Nacht auf 
-Sonntag von Irland zum Ärmelkanal. Wobei dann ein deutlicher Substanzverlust 
-sichtbar wird und sich das Ganze zu einer schmaleren Rinne deformiert.
+Am heutigen Samstag bestimmt ein umfangreicher Langwellentrog das 
+Wettergeschehen in weiten Teilen Europas. Die Achse des ursprünglich vorhandenen
+Langwellentroges ist nur noch als vorlaufender Kurzwellentrog zu identifizieren,
+die heute Deutschland ostwärts überquert. Im Westen, also im Bereich der 
+Britischen Inseln, hat nämlich eine erneute Austrogung stattgefunden, auf deren 
+Vorderseite der ursprüngliche Trog durch WLA allmählich zugeschüttet wird. Nach 
+Abzug des vorlaufenden Kurzwellentroges gelangen wir dann nur kurzfristig in den
+Bereich eines schmalen Rückens, bevor wir am Nachmittag im Westen auf die 
+Vorderseite des (neuen) Haupttroges geraten. Bodennah ist Gertrud 
+(international: Diane) die Protagonistin, ein Sturmtief, das heute von Irland 
+nach Südengland zieht.
 
-Im Vorfeld sorgt kräftige Warmluftadvektion für Aufgleitbewölkung. Im Laufe des 
-Vormittags setzen im Westen und Südwesten Regenfälle ein, die unter Abschwächung
-nordostwärts ausgreifen. Im äußersten Osten und im Alpenvorland kommt davon 
-allerdings kaum etwas an.
-Durch die erneute Drehung der Strömung auf südliche bis südwestliche Richtungen 
-sorgen Leeeffekte an den Nordrändern von Erzgebirge, Thüringer Wald und Harz für
-Auflockerungen.
+Zunächst liegt eine sehr milde Luftmasse bei uns, mit meist 0 bis 4°C in 850 
+hPa. Diese ist aber in der Grenzschicht im Südosten stark ausgekühlt, dort 
+findet abgesehen von Föhngebieten keine Durchmischung statt. Im Westen ist es 
+dagegen bodennah sehr mild. In der bei uns liegenden Luftmasse befinden sich 
+Reste einer Okklusion, die über der Osthälfte noch geringfügigen Regen bringen. 
+Von Westen greift schon in den Morgenstunden das Regengebiet der Warmfront von 
+Gertrud über, das sich rasch ostwärts ausweitet, der Südosten bleibt aber bis 
+zum Abend noch außen vor. Die Kaltfront greift am Nachmittag von Westen über, 
+ist aber kaum zu identifizieren. An ihr wird es wohl kein größeres Regengebiet 
+geben, allerdings findet rückseitig durch das Herannahen des Troges eine 
+Labilisierung statt, so dass es zu Schauern kommen kann.
 
-In der Nacht auf Sonntag überquert die folgende Kaltfront Deutschland. Durch den
-Abtropfprozess des westeuropäischen Troges fehlt dieser allerdings der 
-dynamische Antrieb für eine stärkere Wetterwirksamkeit. Nennenswerte 
-Niederschläge konzentrieren sich vom Südwesten in die östliche Mitte des Landes.
-Da der Randbereich zum leichten Frost erreicht wird, kann gefrierender 
-Regen/Nieseln und Glatteis nicht ausgeschlossen werden.
+In der Nacht zum Sonntag überquert die Kaltfront von Gertrude weite Teile 
+Deutschlands, nur im Südosten gerät sie ins Schleifen, so dass Südostbayern noch
+außen vor bleibt. Dort bleibt die stabile Grenzschicht entkoppelt und bei 
+zeitweise aufgelockertem Himmel (der Föhn reißt immer wieder Lücken) kann es 
+dort leichten Frost geben. Die Achse des neuen Langwellentroges, der sich auch 
+stark nach Süden bis Nordafrika ausweitet, nähert sich weiter an und wir geraten
+unter recht kalte Luft in 500 hPa, so dass sich die Schichtung (abgesehen vom 
+Südosten) labilisiert. Schaueraktivität soll sich aber vor allem auf den Westen 
+und Nordwesten beschränken. An der schleifenden Kaltfront entsteht aber bereits 
+am Abend an der oberen Donau ein Regengebiet, das sich zunächst mit der Front 
+etwas ostwärts nach Bayerisch-Schwaben verlagert und sich in den Frühstunden 
+auch auf Mitteldeutschland ausweitet. Ganz im Westen kann es gegen Morgen ein 
+paar Wolkenlücken geben, es bleibt aber abgesehen vom Südosten frostfrei.
 
 
 Potentielle Warnelemente:
-Von den morgendlichen Grenzschicht- und Glätteproblematiken abgesehen, steht als
-Warnkriterium der Wind auf dem Tableau.
-Gerade im Westen nimmt mit Annäherung des Bodentiefs der Gradient vorübergehend 
-zu, sodass häufiger Windböen der Stärke Bft 7 zu erwarten sind. Im höheren 
-Bergland und in Leelagen sind es stürmische Böen, exponiert und je nach 
-Gipfellage auch Sturmböen bis hin zu schweren Sturmböen. Da der südöstliche Wind
-an der Nordsee zumeist ablandig unterwegs ist, muss dort allenfalls mit 
-Windböen, über der freien See mit stürmischen Böen gerechnet werden.
-Bereits in der Nacht lässt der Wind aufgrund des raschen Auffüllens des 
-Bodentiefs wieder deutlich nach.
+Wind/Sturm:
+Auf der Vorderseite von Gertrud geraten wir in den Bereich eines mäßig starken 
+Gradienten, so dass abgesehen vom Südosten, wo keine Durchmischung stattfindet, 
+der Wind um Süd deutlich auffrischt. Insbesondere in den westlichen und 
+zentralen Mittelgebirgen ist mit steifen Böen zu rechnen, ggf. weiten sich diese
+auch auf einzelne Leegebiete (Harz, Westfalen) aus. Im höheren Bergland wird es 
+teils stürmisch, im Schwarzwald und im Harz muss in den Kammlagen mit schweren 
+Sturmböen gerechnet werden. An den Alpen baut sich eine mäßig starke Föhnlage 
+auf mit etwa 6 bis 8 hPa Druckdifferenz zwischen Bozen und Innsbruck auf. Auch 
+dort muss in den entsprechend bei Südwestföhn anfälligen Lagen mit Sturmböen bis
+schweren Sturmböen gerechnet werden. Auch in einzelne Föhntäler kann der Föhn 
+mit steifen Böen durchgreifen.
+In der Nacht verringert sich der Druckgradient allmählich wieder, so dass in 
+tieferen Lagen keine warnwürdigen Böen mehr auftreten. Auf den exponierten 
+Bergen bleibt es aber stürmisch und der Wind nimmt nur langsam ab. Im 
+Alpenvorland zieht eine flache Druckwelle durch, die den Gradienten abschwächt, 
+so dass auch der Föhn im Nachtverlauf schwächer wird.
 
-An den Alpen kann der Föhn mit der Drehung der Höhenströmung auf südliche 
-Richtungen vorübergehend aufleben, sodass in Gipfellagen Sturmböen und schwere 
-Sturmböen, in Tallagen starke bis vereinzelt stürmische Böen zu erwarten sind. 
-Im Laufe der Nacht zum Sonntag lässt der Föhn langsam nach.
+Schauer/Gewitter:
+In den Schauern können am Abend und in der ersten Nachthälfte auch einzelne 
+Gewitter nicht ausgeschlossen werden. Im Westen Deutschlands ist viel Scherung 
+vorhanden, so dass zumindest auch mal ein paar stärkere Böen um 60 km/h 
+heruntergemischt werden könnten. Für mehr dürfte der Organisationsgrad nicht 
+ausreichen.
 
-Im Südosten bleibt es schwachgradientig und grenzschichtlastig. Dort sind in 
-erster Linie nachts als Warnkriterien je nach Bewölkung leichter Frost, lokale 
-Glätte und Nebelfelder zu erwarten. Leichte Signale für gefrierenden Regen sind 
-besonders über Bayern vorhanden.
+Frost:
+Wie oben beschrieben kann es im Südosten und bis ins Erzgebirge bei wiederholten
+Auflockerungen leichten Frost geben. Örtliche Reifglätte ist nicht 
+ausgeschlossen.
+
+Gefrierender Regen:
+Nicht ganz ausgeschlossen ist, dass auf der Vorderseite der Kaltfront geringer 
+Regen in den Frostgebieten fällt, so dass es lokal Glatteis geben kann. Die 
+Signale der Modelle hierfür sind aber nur schwach ausgeprägt und am ehesten bei 
+ICON-RUC zu finden.
+
+Nebel:
+Vereinzelt kann es im Südosten Nebel geben, ansonsten beschränkt sich Nebel auf 
+einige höhere Berglagen.
 
 
 Modellvergleich:
-Wie erwähnt ist das Auftreten von Glatteis im Südosten sehr unsicher. Der Rest 
-passt soweit. 
+Das Auftreten des Glatteises im Südosten, ist wie oben erwähnt, noch mit 
+Unsicherheiten behaftet. 
 
 Konsistenz:
-Weiterhin gut.
+Die Konsistenz ist gut.
 
 
 Sonntag, den 20.12.2026
 
 
 Synoptische Entwicklung:
-Am Sonntag dem vierten Advent bewegt sich der Trog bei Verkürzung der 
-Wellenlänge nach Osten, seine Achse liegt abends etwa über Benelux, die 
-Bodentiefdruckrinne liegt dann ebenfalls eher noch etwas westlich der 
-Landesgrenzen. Auch wenn der schleifende Frontenzug dann schon langsam ostwärts 
-abzieht, bleibt die Strömung dahinter auf S-SW und die Luftmasse, die zu uns 
-kommt mild bis sehr mild und relativ feucht. 
-Dabei fällt im Osten und Südosten gebietsweise etwas Regen, in der Früh 
-vereinzelt mit Glätte, dann setzt sich Absinken durch, im Westen folgen mit der 
-Trogachse einige Schauer. Im Südosten erweist sich die Grenzschicht ein ums 
-andere mal als ausgesprochen zäh, sonst wird es leidlich durchmischt sehr mild 
-mit Tmax gebietsweise >+10°C.
-In der Nacht zum Montag zieht der Trog mit der Achse nach Deutschland, Reste der
-Tiefdruckrinne liegen dann ebenfalls über uns.  
+Am morgigen Sonntag nähert sich die Achse des Langwellentroges allmählich von 
+Westen her an und erreicht am Abend Benelux und Ostfrankreich. Eingebettet ist 
+ein Höhentief, das am Abend über Belgien liegen soll. Dort soll am Abend auch 
+der stark abgeschwächte Kern von Gertrud zu finden sein. Mit ihr schwächt sich 
+auch der Gradient über Deutschland immer mehr ab. Der Wind weht dann am 
+Nachmittag meist nur noch schwach aus Südost.
+Die Kaltfront Gertruds wird immer diffuser und ist im Laufe des Tages dann 
+südöstlich unseres Landes zu verorten. Auf der kalten Seite zieht aber am 
+Vormittag und Nachmittag zunächst ein Regengebiet über den Nordosten 
+Deutschlands hinweg, später, zum Abend hin, setzt im Süden neuer Regen an. Auch 
+im Südwesten soll Regen aufkommen. Weitgehend trocken soll es dagegen im 
+Nordwesten bleiben, dort kann sogar mal etwas Sonne den Adventsspaziergang 
+bereichern. Die Luftmasse ist bodennah in weiten Landesteilen noch einigermaßen 
+gut durchmischt, so dass es oftmals zwischen 7 und 12 Grad mild wird. Etwas 
+schlechter durchmischt ist es ganz im Osten, wo es etwas kühler bleibt, vor 
+allem aber im Südosten, abgesehen von den Föhngebieten, wo teils nur um 3°C 
+erreicht werden.
+In der Nacht zum Sonntag verlagert sich der Langwellentrog weiter ostwärts und 
+seine Achse kommt über der Westhälfte Deutschlands zu liegen. Mit etwas Kaltluft
+in der Höhe bleibt die Schichtung weiter leicht instabil. Während im Norden der 
+Regen abzieht, kann es in der Südhälfte gebietsweise leicht regnen oder 
+schauern. Schnee fällt in den Alpen nur oberhalb 1000 m. Dazwischen kann es auch
+mal auflockern.
+Der Tiefkern von Gertrude löst sich auf und kommt als Bodentrog in den Westen 
+Deutschlands voran. Insgesamt ist es aber äußerst gradientschwach, meist mit 
+Winden um Süd.
+Während es in den meisten Regionen frostfrei bleibt, bei schwachem Wind aber 
+kühler als zuvor, kann es Richtung Südosten bei örtlich klarem Himmel leichten 
+Frost geben. 
 
 Potentielle Warnelemente:
-
-Der Wind befindet sich, wegen des abnehmenden Druckgradienten, auf dem 
-absteigenden Ast. Das betrifft nicht nur die Böen in den Mittelgebirgen und an 
-der See, die nicht mehr warnwürdig ausfallen, auch der Föhn in den Alpen lässt 
-spürbar nach und bricht wahrscheinlich in der Nacht zum Montag vollends 
-zusammen.
-Darüber hinaus bleibt zu konstatieren, dass in großen Landesteilen die sehr 
-milde Luft aktiv bleibt, im Südosten aber bei schwachem Gradienten die 
-Grenzschicht dominiert. Dort sind neben Frost in der Nacht zum Montag auch 
-wieder das ein oder andere Nebelfeld und vereinzelte Glätte (Reif oder 
-Gefrieren) zu finden. Eventuell steigt die Nebelneigung auch wieder in den 
-nördlichen Landesteilen; je nach Auflockerungen.
+Wind/Sturm:
+Der Wind schwächt sich auch in den exponierten Lagen weiter ab und ist im 
+Tagesverlauf nicht mehr warnwürdig. Lediglich der Föhn verstärkt sich 
+vorübergehend nochmal etwas und die Strömung dreht fast auf Süd. Der 
+Druckgradient von Bozen zu Innsbruck kann noch einmal über 4 hPa erreichen, auf 
+einigen Bergen sollte das noch für Sturmböen reichen, in den Tälern dürften sich
+aber keine warnwürdigen Böen mehr durchsetzen. Am Nachmittag schläft der Föhn 
+dann endgültig ein.
+Frost/Glätte:
+Bei Aufklaren kann es vom Südosten bis ins Erzgebirge stellenweise leichten 
+Frost geben. Vereinzelt kann Reifglätte nicht ausgeschlossen werden.
+Gefrierender Regen:
+ICON, auch ICON-D2 deuten bei den leichten nächtlichen Schauern im Südosten auch
+gefrierenden Regen an. Wahrscheinlich reicht aber der örtliche leichte Frost 
+nicht aus, beim Aufzug von dichten Wolken und Schauern noch für 
+Belagstemperaturen unter 0°C zu sorgen, so dass der gefrierende Regen aus 
+heutiger Sicht recht unwahrscheinlich erscheint. Bei generell mehr Bewölkung 
+könnte es auch frostfrei bleiben.
+Nebel:
+Bei schwachem Wind, reichlich Feuchteangebot und einigen Wolkenauflockerungen 
+erscheint gebietsweiser Nebel wahrscheinlich, vor allem in den nördlichen 
+Landesteilen.
 
 
 Modellvergleich:
-Einigkeit unter den Modellen: Kein Bock auf Winter!  
+Etwaige Unsicherheiten wurden oben schon diskutiert, soweit sich das lohnt. 
 
 Konsistenz:
-Gut bis sehr gut.
+Es gibt durchaus leichte Änderungen von Lauf zu Lauf, die aber kaum 
+diskussionswürdig sind.
+
+
+Montag, den 21.12.2026
+
+
+Synoptische Entwicklung:
+Am Montag verbleiben wir unter der Achse des Langwellentroges, die sich kaum 
+noch ostwärts verlagert. Im Bereich der Britischen Inseln findet ein weiterer 
+Trogvorstoß nach Süden statt, so dass dort bereits eine neue Trogachse entsteht.
+
+Über Großbritannien entsteht auch ein neues Tief, das hierzulande wieder für 
+eine leichte Gradientzunahme sorgt. Der zunächst meist schwache Südwestwind 
+nimmt deswegen am Nachmittag von Westen etwas zu und dreht allgemein auf Süd. 
+Weiterhin liegt bei uns eine vergleichsweise milde Luftmasse mit um 0°C in 850 
+hPa und -26 bis -28°C in 500 hPa, so dass diese auch weiterhin recht instabil 
+geschichtet ist. Dies hat vor allem im Süden und Westen des Landes einzelne 
+Schauer zur Folge. Schnee fällt weiterhin nur oberhalb 1000 m und auch dort 
+keine riesigen Mengen. 
+Im Norden können sich teils Nebel und Hochnebel recht zäh halten.
+In der Nacht zum Dienstag stößt der Trog von den Britischen Inseln weiter 
+südwärts vor und über Frankreich spaltet sich ein Höhentief ab. Die alte 
+Trogachse verbleibt über dem Osten Deutschlands. Das Bodentief zieht von England
+zum Ausgang des Ärmelkanals, verstärkt sich aber kaum. Somit frischt der Wind 
+nur wenig auf und kommt schwach bis mäßig aus Südost.
+Die Schauer in der Südhälfte kommen zunächst noch etwas nordostwärts voran, 
+schwächen sich aber über der Mitte ab. Gegen Morgen greift dann ein neues 
+Regengebiet von Südwesten her über.
+
+
+Potentielle Warnelemente:
+
+Frost/Glätte:
+Auch in der Nacht zum Dienstag kann es im Südosten bei Aufklaren wieder 
+stellenweise leichten Frost geben, örtliche Glätte ist nicht ausgeschlossen.
+Nebel:
+Bei längeren Auflockerungen kann sich erneut Nebel bilden, vorhandener Nebel 
+kann sich wieder verdichten.
+Schnee:
+Oberhalb 1000 m fällt etwas Schnee, im Schwarzwald und Allgäu könnten über 10 cm
+in 24 Stunden zusammenkommen.
+
+Modellvergleich:
+Es gibt keine erwähnenswerten Unterschiede, abgesehen von dem Schnee in den 
+Hochlagen.
+
+Konsistenz:
+Von Lauf zu Lauf gibt es noch leichte Unterschiede, aber von untergeordneter 
+Warnrelevanz.
 
 ___________________________
 
 Fazit:
-Das West-Ost Gefälle bei den Temperaturen infolge des Gegensatzes Durchmischung 
-vs. Grenzschicht bleibt bestehen. Schwache Tiefausläufer und der langsam 
-folgende Trog bringen leicht unbeständiges Wetter, aber irgendwie auch nichts 
-Halbes und nichts Ganzes. Der Föhn dürfte am Sonntag, spätestens in der Nacht 
-zum Montag zu Ende gehen. 
+Im Kurzfristzeitraum herrscht eine Trogwetterlage mit zeitweiligen Regenfällen 
+vor, durch zunehmende Labilisierung gehen diese in Schauer über. Dabei ist es 
+insgesamt mild. Im Südosten besteht noch eine kalte und stabile Grenzschicht mit
+etwas Glatteisrisiko, sollte dort Regen übergreifen. Heute ist es noch recht 
+windig, auf den Bergen stürmisch, in den Alpen herrscht Föhn, der sich morgen 
+abschwächt.
 
+	
 Vorhersage- und Beratungszentrale Offenbach
-Dipl. Met. Bernd Zeuschner 
+Dipl.-Met. Peter Hartmann
