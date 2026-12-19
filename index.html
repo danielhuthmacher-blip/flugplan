@@ -125,6 +125,23 @@ html.storymode body{background:#14263a}
 .longread .turn{font-weight:700;font-style:italic;margin-top:18px}
 .actimg{height:200px;margin:-34px -22px 18px;background-size:cover;background-position:center;position:relative}
 .actimg span{position:absolute;right:8px;bottom:6px;font-size:10px;background:rgba(0,0,0,.35);padding:1px 6px;border-radius:6px}
+
+.ghbar{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;height:70px;margin:10px 0 16px;align-items:end}
+.ghbar div{position:relative;height:100%;display:flex;align-items:flex-end}
+.ghbar i{display:block;width:100%;border-radius:4px 4px 0 0}
+.ghbar b{position:absolute;left:15%;right:15%;height:2px;background:var(--ink);opacity:.55}
+.ghbar span{position:absolute;bottom:-16px;left:0;right:0;text-align:center;font-size:10px;color:var(--mute)}
+.ghcount,.ghtimer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0 4px}
+.ghcount .cta:not(.dark),.ghtimer .cta{background:var(--go);color:#fff}
+.ghcount .cta,.ghtimer .cta{min-height:56px;font-size:18px;padding:12px 20px}
+.ghcount b,.ghtimer b{font-size:20px}
+
+.swipe{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:8px -22px;padding:4px 22px 10px;-webkit-overflow-scrolling:touch}
+.swipe .scard{flex:0 0 84%;scroll-snap-align:center;background:rgba(255,255,255,.96);color:#1d2833;border-radius:20px;padding:14px}
+.swipe .scard a{color:var(--alp)}
+.ghcount.big .cta,.ghtimer.big .cta{min-height:72px;font-size:20px;padding:16px 26px}
+.ghtimer.big b{font-size:32px}
+.tally{font-size:28px!important;font-weight:800;margin:8px 0}
 .jthumbs img{width:72px;height:72px;object-fit:cover;border-radius:12px}
 
 </style>
@@ -535,8 +552,8 @@ function airMass(day){
 
 /* ---------- Ansichten ---------- */
 let D=null, view='heute', fday=0, mapDay=0, err='';
-const views={woche:vWoche,heute:vHeute,fliegen:vFliegen,training:vTraining,flug:vFlug,journal:vJournal,mehr:vMehr};
-function show(v){view=v;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('#hero').style.display='none';document.documentElement.classList.toggle('storymode',(v==='heute'&&!!D)||v==='flug');$('#view').innerHTML=views[v]();if((v==='heute'&&D)||v==='flug'||v==='woche')initStory();else if(v==='journal')fillPhotos();else if(v==='training')fillThumbs()}
+const views={ground:vGround,ghtrain:vGhTrain,ghdebrief:vGhDebrief,woche:vWoche,heute:vHeute,fliegen:vFliegen,training:vTraining,flug:vFlug,journal:vJournal,mehr:vMehr};
+function show(v){view=v;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('#hero').style.display='none';const SM=['flug','ground','ghtrain','ghdebrief'];document.documentElement.classList.toggle('storymode',(v==='heute'&&!!D)||SM.includes(v));$('#view').innerHTML=views[v]();if((v==='heute'&&D)||v==='woche'||SM.includes(v))initStory();else if(v==='journal')fillPhotos();else if(v==='training')fillThumbs()}
 function rec(){const k=dayKey();return S.days[k]||(S.days[k]={steps:{},topic:null,guess:null,seen:null,note:''})}
 
 /* ---------- Fortsetzungen: dieselbe Lage an mehreren Tagen ---------- */
@@ -798,7 +815,7 @@ function vHeute(){
  h+='<section class="ch" '+st(best?.win?'#2c7a3f':'#5a5f6b',best?.win?'#8cc96b':'#9aa3ad')+'><div class="kick">Kapitel 5 · Fliegen</div>';
  if(best){const w=best.win||best.win1, mid=best.hrs.find(x=>x.hr===13)||best.hrs[0];
   h+='<h2>'+esc(best.site.name)+', '+w.a+' bis '+(w.e+1)+' Uhr</h2><div class="panel reveal-in" style="display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center">'+rose(best.site.dirs||[],mid?.w,72)+'<p style="margin:0">'+(best.win?'Startrichtung und Wind passen zusammen.':'Geht, mit Einschränkungen: '+esc([...new Set(best.hrs.flatMap(x=>x.why))].slice(0,2).join(', '))+'.')+(best.ceil?' Thermik bis etwa '+fmtM(best.ceil)+'.':'')+'</p></div>'}
- else h+='<h2>Heute ist Bodentag</h2><p>'+esc([...new Set(siteResults(day).flatMap(r=>r.hrs.flatMap(x=>x.why)).map(x=>x.replace(/ \d+ km\/h/,'')))].slice(0,3).join(', ')||'Kein Startplatz passt zum Wind.')+'. Bodentage sind die besten Beobachtungstage.</p>';
+ else h+='<h2>Heute ist Bodentag</h2><p>'+esc([...new Set(siteResults(day).flatMap(r=>r.hrs.flatMap(x=>x.why)).map(x=>x.replace(/ \d+ km\/h/,'')))].slice(0,3).join(', ')||'Kein Startplatz passt zum Wind.')+'. Bodentage sind die besten Beobachtungstage.</p><p><button class="cta" data-v="ground">🪁 Kannst du heute groundhandeln? →</button></p>';
  {const L=D.pg?.[day];if(L?.length){const pb=L.slice().sort((a,b)=>b.fly-a.fly)[0];h+='<div class="panel"><div class="kick" style="opacity:.9">Dritte Meinung: Paraglidable</div><p style="margin:.3em 0 0;font-size:16px">'+esc(pb.name)+': <b>'+pct(pb.fly)+'</b> Flugwahrscheinlichkeit.'+(!best?.win&&pb.fly>=.6?' Paraglidable sieht mehr als das Modell hier. Wer hat recht?':best?.win&&pb.fly<.35?' Paraglidable ist deutlich skeptischer. Woran könnte das liegen?':'')+'</p></div>'}}
  h+='<p><button class="cta" data-v="fliegen">Alle Startplätze ansehen</button></p><p class="small" style="opacity:.85">Modellvorschlag. Ob es fliegbar ist, entscheidest du am Start.</p><div class="next">Zum Abschluss ↓</div></section>';
  // 6 Auflösung und Ausblick
@@ -879,6 +896,7 @@ function vFliegen(){
   (mw.ws>=6?'Dazu passen Startplätze, die nach '+DIRTXT(mw.wd)+' ausgerichtet sind'+(mw.ws<12?'. Bei so wenig Wind zählt auch die Sonne am Hang.':'.'):'Die Sonne entscheidet: vormittags Osthänge, mittags Südhänge, nachmittags Westhänge.')+'</p></div></section>';
  h+=pgCard(day);
  const top=res.filter(r=>r.known&&r.win).slice(0,3);
+ h+='<button class="fcard" data-v="ground" style="grid-template-columns:48px 1fr;background:linear-gradient(135deg,#7a3f12,#e8a04b);color:#fff;border:0"><b style="font-size:30px;text-align:center">🪁</b><div><b>'+(top.length?'Groundhandling':'Kein Flugwetter? Groundhandling!')+'</b><br><span class="small">Wind-Check für deine Plätze und dein Trainer</span></div></button>';
  if(top.length){
   h+='<section class="card" style="border-color:var(--go)"><p class="mute">Vorschlag: Startrichtung passt zum Wind</p>';
   top.forEach((r,i)=>{const w=r.win, mid=r.hrs.find(x=>x.hr===Math.round((w.a+w.e)/2))||r.hrs[0];
@@ -922,6 +940,7 @@ function vMehr(){
   '<div class="card"><h3>Dein Tal für den Talwind</h3><label for="vn">Name</label><input id="vn" value="'+esc(V.name)+'"><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px"><div><label for="vla">Breite</label><input id="vla" inputmode="decimal" value="'+V.lat+'"></div><div><label for="vlo">Länge</label><input id="vlo" inputmode="decimal" value="'+V.lon+'"></div><div><label for="vup">Talwind aus (°)</label><input id="vup" type="number" value="'+V.up+'"></div></div><p class="mute">Talwind aus: Richtung, aus der der Wind tagsüber taleinwärts kommt. Im Inntal bei Oberaudorf etwa 20° (Nordnordost).</p></div>'+
   '<div class="card"><h3>Deine Grenzwerte</h3>'+[['launchWind','Startwind (km/h)'],['upperWind','Wind auf 3.000 m (km/h)'],['leeUpper','Lee: Wind von hinten über dem Grat (km/h)'],['gustSpread','Böenabstand (km/h)'],['foehnHpa','Föhn Bozen–Innsbruck (hPa)'],['cloudLow','Tiefe Wolken (%)']].map(([k,t])=>'<label for="l_'+k+'">'+t+'</label><input id="l_'+k+'" type="number" value="'+L[k]+'">').join('')+'</div>'+
   '<div class="card"><h3>Wettermodell</h3><p class="small">Gerechnet wird mit ICON-D2 des DWD (2 km), übermorgen mit ICON-EU. Das Schweizer ICON-CH1 (1 km) erscheint als zweite Meinung beim Startplatz.</p><label style="display:flex;gap:8px;align-items:center"><input id="ch1" type="checkbox"'+(S.ch1?' checked':'')+' style="width:auto"> Startwind, Böen und tiefe Wolken aus ICON-CH1 nehmen</label></div>'+
+  '<div class="card"><h3>Groundhandling-Plätze</h3><p class="small">Eine Zeile pro Platz: Name; Breite; Länge. Die Koordinaten sind vorbelegt und nur ungefähr, prüf sie auf der Karte.</p><textarea id="ghsp" rows="5" style="font-family:ui-monospace,monospace;font-size:13px">'+esc(ghSpots().map(x=>x.name+'; '+x.lat+'; '+x.lon).join('\n'))+'</textarea></div>'+
   '<div class="card"><h3>Paraglidable</h3><p class="small">Dein API-Schlüssel gilt für bis zu 10 Spots, die du auf <a href="https://paraglidable.com/?api" target="_blank" rel="noopener">paraglidable.com</a> auf der Karte anlegst. Der Schlüssel bleibt nur in dieser App auf diesem Gerät.</p><label for="pgk">API-Schlüssel</label><input id="pgk" autocomplete="off" autocapitalize="off" spellcheck="false" value="'+esc(S.pgKey||'')+'"></div>'+
   '<p><button class="btn" data-act="saveset">Speichern und neu laden</button></p>'+
   '<div class="card small"><h3>Woher die Daten kommen</h3><p>Wetter: ICON-D2 und ICON-EU des DWD, ICON-CH1 von MeteoSchweiz, über <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0). Flugwahrscheinlichkeit: <a href="https://paraglidable.com/" target="_blank" rel="noopener">Paraglidable</a>. Startplätze: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL). Text: Deutscher Wetterdienst. Ländergrenzen: Natural Earth.</p>'+
@@ -1136,6 +1155,142 @@ function vWoche(){
  return h;
 }
 
+/* ---------- Groundhandling: Check, Trainer, Debriefing ---------- */
+const GH_SPOTS=[{name:'Großkarolinenfeld',lat:47.8917,lon:12.0789},{name:'Brannenburg Landeplatz',lat:47.742,lon:12.108},{name:'Nußdorf Sportplatz',lat:47.739,lon:12.153},{name:'Hochries Landeplatz',lat:47.785,lon:12.201}];
+const ghSpots=()=>S.ghSpots?.length?S.ghSpots:GH_SPOTS;
+let GH=null, ghLoad=false, ghDay=0, ghSess=null;
+async function loadGH(){
+ if(ghLoad) return; ghLoad=true;
+ try{
+  if(DEMO){GH=ghSpots().map((s,i)=>({...s,hours:[0,1,2].flatMap(d=>[...Array(24)].map((_,hr)=>{const day=dayKey(addDays(new Date(),d));const base=[18,24,12,30][i]+(hr-13)*(i===1?1.5:.8);return {day,hr,w:Math.max(2,base-(hr<9||hr>16?10:0)),d:[90,80,250,60][i],g:Math.max(4,base+[4,9,6,14][i]),pr:hr===16&&i===2?0.4:0,isDay:hr>=8&&hr<=16}}))}))}
+  else{const P=ghSpots();const u='https://api.open-meteo.com/v1/forecast?latitude='+P.map(p=>p.lat.toFixed(4)).join(',')+'&longitude='+P.map(p=>p.lon.toFixed(4)).join(',')+'&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation,is_day&models=icon_seamless&forecast_days=3&timezone=Europe%2FBerlin';
+   const J=await omGet(u);GH=J.map((j,i)=>({...P[i],hours:j.hourly.time.map((t,k)=>({day:t.slice(0,10),hr:+t.slice(11,13),w:j.hourly.wind_speed_10m[k],d:j.hourly.wind_direction_10m[k],g:j.hourly.wind_gusts_10m[k],pr:j.hourly.precipitation[k]??0,isDay:!!j.hourly.is_day[k]}))}))}
+ }catch(x){GH={err:String(x.message||x)}}
+ ghLoad=false; if(!DEMO&&view==='ground'){const y=scrollY;show('ground');scrollTo(0,y)}
+}
+function ghRate(h){ // 0 nicht, 1 geht, 2 ideal
+ if(!h.isDay||h.pr>=0.1) return {s:0,why:!h.isDay?'dunkel':'Regen'};
+ const sp=h.g-h.w;
+ if(h.w>=15&&h.w<=28&&sp<=10) return {s:2,why:'ideal'};
+ if(h.w>=11&&h.w<=32&&sp<=15) return {s:1,why:h.w<15?'eher schwach':h.w>28?'kräftig':'böig'};
+ return {s:0,why:h.w<11?'zu schwach':h.w>32?'zu stark':'zu böig'};
+}
+function ghWindow(sp,day){
+ const H=sp.hours.filter(h=>h.day===day&&h.hr>=7&&h.hr<=18).map(h=>({...h,r:ghRate(h)}));
+ let best=null,cur=null;
+ for(const h of H){if(h.r.s>=1){if(!cur)cur={a:h.hr,e:h.hr,hs:[h]};else{cur.e=h.hr;cur.hs.push(h)}}else{if(cur){best=ghBetter(cur,best);cur=null}}}
+ if(cur) best=ghBetter(cur,best);
+ if(best){const ws=best.hs.map(h=>h.w),m=ws.reduce((s,x)=>s+x,0)/ws.length;best.mean=m;best.steady=Math.max(...ws)-Math.min(...ws);best.gust=Math.max(...best.hs.map(h=>h.g));
+  const u=best.hs.reduce((s,h)=>s+Math.sin(h.d*Math.PI/180),0),v=best.hs.reduce((s,h)=>s+Math.cos(h.d*Math.PI/180),0);best.dir=(Math.atan2(u,v)*180/Math.PI+360)%360;best.ideal=best.hs.filter(h=>h.r.s===2).length}
+ return {H,best};
+}
+function ghBetter(a,b){const sc=w=>w.hs.reduce((s,h)=>s+h.r.s,0)-(Math.max(...w.hs.map(h=>h.w))-Math.min(...w.hs.map(h=>h.w)))/10;return !b||sc(a)>sc(b)?a:b}
+const GH_LEVELS=[
+ {t:'Stufe 1: Sicher aufbauen und aufziehen',wind:[5,15],ex:[
+  {k:'g1',t:'Auslegen und Leinencheck',how:'Schirm bogenförmig auslegen, Tragegurte sortieren, Leinen von unten nach oben frei, Bremsen frei. Laut die Checkpunkte sagen.',type:'reps',goal:5,good:5,tip:'Immer dieselbe Reihenfolge. Routine ist am Startplatz deine Sicherheit.'},
+  {k:'g2',t:'Vorwärts aufziehen',how:'Mit gestreckten Armen an den A-Gurten gleichmäßig anlaufen, Schirm bis über den Kopf, mit Bremse stoppen, 3 Sekunden halten, kontrolliert ablegen.',type:'reps',goal:10,good:7,tip:'Nicht an den A-Gurten ziehen, sondern mit dem Körper laufen. Die Arme führen nur.'},
+  {k:'g3',t:'Kontrolliert ablegen',how:'Schirm aus dem Zenit mit beiden Bremsen tief oder an den C/D-Gurten ablegen, dabei zum Schirm hingehen.',type:'reps',goal:10,good:8,tip:'Beim Ablegen immer auf den Schirm zugehen. So nimmt er dich nicht mit.'}]},
+ {t:'Stufe 2: Rückwärts und Kontrolle',wind:[12,22],ex:[
+  {k:'g4',t:'Rückwärts eindrehen und aufziehen',how:'Zum Schirm drehen, richtige Seite eindrehen, Schirm mit A-Gurten zügig aufziehen, über dem Kopf mit Bremsen stoppen.',type:'reps',goal:10,good:8,tip:'Vor jedem Aufziehen laut sagen, über welche Schulter du ausdrehst. Falsche Seite ist der häufigste Fehler.'},
+  {k:'g5',t:'Schirm über dem Kopf halten',how:'Rückwärts aufgezogen, Schirm nur mit Bremsen und Körperposition über dir halten. Zeit messen.',type:'time',goal:60,tip:'Unter den Schirm laufen statt an den Bremsen zu reißen. Der Körper steuert, die Bremsen korrigieren.'},
+  {k:'g6',t:'Seitliches Wegkippen korrigieren',how:'Wenn der Schirm zu einer Seite kippt: unter die Kappe laufen, leicht gegenbremsen, wieder zentrieren.',type:'reps',goal:10,good:7,tip:'Erst laufen, dann bremsen. Wer nur bremst, zieht den Schirm zu Boden.'}]},
+ {t:'Stufe 3: Bewegen und Startablauf',wind:[15,25],ex:[
+  {k:'g7',t:'Gehen mit Schirm über dem Kopf',how:'Schirm stabil halten und 20 Meter seitlich, vorwärts und rückwärts gehen.',type:'reps',goal:6,good:5,tip:'Kleine Schritte, Blick immer wieder zum Schirm, dann nach vorn.'},
+  {k:'g8',t:'Aufziehen, ausdrehen, Startlauf',how:'Rückwärts aufziehen, kontrollieren, zur richtigen Seite ausdrehen, 5 kräftige Startlaufschritte. Vorher Go/No-Go laut sagen.',type:'reps',goal:10,good:8,tip:'Der Startentscheid fällt, wenn der Schirm stabil über dir steht. Nicht vorher.'},
+  {k:'g9',t:'Einklapper am Boden öffnen',how:'Bei stehendem Schirm einseitig A-Leine anlegen, Einklapper erzeugen, mit Gegenbremse und Gewicht wieder öffnen.',type:'reps',goal:8,good:6,tip:'Erst Richtung halten, dann öffnen. Dieselbe Reihenfolge wie in der Luft.'}]},
+ {t:'Stufe 4: Kräftiger und böiger Wind',wind:[20,28],ex:[
+  {k:'g10',t:'Dosiertes Aufziehen bei kräftigem Wind',how:'Bei 20 bis 28 km/h mit wenig Zug an den A-Gurten aufziehen, dem Schirm entgegengehen, sofort stabilisieren.',type:'reps',goal:10,good:8,tip:'Bei starkem Wind auf den Schirm zugehen, während er steigt. So bleibst du am Boden.'},
+  {k:'g11',t:'Böen abfangen',how:'Schirm 60 Sekunden in böigem Wind halten, Böen mit Schritten und dosierter Bremse ausgleichen.',type:'time',goal:60,tip:'Die Böe spürst du zuerst im Gurtzeug. Reagiere mit den Füßen, nicht nur mit den Händen.'},
+  {k:'g12',t:'Ablegen im kräftigen Wind',how:'Schirm bei über 20 km/h sicher ablegen: zum Schirm drehen, C/D-Gurte ziehen, hingehen, Kappe zusammenraffen.',type:'reps',goal:8,good:7,tip:'Das ist deine Notbremse am Boden. Übe sie, bevor du sie brauchst.'}]}];
+const GH_EX=GH_LEVELS.flatMap((l,i)=>l.ex.map(e=>({...e,lv:i})));
+function ghProg(k){ // Festigung: Ziel in zwei verschiedenen Sessions erreicht
+ const ss=(S.gh?.sessions||[]).filter(s=>s.ex?.[k]); const hits=ss.filter(s=>{const e=s.ex[k],x=GH_EX.find(y=>y.k===k);return x.type==='time'?(e.best||0)>=x.goal:(e.good||0)>=x.good&&(e.n||0)>=x.goal}).map(s=>s.date);
+ const days=[...new Set(hits)];return {tries:ss.length,hits:days.length,solid:days.length>=2,last:ss.at(-1)?.ex[k]};
+}
+function ghLevel(){for(let i=0;i<GH_LEVELS.length;i++){if(!GH_LEVELS[i].ex.every(e=>ghProg(e.k).solid))return i}return GH_LEVELS.length}
+function ghSuggest(wind){ // passende Übungen für den Wind heute
+ const L=Math.min(ghLevel(),GH_LEVELS.length-1), open=GH_EX.filter(e=>e.lv<=L&&!ghProg(e.k).solid), fit=x=>!wind||(wind>=GH_LEVELS[x.lv].wind[0]-3&&wind<=GH_LEVELS[x.lv].wind[1]+3);
+ const pick=[...open.filter(fit),...open.filter(e=>!fit(e))].slice(0,3);
+ if(pick.length<3){for(const e of GH_EX.filter(e=>e.lv<=L&&ghProg(e.k).solid&&fit(e))){if(pick.length>=3)break;pick.push(e)}}
+ return pick;
+}
+function ghExp(name){const ss=(S.gh?.sessions||[]).filter(x=>x.spot===name&&x.feel);if(!ss.length)return '';const c={};ss.forEach(x=>c[x.feel]=(c[x.feel]||0)+1);const [f,n]=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];return 'Deine Erfahrung hier: '+f.toLowerCase()+' ('+n+' von '+ss.length+(ss.length===1?' Session':' Sessions')+').'}
+function windBar(H){return '<div class="ghbar">'+H.map(h=>{const c=h.r.s===2?'var(--go)':h.r.s===1?'#e0a800':h.isDay?'#c0504d':'rgba(128,128,128,.35)';return '<div title="'+h.hr+' Uhr"><i style="height:'+Math.min(100,h.w/35*100)+'%;background:'+c+'"></i><b style="bottom:'+Math.min(100,h.g/35*100)+'%"></b><span>'+(h.hr%2?'':h.hr)+'</span></div>'}).join('')+'</div>'}
+const GH_HARD=['Schirm schießt vor','Kippt zur Seite','Falsch eingedreht','Leinen verdreht','Zu viel Zug','Kraft und Ausdauer','Wind zu böig'];
+const GH_FIX={'Schirm schießt vor':'Früher und dosierter anbremsen, sobald der Schirm über dir ist. Übe das Stoppen im Zenit (Stufe 1).','Kippt zur Seite':'Unter die Kappe laufen, bevor du bremst. Nächstes Mal Schwerpunkt auf „Seitliches Wegkippen korrigieren“.','Falsch eingedreht':'Vor jedem Aufziehen laut die Ausdrehseite sagen. Mach 5 trockene Eindreh-Durchgänge ohne Wind.','Leinen verdreht':'Beim Auslegen die Tragegurte einmal komplett durchgehen. Leinencheck vor jeder Serie.','Zu viel Zug':'Dem Schirm entgegengehen, statt dich dagegenzustemmen. Bei mehr Wind weniger an den A-Gurten ziehen.','Kraft und Ausdauer':'Kürzere Serien mit Pausen. 20 gute Wiederholungen bringen mehr als 50 müde.','Wind zu böig':'Bei Böen die Übungen zum Halten wählen und früher ablegen. Böig heißt auch: Leewirbel in der Nähe?'};
+function vGround(){
+ const top0='<div class="story"><section class="ch" style="--c1:#7a3f12;--c2:#e8a04b"><button class="linkbtn back" data-v="fliegen">← Fliegen</button><div class="kick">Groundhandling</div>';
+ if(!GH){loadGH();if(GH) return vGround();return top0+'<h1>Der Wind wird gelesen …</h1><p>Die App schaut, wo bei dir heute der Wind passt.</p></section></div>'}
+ if(GH.err) return top0+'<h1>Wind nicht erreichbar</h1><p>'+esc(GH.err)+'</p><p><button class="cta" data-act="ghreload">Nochmal laden</button></p></section></div>';
+ const day=dayKey(addDays(new Date(),ghDay)), res=GH.map(s=>({s,...ghWindow(s,day)})).sort((a,b)=>(b.best?.ideal||0)-(a.best?.ideal||0)||((b.best?.hs.length||0)-(a.best?.hs.length||0)));
+ const top=res[0], b=top?.best, M=b?.ideal?['#1f7a4d','#6cc59a']:b?['#a77a12','#e8c15a']:['#4a5160','#8d96a3'], dl=['heute','morgen','übermorgen'][ghDay];
+ const wind=b?r0(b.mean):null, plan=ghSuggest(wind), L=ghLevel();
+ let h='<div class="prog" aria-hidden="true">'+'<i></i>'.repeat(4)+'</div><div class="story">';
+ // Titel
+ h+='<section class="ch cover" style="--c1:'+M[0]+';--c2:'+M[1]+'"><button class="linkbtn back" data-v="fliegen">← Fliegen</button><div class="kick">Groundhandling '+dl+'</div>'+
+  '<div class="opts" style="margin:6px 0 10px">'+['Heute','Morgen','Übermorgen'].map((t,i)=>'<button class="opt" data-ghday="'+i+'" style="min-height:34px;padding:4px 12px;border:0;background:rgba(255,255,255,'+(ghDay===i?'.95':'.2')+');color:'+(ghDay===i?'#14263a':'#fff')+'">'+t+'</button>').join('')+'</div>';
+ if(b) h+='<h1>'+(b.ideal?'Ja, raus auf die Wiese!':'Geht, mit Abstrichen')+'</h1><p>'+esc(top.s.name)+', '+b.a+' bis '+(b.e+1)+' Uhr. Im Schnitt '+r0(b.mean)+' km/h aus '+DIRTXT(b.dir)+', Böen bis '+r0(b.gust)+' km/h. '+(b.steady<=5?'Sehr gleichmäßig.':b.steady<=10?'Einigermaßen gleichmäßig.':'Der Wind schwankt deutlich.')+'</p><div class="chips"><span class="chip">🪁 '+esc(top.s.name)+'</span><span class="chip">'+b.a+'–'+(b.e+1)+' Uhr</span><span class="chip">'+r0(b.mean)+' km/h</span></div>';
+ else h+='<h1>'+(ghDay?'Kein passender Wind':'Heute bleibt der Schirm im Sack')+'</h1><p>'+esc([...new Set(res.flatMap(r=>r.H.filter(x=>x.isDay).map(x=>x.r.why)))].filter(x=>x!=='ideal').slice(0,3).join(', '))+'. Kein Grund für einen verlorenen Tag: Leinencheck im Garten, Eindrehen trocken üben, oder schau auf morgen.</p>';
+ h+='<div class="next">Wo der Wind passt ↓</div></section>';
+ // Plätze zum Wischen
+ h+='<section class="ch" style="--c1:#0f5c6e;--c2:#3aa0a8"><div class="kick">Kapitel 1 · Deine Plätze</div><h2>'+(b?'Wisch durch deine Plätze':'So sieht es an deinen Plätzen aus')+'</h2><div class="swipe reveal-in">'+
+  res.map(r=>{const w=r.best;return '<div class="scard"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><b style="font-size:18px">'+esc(r.s.name)+'</b><b style="color:'+(w?.ideal?'#1f7a4d':w?'#a77a12':'#8d96a3')+'">'+(w?w.a+'–'+(w.e+1)+' Uhr':'—')+'</b></div>'+windBar(r.H)+
+   '<p class="small" style="margin:8px 0 0">'+(w?r0(w.mean)+' km/h aus '+DIRTXT(w.dir)+', Böen bis '+r0(w.gust):'Kein passendes Fenster')+'</p>'+(ghExp(r.s.name)?'<p class="small" style="margin:4px 0 0">🧭 '+esc(ghExp(r.s.name))+'</p>':'')+
+   '<p class="small" style="margin:6px 0 0"><a href="https://www.google.com/maps?q='+r.s.lat+','+r.s.lon+'" target="_blank" rel="noopener">Auf der Karte</a></p></div>'}).join('')+'</div>'+
+  '<p class="small" style="opacity:.9">Grün ideal (15 bis 28 km/h, gleichmäßig) · Gelb geht · Rot nicht · Strich: Böen</p><div class="next">'+(res.length>1?'← Zur Seite wischen für die anderen Plätze':'')+'<br>Dein Plan ↓</div></section>';
+ // Plan
+ h+='<section class="ch" style="--c1:#7a3f12;--c2:#e8a04b"><div class="kick">Kapitel 2 · Dein Plan</div><h2>'+(L>=GH_LEVELS.length?'Alle Stufen gefestigt: Feinschliff':esc(GH_LEVELS[L].t.split(': ')[1]))+'</h2>'+
+  '<div class="route">'+GH_LEVELS.map((l,i)=>'<div class="stop'+(i<L?' done':i===L?' now':'')+'"><b>'+(i<L?'✓':i+1)+'</b><span>'+['Aufbauen','Kontrolle','Bewegen','Kräftig'][i]+'</span></div>').join('<i></i>')+'</div>'+
+  '<p>'+(wind?'Für '+wind+' km/h passen heute':'Als Nächstes stehen an')+':</p>'+plan.map((e,i)=>'<div class="panel"><b>'+(i+1)+'. '+esc(e.t)+'</b><br><span class="small">Ziel: '+(e.type==='time'?e.goal+' Sekunden am Stück':e.good+' von '+e.goal+' sauber')+(ghProg(e.k).hits?' · schon 1 von 2 Tagen':'')+'</span></div>').join('')+
+  '<p><button class="cta" data-act="ghstart">Session starten →</button></p><div class="next">Bevor du losfährst ↓</div></section>';
+ // Vor Ort
+ h+='<section class="ch" style="--c1:#24365e;--c2:#4f6ea6"><div class="kick">Kapitel 3 · Vor Ort</div><h2>Erst schauen, dann auspacken</h2>'+
+  '<div class="panel"><p style="margin:0">Die Prognose gilt für 10 m über freiem Gelände. Hinter Bäumen, Häusern und in Tälern sieht es oft anders aus. Schau kurz vorher auf eine Live-Station: <a href="https://holfuy.com/de/map" target="_blank" rel="noopener">Holfuy-Karte</a>.</p></div>'+
+  '<div class="panel"><p style="margin:0">Vor Ort: Fahne, Gras, Baumwipfel. Steht der Wind gleichmäßig an, oder kommt er in Stößen? Stöße riechen nach Lee.</p></div>'+
+  '<p class="small" style="opacity:.9">Nur wo Groundhandling erlaubt ist, mit Abstand zu Zäunen, Leitungen und Straßen. Helm und Handschuhe auch am Boden. Neues im kräftigen Wind zuerst mit Fluglehrer.</p>'+
+  '<p><button class="cta" data-act="ghstart">Los geht’s →</button></p></section></div>';
+ return h;
+}
+function vGhTrain(){
+ const L=ghLevel(), sess=S.gh?.sessions||[];
+ let wind=null;try{const day=dayKey(addDays(new Date(),ghDay));const w=GH&&!GH.err?GH.map(s=>ghWindow(s,day).best).filter(Boolean).sort((a,b)=>b.ideal-a.ideal)[0]:null;wind=w?r0(w.mean):null}catch(x){}
+ const pick=ghSess?ghSess.list.map(k=>GH_EX.find(e=>e.k===k)):ghSuggest(wind);
+ let h='<div class="prog" aria-hidden="true">'+'<i></i>'.repeat(pick.length+2)+'</div><div class="story">';
+ h+='<section class="ch cover" style="--c1:#7a3f12;--c2:#e8a04b"><button class="linkbtn back" data-v="ground">← Wind-Check</button><div class="kick">Groundhandling-Trainer</div><h1>'+(ghSess?'Deine Session läuft':L>=GH_LEVELS.length?'Alle Stufen gefestigt':esc(GH_LEVELS[L].t))+'</h1>'+
+  '<div class="route">'+GH_LEVELS.map((l,i)=>'<div class="stop'+(i<L?' done':i===L?' now':'')+'"><b>'+(i<L?'✓':i+1)+'</b><span>'+['Aufbauen','Kontrolle','Bewegen','Kräftig'][i]+'</span></div>').join('<i></i>')+'</div>'+
+  '<p>'+(ghSess?'Drei Übungen, eine pro Seite. Wisch nach unten, zähl mit, und hör auf, bevor du müde wirst.':(sess.length?sess.length+(sess.length===1?' Session':' Sessions')+' bisher. ':'Deine erste Session. ')+'Eine Übung ist gefestigt, wenn du ihr Ziel an zwei verschiedenen Tagen schaffst. Dann öffnet sich die nächste Stufe.')+'</p>'+
+  (ghSess?'':'<p><button class="cta" data-act="ghstart">Session starten'+(wind?' ('+wind+' km/h)':'')+'</button></p>')+'<div class="next">Übung 1 ↓</div></section>';
+ pick.forEach((e,i)=>{const p=ghProg(e.k),cur=ghSess?.ex[e.k],c=[['#1f6e8c','#4fb3c7'],['#2c7a3f','#8cc96b'],['#5a2d6e','#c0567a']][i%3];
+  h+='<section class="ch" style="--c1:'+c[0]+';--c2:'+c[1]+'"><div class="kick">Übung '+(i+1)+' · '+esc(GH_LEVELS[e.lv].t.split(':')[0])+(p.solid?' · gefestigt ✓':p.hits?' · 1 von 2 Tagen':'')+'</div><h2>'+esc(e.t)+'</h2><p>'+esc(e.how)+'</p>'+
+   '<div class="panel"><b>Ziel:</b> '+(e.type==='time'?e.goal+' Sekunden am Stück':e.good+' von '+e.goal+' sauber')+'</div>';
+  if(ghSess){ if(e.type==='time') h+='<div class="ghtimer big"><button class="cta" data-ghtime="'+e.k+'">'+(ghSess.run?.k===e.k?'■ Stopp':'▶ Start')+'</button><div><b>'+(cur?.best||0)+' s</b><br><span class="small">Bestzeit'+(cur?.tries?', '+cur.tries+' Versuche':'')+'</span></div></div>';
+   else h+='<div class="ghcount big"><button class="cta" data-ghrep="'+e.k+'" data-ok="1">✓ sauber</button><button class="cta dark" data-ghrep="'+e.k+'" data-ok="0">✗ daneben</button></div><p class="tally">'+(cur?.good||0)+' von '+(cur?.n||0)+' sauber'+((cur?.good||0)>=e.good&&(cur?.n||0)>=e.goal?' 🎯':'')+'</p>' }
+  h+='<p class="small" style="opacity:.95">💡 '+esc(e.tip)+'</p><div class="next">'+(i<pick.length-1?'Nächste Übung ↓':'Fertig? ↓')+'</div></section>'});
+ h+='<section class="ch" style="--c1:#3b1f5e;--c2:#a63e8c"><div class="kick">Abschluss</div>';
+ if(ghSess) h+='<h2>Schirm einpacken, Kopf auspacken</h2><p>Drei Minuten Debriefing, solange alles frisch ist. Genau das macht aus einer Session einen Fortschritt.</p><p><button class="cta" data-act="ghend">Zum Debriefing →</button></p><p><button class="linkbtn" data-act="ghswap">Lieber eine andere Übung</button></p>';
+ else h+='<h2>Bereit?</h2><p>Starte die Session, wenn du am Platz bist. Die Zähler erscheinen dann bei jeder Übung.</p><p><button class="cta" data-act="ghstart">Session starten</button></p>';
+ if(sess.length) h+='<div class="panel"><div class="kick">Zuletzt</div>'+sess.slice(-3).reverse().map(s=>'<p class="small" style="margin:.3em 0">'+new Date(s.date+'T12:00').toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short'})+(s.spot?', '+esc(s.spot):'')+(s.learn?': „'+esc(s.learn)+'“':'')+'</p>').join('')+'</div>';
+ h+='<p class="small" style="opacity:.85">Ersetzt keine Schulung. Neue Übungen im kräftigen Wind zuerst mit Fluglehrer oder erfahrener Begleitung.</p></section></div>';
+ return h;
+}
+function vGhDebrief(){
+ const s=ghSess; if(!s) return '<div class="story"><section class="ch"><h2>Keine laufende Session</h2><p><button class="cta" data-v="ghtrain">Zum Trainer</button></p></section></div>';
+ const done=Object.entries(s.ex), hit=([k,e])=>{const x=GH_EX.find(y=>y.k===k);return x.type==='time'?(e.best||0)>=x.goal:(e.good||0)>=x.good&&(e.n||0)>=x.goal}, newly=done.filter(hit);
+ const solidNow=newly.filter(([k])=>ghProg(k).hits>=1).map(([k])=>GH_EX.find(x=>x.k===k).t);
+ let h='<div class="prog" aria-hidden="true">'+'<i></i>'.repeat(4)+'</div><div class="story">';
+ h+='<section class="ch cover" style="--c1:#3b1f5e;--c2:#a63e8c"><div class="kick">Debriefing · '+esc(s.spot||'')+'</div><h1>'+(newly.length?'🎯 '+newly.length+(newly.length===1?' Ziel':' Ziele')+' erreicht':done.length?'Jede Wiederholung zählt':'Kurze Session')+'</h1>'+
+  done.map(([k,e])=>'<div class="panel"><b>'+esc(GH_EX.find(x=>x.k===k).t)+'</b><br><span class="small">'+(e.best!=null?e.best+' s Bestzeit':e.good+' von '+e.n+' sauber')+(hit([k,e])?' 🎯':'')+'</span></div>').join('')+
+  (solidNow.length?'<p><b>Mit heute gefestigt:</b> '+esc(solidNow.join(', '))+'.</p>':newly.length?'<p>Schaffst du das an einem zweiten Tag, ist die Übung gefestigt.</p>':'')+'<div class="next">Der Wind ↓</div></section>';
+ h+='<section class="ch" style="--c1:#0f5c6e;--c2:#3aa0a8"><div class="kick">Kapitel 1 · Der Wind</div><h2>War der Wind wie angesagt?</h2>'+(s.windFc?'<p>Angesagt waren '+s.windFc+' km/h'+(s.spot?' in '+esc(s.spot):'')+'.</p>':'')+
+  '<div class="finds">'+['Schwächer als angesagt','Wie angesagt','Stärker als angesagt','Böiger als angesagt'].map(o=>'<button class="find'+(s.feel===o?' on':'')+'" data-ghfeel="'+o+'">'+o+'</button>').join('')+'</div>'+
+  (s.feel&&s.feel!=='Wie angesagt'?'<p class="small">Die App merkt sich das für diesen Platz. Beim nächsten Wind-Check siehst du, wie du die Prognose dort lesen musst.</p>':'')+'<div class="next">Was schwierig war ↓</div></section>';
+ h+='<section class="ch" style="--c1:#7a3f12;--c2:#e8a04b"><div class="kick">Kapitel 2 · Was schwierig war</div><h2>Wo hat es gehakt?</h2><div class="finds">'+GH_HARD.map(o=>'<button class="find'+(s.hard?.includes(o)?' on':'')+'" data-ghhard="'+o+'">'+o+'</button>').join('')+'</div>'+
+  (s.hard?.length?s.hard.map(x=>'<div class="panel light"><b>'+esc(x)+'</b><br>'+esc(GH_FIX[x])+'</div>').join(''):'<p class="small">Nichts? Dann war es vielleicht zu leicht. Nächstes Mal darf es mehr Wind sein.</p>')+'<div class="next">Dein Satz ↓</div></section>';
+ h+='<section class="ch" style="--c1:#24365e;--c2:#4f6ea6"><div class="kick">Kapitel 3 · Mitnehmen</div><h2>Wie hat es sich angefühlt?</h2><div class="opts">'+[1,2,3,4,5].map(n=>'<button class="opt" data-ghmood="'+n+'" style="font-size:24px;border:0;background:rgba(255,255,255,'+(s.mood===n?'.95':'.2')+')">'+['😣','😕','🙂','😊','🤩'][n-1]+'</button>').join('')+'</div>'+
+  '<label for="ghlearn" style="color:#fff">Was nimmst du mit?</label><textarea id="ghlearn" rows="2" placeholder="Ein Satz für das nächste Mal">'+esc(s.learn||'')+'</textarea><p><button class="cta" data-act="ghsave">Session speichern</button></p></section></div>';
+ return h;
+}
+
 /* ---------- Training: IGC-Flüge ---------- */
 function parseIGC(txt){
  let date=null; const fx=[];
@@ -1303,6 +1458,7 @@ function vTraining(){
   h+='<h2>Weg geschafft 🎉</h2><p>Alle vier Stufen sind erledigt. Ab jetzt trainierst du gegen dich selbst.</p><div class="panel"><div class="kick" style="opacity:.9">Dein Rekord</div><p style="margin:.3em 0 0;font-size:22px;font-weight:800">'+(th?rec.toFixed(1).replace('.',',')+' m/s Steigen':rec.toFixed(1).replace('.',',')+' km vom Start')+'</p><p class="small" style="margin:.3em 0 0">Nächstes Ziel: '+(th?(rec+0.3).toFixed(1).replace('.',',')+' m/s im besten Bart. Such dir dafür den stärksten Bart des Tages, nicht den erstbesten.':Math.ceil(rec/5+1)*5+' km. Plane die Strecke am Boden mit Landemöglichkeiten.')+'</p></div>'}
   h+='</section>'}
  h+='</div>';
+ h+='<button class="fcard" data-v="ghtrain" style="grid-template-columns:48px 1fr;background:linear-gradient(135deg,#7a3f12,#e8a04b);color:#fff;border:0;margin-top:16px"><b style="font-size:30px;text-align:center">🪁</b><div><b>Groundhandling-Trainer</b><br><span class="small">'+(ghLevel()>=GH_LEVELS.length?'Alle Stufen gefestigt':esc(GH_LEVELS[ghLevel()].t))+'</span></div></button>';
  if(F.length){h+='<h2 style="margin:22px 0 4px">Deine Flüge</h2>';
   for(const f of F) h+='<button class="fcard" data-flight="'+f.id+'"><div class="fthumb" data-thumb="'+f.id+'"></div><div><b>'+esc(f.site)+'</b><br><span class="mute">'+new Date(f.date+'T12:00').toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short',year:'numeric'})+' · '+hm(f.st.dur)+'</span><br>'+(f.wx?'<span class="small" style="display:inline-block;margin:2px 0;padding:1px 8px;border-radius:99px;color:#fff;background:'+(MOOD[f.wx.k]||MOOD.ruhig)[0]+'">'+esc(TNAME[f.wx.k])+'-Tag</span><br>':'')+'<span class="small">'+f.st.n+' Bärte · '+f.st.maxD.toFixed(1).replace('.',',')+' km weit · '+fmtA(f.st.maxAlt)+'</span></div></button>'}
  h+='<p class="mute" style="margin:18px 0">Die Aufgaben sind Beobachtungsanregungen für Flüge, die du ohnehin machst. Sicherheit, Luftraum und Ausweichregeln gehen immer vor.</p>';
@@ -1354,6 +1510,13 @@ document.addEventListener('click',e=>{
  const R=rec(), y=scrollY;
  if(b.dataset.v){show(b.dataset.v);scrollTo(0,0);return}
  if(b.dataset.flight){openFlight(b.dataset.flight);return}
+ if(b.dataset.ghday){ghDay=+b.dataset.ghday;show('ground');return}
+ const ghKeep=()=>{S.ghCur=ghSess;save();const yy=scrollY;show(view);scrollTo(0,yy)};
+ if(b.dataset.ghrep&&ghSess){const k=b.dataset.ghrep,e=ghSess.ex[k]=ghSess.ex[k]||{n:0,good:0};e.n++;if(b.dataset.ok==='1')e.good++;ghKeep();return}
+ if(b.dataset.ghtime&&ghSess){const k=b.dataset.ghtime;if(ghSess.run?.k===k){const sec=Math.round((Date.now()-ghSess.run.t0)/1000),e=ghSess.ex[k]=ghSess.ex[k]||{best:0,tries:0};e.best=Math.max(e.best||0,sec);e.tries=(e.tries||0)+1;e.last=sec;ghSess.run=null}else ghSess.run={k,t0:Date.now()};ghKeep();return}
+ if(b.dataset.ghfeel&&ghSess){ghSess.feel=b.dataset.ghfeel;ghKeep();return}
+ if(b.dataset.ghhard&&ghSess){const x=b.dataset.ghhard;ghSess.hard=ghSess.hard||[];ghSess.hard=ghSess.hard.includes(x)?ghSess.hard.filter(y=>y!==x):[...ghSess.hard,x];ghSess.learn=$('#ghlearn')?.value||ghSess.learn;ghKeep();return}
+ if(b.dataset.ghmood&&ghSess){ghSess.mood=+b.dataset.ghmood;ghSess.learn=$('#ghlearn')?.value||ghSess.learn;ghKeep();return}
  if(b.dataset.guess){R.guess=b.dataset.guess;save();show('heute');return}
  if(b.dataset.seen){R.seen=b.dataset.seen;try{R.model=resolveText(R.topic,signals(dayKey()))}catch(x){}S.history=S.history.filter(x=>x.day!==dayKey());S.history.push({day:dayKey(),topic:R.topic});save();show('heute');return}
  if(b.dataset.topic){if(R.found?.length) return;R.topic=b.dataset.topic;R.guess=null;R.peek=false;save();show('heute');scrollTo(0,0);return}
@@ -1366,6 +1529,12 @@ document.addEventListener('click',e=>{
  if(b.dataset.fday){fday=+b.dataset.fday;show('fliegen');return}
  const a=b.dataset.act;
  if(a==='reload') load();
+ if(a==='ghreload'){GH=null;show('ground')}
+ if(a==='ghstart'){const day=dayKey(addDays(new Date(),ghDay));let best=null;try{best=GH&&!GH.err?GH.map(s=>({s,w:ghWindow(s,day).best})).filter(x=>x.w).sort((x,y)=>y.w.ideal-x.w.ideal)[0]:null}catch(x){}
+  const wind=best?r0(best.w.mean):null;ghSess={date:dayKey(),spot:best?.s.name||'',windFc:wind,list:ghSuggest(wind).map(e=>e.k),ex:{},run:null};S.ghCur=ghSess;save();show('ghtrain');scrollTo(0,0)}
+ if(a==='ghswap'&&ghSess){const L=Math.min(ghLevel(),GH_LEVELS.length-1),pool=GH_EX.filter(e=>e.lv<=L&&!ghSess.list.includes(e.k));if(pool.length){ghSess.list=[...ghSess.list.slice(1),pool.find(e=>!ghProg(e.k).solid)?.k||pool[0].k];S.ghCur=ghSess;save();show('ghtrain')}}
+ if(a==='ghend'&&ghSess){ghSess.run=null;show('ghdebrief');scrollTo(0,0)}
+ if(a==='ghsave'&&ghSess){ghSess.learn=$('#ghlearn')?.value.trim()||'';S.gh=S.gh||{sessions:[]};S.gh.sessions.push(ghSess);ghSess=null;S.ghCur=null;save();show('ghtrain');scrollTo(0,0)}
  if(a==='fnote'&&curFlight){curFlight.note=$('#fnote').value.trim();save();b.textContent='Gespeichert ✓'}
  if(a==='peek'){R.peek=true;save();show('heute');scrollTo(0,y)}
  if(a==='note'){R.note=$('#note').value.trim();save();show('journal');scrollTo(0,0)}
@@ -1377,6 +1546,7 @@ document.addEventListener('click',e=>{
   const vla=num('#vla'),vlo=num('#vlo'),vup=num('#vup');if(isFinite(vla)&&isFinite(vlo)&&isFinite(vup))S.valley={name:$('#vn').value.trim()||'Tal',lat:vla,lon:vlo,up:((vup%360)+360)%360};
   for(const k in S.lim){const v=num('#l_'+k);if(isFinite(v)&&v>0)S.lim[k]=v}
   S.ch1=!!$('#ch1')?.checked;S.pgKey=($('#pgk')?.value||'').trim();
+  {const L=($('#ghsp')?.value||'').split('\n').map(l=>l.split(';').map(x=>x.trim())).filter(x=>x.length>=3&&isFinite(+x[1])&&isFinite(+x[2])&&+x[1]).map(x=>({name:x[0],lat:+x[1],lon:+x[2]}));if(L.length){S.ghSpots=L;GH=null}}
   save();load();show('heute');scrollTo(0,0)}
 });
 document.addEventListener('change',async e=>{
@@ -1387,6 +1557,7 @@ document.addEventListener('change',async e=>{
 
 /* ---------- Laden ---------- */
 async function load(){
+ if(!ghSess&&S.ghCur&&S.ghCur.date===dayKey()) ghSess=S.ghCur;
  err='';
  try{
   let sites=SEED.map(s=>({...s,km:distKm(S.home,s)}));
