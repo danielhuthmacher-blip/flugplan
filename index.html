@@ -1225,19 +1225,20 @@ function vGround(){
  const day=dayKey(addDays(new Date(),ghDay)), res=GH.map(s=>({s,...ghWindow(s,day)})).sort((a,b)=>(b.best?.ideal||0)-(a.best?.ideal||0)||((b.best?.hs.length||0)-(a.best?.hs.length||0)));
  const top=res[0], b=top?.best, M=b?.ideal?['#1f7a4d','#6cc59a']:b?['#a77a12','#e8c15a']:['#4a5160','#8d96a3'], dl=['heute','morgen','übermorgen'][ghDay];
  const wind=b?r0(b.mean):null, plan=ghSuggest(wind), L=ghLevel();
- let h='<div class="prog" aria-hidden="true">'+'<i></i>'.repeat(4)+'</div><div class="story">';
+ let h='<div class="prog" aria-hidden="true">'+'<i></i>'.repeat(b?4:2)+'</div><div class="story">';
  // Titel
  h+='<section class="ch cover" style="--c1:'+M[0]+';--c2:'+M[1]+'"><button class="linkbtn back" data-v="fliegen">← Fliegen</button><div class="kick">Groundhandling '+dl+'</div>'+
   '<div class="opts" style="margin:6px 0 10px">'+['Heute','Morgen','Übermorgen'].map((t,i)=>'<button class="opt" data-ghday="'+i+'" style="min-height:34px;padding:4px 12px;border:0;background:rgba(255,255,255,'+(ghDay===i?'.95':'.2')+');color:'+(ghDay===i?'#14263a':'#fff')+'">'+t+'</button>').join('')+'</div>';
  if(b) h+='<h1>'+(b.ideal?'Ja, raus auf die Wiese!':'Geht, mit Abstrichen')+'</h1><p>'+esc(top.s.name)+', '+b.a+' bis '+(b.e+1)+' Uhr. Im Schnitt '+r0(b.mean)+' km/h aus '+DIRTXT(b.dir)+', Böen bis '+r0(b.gust)+' km/h. '+(b.steady<=5?'Sehr gleichmäßig.':b.steady<=10?'Einigermaßen gleichmäßig.':'Der Wind schwankt deutlich.')+'</p><div class="chips"><span class="chip">🪁 '+esc(top.s.name)+'</span><span class="chip">'+b.a+'–'+(b.e+1)+' Uhr</span><span class="chip">'+r0(b.mean)+' km/h</span></div>';
- else h+='<h1>'+(ghDay?'Kein passender Wind':'Heute bleibt der Schirm im Sack')+'</h1><p>'+esc((t=>t.charAt(0).toUpperCase()+t.slice(1))([...new Set(res.flatMap(r=>r.H.filter(x=>x.isDay).map(x=>x.r.why)))].filter(x=>x!=='ideal').slice(0,3).join(', ')))+'. Kein Grund für einen verlorenen Tag: Leinencheck im Garten, Eindrehen trocken üben, oder schau auf morgen.</p>';
+ else h+='<h1>'+(ghDay?'Kein passender Wind':'Heute bleibt der Schirm im Sack')+'</h1><p>'+esc((t=>t.charAt(0).toUpperCase()+t.slice(1))([...new Set(res.flatMap(r=>r.H.filter(x=>x.isDay).map(x=>x.r.why)))].filter(x=>x!=='ideal').slice(0,3).join(', ')))+'.</p><p>Es gibt noch viele andere schöne Sportarten. Falls du heute Zeit hast: Genieß den Tag auf andere Art. Der Wind kommt wieder.</p>';
  h+='<div class="next">Wo der Wind passt ↓</div></section>';
  // Plätze zum Wischen
  h+='<section class="ch" style="--c1:#0f5c6e;--c2:#3aa0a8"><div class="kick">Kapitel 1 · Deine Plätze</div><h2>'+(b?'Wisch durch deine Plätze':'So sieht es an deinen Plätzen aus')+'</h2><div class="swipe reveal-in">'+
   res.map(r=>{const w=r.best;return '<div class="scard"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><b style="font-size:18px">'+esc(r.s.name)+'</b><b style="color:'+(w?.ideal?'#1f7a4d':w?'#a77a12':'#8d96a3')+'">'+(w?w.a+'–'+(w.e+1)+' Uhr':'—')+'</b></div>'+windBar(r.H)+
    '<p class="small" style="margin:8px 0 0">'+(w?r0(w.mean)+' km/h aus '+DIRTXT(w.dir)+', Böen bis '+r0(w.gust):'Kein passendes Fenster')+'</p>'+(ghExp(r.s.name)?'<p class="small" style="margin:4px 0 0">🧭 '+esc(ghExp(r.s.name))+'</p>':'')+
    '<p class="small" style="margin:6px 0 0"><a href="https://www.google.com/maps?q='+r.s.lat+','+r.s.lon+'" target="_blank" rel="noopener">Auf der Karte</a></p></div>'}).join('')+'</div>'+
-  '<p class="small" style="opacity:.9">Grün ideal (15 bis 28 km/h, gleichmäßig) · Gelb geht · Rot nicht · Strich: Böen</p><div class="next">'+(res.length>1?'← Zur Seite wischen für die anderen Plätze':'')+'<br>Dein Plan ↓</div></section>';
+  '<p class="small" style="opacity:.9">Grün ideal (15 bis 28 km/h, gleichmäßig) · Gelb geht · Rot nicht · Strich: Böen</p><div class="next">'+(res.length>1?'← Zur Seite wischen für die anderen Plätze':'')+''+(b?'<br>Dein Plan ↓':'')+'</div></section>';
+ if(!b) return h+'</div>';
  // Plan
  h+='<section class="ch" style="--c1:#7a3f12;--c2:#e8a04b"><div class="kick">Kapitel 2 · Dein Plan</div><h2>'+(L>=GH_LEVELS.length?'Alle Stufen gefestigt: Feinschliff':esc(GH_LEVELS[L].t.split(': ')[1]))+'</h2>'+
   '<div class="route">'+GH_LEVELS.map((l,i)=>'<div class="stop'+(i<L?' done':i===L?' now':'')+'"><b>'+(i<L?'✓':i+1)+'</b><span>'+['Aufbauen','Kontrolle','Bewegen','Kräftig'][i]+'</span></div>').join('<i></i>')+'</div>'+
