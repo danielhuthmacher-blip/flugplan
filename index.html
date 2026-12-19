@@ -552,8 +552,8 @@ function airMass(day){
 
 /* ---------- Ansichten ---------- */
 let D=null, view='heute', fday=0, mapDay=0, err='';
-const views={ground:vGround,ghtrain:vGhTrain,ghdebrief:vGhDebrief,woche:vWoche,heute:vHeute,fliegen:vFliegen,training:vTraining,flug:vFlug,journal:vJournal,mehr:vMehr};
-function show(v){view=v;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('#hero').style.display='none';const SM=['flug','ground','ghtrain','ghdebrief'];document.documentElement.classList.toggle('storymode',(v==='heute'&&!!D)||SM.includes(v));$('#view').innerHTML=views[v]();if((v==='heute'&&D)||v==='woche'||SM.includes(v))initStory();else if(v==='journal')fillPhotos();else if(v==='training')fillThumbs()}
+const views={baerte:vBaerte,ground:vGround,ghtrain:vGhTrain,ghdebrief:vGhDebrief,woche:vWoche,heute:vHeute,fliegen:vFliegen,training:vTraining,flug:vFlug,journal:vJournal,mehr:vMehr};
+function show(v){view=v;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('#hero').style.display='none';const SM=['flug','ground','ghtrain','ghdebrief','baerte'];document.documentElement.classList.toggle('storymode',(v==='heute'&&!!D)||SM.includes(v));$('#view').innerHTML=views[v]();if((v==='heute'&&D)||v==='woche'||SM.includes(v))initStory();else if(v==='journal')fillPhotos();else if(v==='training')fillThumbs()}
 function rec(){const k=dayKey();return S.days[k]||(S.days[k]={steps:{},topic:null,guess:null,seen:null,note:''})}
 
 /* ---------- Fortsetzungen: dieselbe Lage an mehreren Tagen ---------- */
@@ -778,7 +778,7 @@ function vHeute(){
  const nowH=at(D.pts[0],day,Math.min(19,Math.max(8,new Date().getHours())))||g.noon;
  const facts=[g.th?(g.th.cu?'Basis '+fmtM(g.th.base):'Thermik bis '+fmtM(g.th.top)):null,g.w7?'3.000 m: '+r0(g.w7.ws)+' km/h '+compass(g.w7.wd):null,g.zero?'0 °C auf '+fmtM(g.zero):null].filter(Boolean);
  const done=R.found.length>0, open=done||R.peek;
- let h='<div class="prog" aria-hidden="true">'+'<i></i>'.repeat(7)+'</div><div class="story">';
+ let h='<div class="prog" aria-hidden="true">'+'<i></i>'.repeat(D.mods||!D.modsErr?8:7)+'</div><div class="story">';
  // 0 Titel
  h+='<section class="ch cover" id="cover" style="--c1:'+M[0]+';--c2:'+M[1]+(P?';background-image:url(img/'+P[0]+'.jpg)':'')+'">'+(P?'':'<svg class="coverSky" viewBox="0 0 400 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+skySVG(nowH,g.th)+'</svg>')+
   '<div class="credit" id="coverCredit">'+(P?'Foto: <a href="'+P[3]+'" target="_blank" rel="noopener">'+esc(P[1])+'</a>, '+P[2]:'')+'</div>'+
@@ -806,21 +806,24 @@ function vHeute(){
   '<p><label class="cta">📷 Himmel festhalten<input type="file" id="snap" accept="image/*" capture="environment" hidden></label></p><div class="thumbs" id="thumbs"></div>'+
   (T.safe?'<p class="small" style="opacity:.92">⚠︎ '+esc(T.safe)+'</p>':'')+
   '<h3 style="margin-top:14px">Was hast du entdeckt?</h3><div class="finds">'+T.seen.map(o=>'<button class="find'+(R.found.includes(o)?' on':'')+'" data-find="'+esc(o)+'">'+(R.found.includes(o)?'✓ ':'')+esc(o)+'</button>').join('')+'</div>'+
-  (done?'<div class="panel light reveal-card" id="reveal"><div class="kick" style="color:var(--alp)">🔭 Das steckt dahinter</div><p style="margin:.4em 0">'+esc(E?.res?E.res(g,y):resolveText(k,g))+'</p>'+((e=>e==null?'<p style="margin:0 0 8px;font-weight:700">📝 Hier misst nur dein Blick, das Modell kennt die Antwort nicht. Schreib in Kapitel 6 einen Satz dazu, dann kannst du morgen vergleichen.</p>':R.found.includes(T.seen[e])?'<p style="margin:0 0 8px;font-weight:700">🎯 Treffer: Du hast gesehen, was das Modell gerechnet hat.</p>':'<p style="margin:0 0 8px;font-weight:700">🤔 Spannend: Das Modell rechnete eher mit „'+esc(T.seen[e])+'“. Wer liegt richtig? Schau später noch einmal hin, das ist genau der Moment, in dem du lernst.</p>')((()=>{try{return E?(E.exp?E.exp(g,y):null):EXPECT[k]?.(g)}catch(x){return null}})()))+'<p class="small" style="margin:0 0 12px">Dein Fund: '+esc(R.found.join(', '))+'. Wenn sich der Himmel ändert, tipp einfach neu.</p><button class="cta dark" data-goto="4">Weiter: was macht dein Tal? ↓</button></div>':'<div class="next">Tipp an, was du siehst. Dann erfährst du, was dahintersteckt.</div>')+'</section>';
+  (done?'<div class="panel light reveal-card" id="reveal"><div class="kick" style="color:var(--alp)">🔭 Das steckt dahinter</div><p style="margin:.4em 0">'+esc(E?.res?E.res(g,y):resolveText(k,g))+'</p>'+((e=>e==null?'<p style="margin:0 0 8px;font-weight:700">📝 Hier misst nur dein Blick, das Modell kennt die Antwort nicht. Schreib im letzten Kapitel einen Satz dazu, dann kannst du morgen vergleichen.</p>':R.found.includes(T.seen[e])?'<p style="margin:0 0 8px;font-weight:700">🎯 Treffer: Du hast gesehen, was das Modell gerechnet hat.</p>':'<p style="margin:0 0 8px;font-weight:700">🤔 Spannend: Das Modell rechnete eher mit „'+esc(T.seen[e])+'“. Wer liegt richtig? Schau später noch einmal hin, das ist genau der Moment, in dem du lernst.</p>')((()=>{try{return E?(E.exp?E.exp(g,y):null):EXPECT[k]?.(g)}catch(x){return null}})()))+'<p class="small" style="margin:0 0 12px">Dein Fund: '+esc(R.found.join(', '))+'. Wenn sich der Himmel ändert, tipp einfach neu.</p><button class="cta dark" data-goto="4">Weiter: was macht dein Tal? ↓</button></div>':'<div class="next">Tipp an, was du siehst. Dann erfährst du, was dahintersteckt.</div>')+'</section>';
  // 4 Tal
  const v=steps[3], vt=g.vt;
  h+='<section class="ch" '+st('#13806e','#58b88d')+'><div class="kick">Kapitel 4 · '+esc(S.valley.name)+'</div><h2>'+esc(vt?.turn?'Gegen '+vt.turn+' Uhr atmet das Tal ein':'Heute bleibt der Talwind aus')+'</h2><div class="panel light reveal-in">'+v.answer+'</div><p class="small">Dein Mini-Auftrag: Such dir eine Fahne, Rauch oder Baumwipfel und vergleiche mit den Pfeilen.</p><div class="next">Kann man heute fliegen? ↓</div></section>';
- // 5 Fliegen
+ // 5 Prognose-Sicherheit
+ try{h+=modelChapter(day,k)}catch(x){}
+ // 6 Fliegen
  let best=null; try{const res=siteResults(day);best=res.find(r=>r.win)||res.find(r=>r.win1)}catch(x){}
- h+='<section class="ch" '+st(best?.win?'#2c7a3f':'#5a5f6b',best?.win?'#8cc96b':'#9aa3ad')+'><div class="kick">Kapitel 5 · Fliegen</div>';
+ h+='<section class="ch" '+st(best?.win?'#2c7a3f':'#5a5f6b',best?.win?'#8cc96b':'#9aa3ad')+'><div class="kick">Kapitel '+(D.mods||!D.modsErr?6:5)+' · Fliegen</div>';
  if(best){const w=best.win||best.win1, mid=best.hrs.find(x=>x.hr===13)||best.hrs[0];
   h+='<h2>'+esc(best.site.name)+', '+w.a+' bis '+(w.e+1)+' Uhr</h2><div class="panel reveal-in" style="display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center">'+rose(best.site.dirs||[],mid?.w,72)+'<p style="margin:0">'+(best.win?'Startrichtung und Wind passen zusammen.':'Geht, mit Einschränkungen: '+esc([...new Set(best.hrs.flatMap(x=>x.why))].slice(0,2).join(', '))+'.')+(best.ceil?' Thermik bis etwa '+fmtM(best.ceil)+'.':'')+'</p></div>'}
  else h+='<h2>Heute ist Bodentag</h2><p>'+esc([...new Set(siteResults(day).flatMap(r=>r.hrs.flatMap(x=>x.why)).map(x=>x.replace(/ \d+ km\/h/,'')))].slice(0,3).join(', ')||'Kein Startplatz passt zum Wind.')+'. Bodentage sind die besten Beobachtungstage.</p><p><button class="cta" data-v="ground">🪁 Kannst du heute groundhandeln? →</button></p>';
+ if(best){try{const a=bartAreas().find(x=>distKm(x,best.site)<3),c=a&&(clusters(a.flights,k).find(c=>c.nf>=1)||a.cl.find(c=>c.nf>=2));if(c)h+='<div class="panel"><div class="kick" style="opacity:.9">⭐ Dein Bart dort</div><p style="margin:.3em 0 0;font-size:16px">'+esc(where(c,a))+', '+f1(c.climb)+' m/s bis '+fmtA(c.a1)+(a.flights.some(f=>f.wx?.k===k)?', an einem Tag wie heute.':'.')+' <button class="linkbtn" data-v="baerte" style="color:#fff">Karte →</button></p></div>'}catch(x){}}
  {const L=D.pg?.[day];if(L?.length){const pb=L.slice().sort((a,b)=>b.fly-a.fly)[0];h+='<div class="panel"><div class="kick" style="opacity:.9">Dritte Meinung: Paraglidable</div><p style="margin:.3em 0 0;font-size:16px">'+esc(pb.name)+': <b>'+pct(pb.fly)+'</b> Flugwahrscheinlichkeit.'+(!best?.win&&pb.fly>=.6?' Paraglidable sieht mehr als das Modell hier. Wer hat recht?':best?.win&&pb.fly<.35?' Paraglidable ist deutlich skeptischer. Woran könnte das liegen?':'')+'</p></div>'}}
  h+='<p><button class="cta" data-v="fliegen">Alle Startplätze ansehen</button></p><p class="small" style="opacity:.85">Modellvorschlag. Ob es fliegbar ist, entscheidest du am Start.</p><div class="next">Zum Abschluss ↓</div></section>';
  // 6 Auflösung und Ausblick
  let tom=null; try{const d2=dayKey(addDays(new Date(),1)),g2=signals(d2),k2=scoreTopics(g2)[0].k;const t2=headline(k2,g2);tom={k:k2,h:t2.h.replace(/^Heute /,'Morgen '),s:t2.s.replace(/\bheute\b/g,'morgen').replace(/\bHeute\b/g,'Morgen')}}catch(x){}
- h+='<section class="ch" '+st('#1d2b4a','#4a3f7a')+'><div class="kick">Kapitel 6 · Die Auflösung</div>';
+ h+='<section class="ch" '+st('#1d2b4a','#4a3f7a')+'><div class="kick">Kapitel '+(D.mods||!D.modsErr?7:6)+' · Die Auflösung</div>';
  if(open) h+='<h2>'+(done?'Dein Tag in einem Satz':'Was der Himmel heute erzählt')+'</h2>'+(done?'':'<div class="panel reveal-in"><p style="margin:0">'+esc(resolveText(k,g))+'</p></div>')+
   '<label for="note" style="color:#fff">Ein Satz für dein Journal</label><textarea id="note" rows="2" placeholder="Was nimmst du mit?">'+esc(R.note)+'</textarea><p><button class="cta" data-act="note">Ins Journal</button></p>';
  else h+='<h2>Erst schauen, dann lesen</h2><p>Die Auflösung öffnet sich, sobald du in Kapitel 3 etwas entdeckt hast. So hast du die Antwort selbst gesehen, bevor du sie liest.</p><p><button class="cta" data-goto="3">Zurück zum Auftrag ↑</button></p><p><button class="linkbtn" data-act="peek">Trotzdem jetzt lesen</button></p>';
@@ -1434,7 +1437,7 @@ async function importIGC(files){
  for(const file of files){try{const txt=await file.text(), {date,fx}=parseIGC(txt), an=analyzeFlight(fx);
   if(!an||!date) continue; const id=date+'-'+an.start.t; if(S.flights.some(f=>f.id===id)){last=id;continue}
   await FDB.put(id,txt);
-  const rec={id,date,site:siteNameAt(an.start),st:flightStats(an),lat:an.start.lat,lon:an.start.lon,note:''};
+  const rec={id,date,site:siteNameAt(an.start),st:flightStats(an),lat:an.start.lat,lon:an.start.lon,note:'',th:thOf(an)};
   try{rec.fc=await forecastFor(date,an.start)}catch(x){}
   try{rec.wx=await weatherOf(date,an.start)}catch(x){}
   S.flights.push(rec);added++;last=id}catch(x){}}
@@ -1459,6 +1462,7 @@ function vTraining(){
   h+='<h2>Weg geschafft 🎉</h2><p>Alle vier Stufen sind erledigt. Ab jetzt trainierst du gegen dich selbst.</p><div class="panel"><div class="kick" style="opacity:.9">Dein Rekord</div><p style="margin:.3em 0 0;font-size:22px;font-weight:800">'+(th?rec.toFixed(1).replace('.',',')+' m/s Steigen':rec.toFixed(1).replace('.',',')+' km vom Start')+'</p><p class="small" style="margin:.3em 0 0">Nächstes Ziel: '+(th?(rec+0.3).toFixed(1).replace('.',',')+' m/s im besten Bart. Such dir dafür den stärksten Bart des Tages, nicht den erstbesten.':Math.ceil(rec/5+1)*5+' km. Plane die Strecke am Boden mit Landemöglichkeiten.')+'</p></div>'}
   h+='</section>'}
  h+='</div>';
+ h+='<button class="fcard" data-v="baerte" style="grid-template-columns:48px 1fr;background:linear-gradient(135deg,#3b1f5e,#d98a2b);color:#fff;border:0;margin-top:16px"><b style="font-size:30px;text-align:center">⭐</b><div><b>Deine Hausbärte</b><br><span class="small">Wo es bei dir immer wieder trägt, nach Wetterlage</span></div></button>';
  h+='<button class="fcard" data-v="ghtrain" style="grid-template-columns:48px 1fr;background:linear-gradient(135deg,#7a3f12,#e8a04b);color:#fff;border:0;margin-top:16px"><b style="font-size:30px;text-align:center">🪁</b><div><b>Groundhandling-Trainer</b><br><span class="small">'+(ghLevel()>=GH_LEVELS.length?'Alle Stufen gefestigt':esc(GH_LEVELS[ghLevel()].t))+'</span></div></button>';
  if(F.length){h+='<h2 style="margin:22px 0 4px">Deine Flüge</h2>';
   for(const f of F) h+='<button class="fcard" data-flight="'+f.id+'"><div class="fthumb" data-thumb="'+f.id+'"></div><div><b>'+esc(f.site)+'</b><br><span class="mute">'+new Date(f.date+'T12:00').toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short',year:'numeric'})+' · '+hm(f.st.dur)+'</span><br>'+(f.wx?'<span class="small" style="display:inline-block;margin:2px 0;padding:1px 8px;border-radius:99px;color:#fff;background:'+(MOOD[f.wx.k]||MOOD.ruhig)[0]+'">'+esc(TNAME[f.wx.k])+'-Tag</span><br>':'')+'<span class="small">'+f.st.n+' Bärte · '+f.st.maxD.toFixed(1).replace('.',',')+' km weit · '+fmtA(f.st.maxAlt)+'</span></div></button>'}
@@ -1500,8 +1504,173 @@ function vFlug(){
   if(lv) h+='<div class="panel"><div class="kick">'+esc(t.pa.name)+' · Stufe '+(t.cur+1)+'</div><b>'+esc(lv.t)+'</b><div class="meter"><i style="width:'+Math.round(lv.p(st)*100)+'%"></i></div><span class="small">In diesem Flug: '+esc(lv.txt(st))+'</span></div>'}
  h+='<label for="fnote" style="color:#fff">Was hast du im Flug gespürt?</label><textarea id="fnote" rows="2" placeholder="Ein Satz, solange die Erinnerung frisch ist">'+esc(f.note||'')+'</textarea><p><button class="cta" data-act="fnote">Speichern</button></p>'+
   '<p class="small" style="opacity:.8">Erkannt aus GPS-Daten. Das ersetzt nicht den Blick deines Fluglehrers.</p>'+
-  ((F,i)=>'<p style="display:flex;gap:10px;flex-wrap:wrap"><button class="cta" data-v="training">Zu deinem Trainingsweg</button>'+(F[i+1]?'<button class="linkbtn" data-flight="'+F[i+1].id+'">Älterer Flug ansehen →</button>':'')+'</p>')(S.flights||[],(S.flights||[]).findIndex(x=>x.id===f.id))+'</section></div>';
+  ((F,i)=>'<p style="display:flex;gap:10px;flex-wrap:wrap"><button class="cta" data-v="training">Zu deinem Trainingsweg</button><button class="linkbtn" data-v="baerte">⭐ Wo deine Bärte liegen</button>'+(F[i+1]?'<button class="linkbtn" data-flight="'+F[i+1].id+'">Älterer Flug ansehen →</button>':'')+'</p>')(S.flights||[],(S.flights||[]).findIndex(x=>x.id===f.id))+'</section></div>';
  return h;
+}
+
+/* ---------- Hausbärte: wo es bei dir immer wieder trägt ---------- */
+const DIRADJ={N:'nördlich',NO:'nordöstlich',O:'östlich',SO:'südöstlich',S:'südlich',SW:'südwestlich',W:'westlich',NW:'nordwestlich'};
+const thOf=an=>an.thermals.map(t=>({lat:+t.lat.toFixed(5),lon:+t.lon.toFixed(5),c:+t.climb.toFixed(2),a0:Math.round(t.a0),a1:Math.round(t.a1)}));
+let thBusy=false, bartTopic=null;
+async function ensureTh(){
+ if(thBusy) return false; const miss=(S.flights||[]).filter(f=>!f.th); if(!miss.length) return false; thBusy=true;
+ for(const f of miss){try{const txt=await FDB.get(f.id);const an=txt?analyzeFlight(parseIGC(txt).fx):null;f.th=an?thOf(an):[]}catch(x){f.th=[]}}
+ thBusy=false; save(); return true;
+}
+function bartAreas(){
+ const F=(S.flights||[]).filter(f=>f.th?.length), A=new Map();
+ for(const f of F){let a=[...A.values()].find(x=>distKm(x,f)<3); if(!a){a={name:f.site,lat:f.lat,lon:f.lon,flights:[]};A.set(f.id,a)} a.flights.push(f)}
+ return [...A.values()].map(a=>({...a,cl:clusters(a.flights)})).sort((x,y)=>y.flights.length-x.flights.length||y.cl.length-x.cl.length);
+}
+function clusters(F,topic){
+ const pts=F.filter(f=>!topic||f.wx?.k===topic).flatMap(f=>f.th.map(t=>({...t,fid:f.id,k:f.wx?.k||null}))).sort((a,b)=>b.c-a.c), C=[];
+ for(const p of pts){let c=C.find(c=>distKm(c,p)<.35);
+  if(!c){c={lat:p.lat,lon:p.lon,pts:[]};C.push(c)}
+  c.pts.push(p); c.lat=c.pts.reduce((s,q)=>s+q.lat,0)/c.pts.length; c.lon=c.pts.reduce((s,q)=>s+q.lon,0)/c.pts.length}
+ return C.map(c=>{const fl=new Set(c.pts.map(p=>p.fid)), ks={};c.pts.forEach(p=>{if(p.k)ks[p.k]=(ks[p.k]||0)+1});
+  const avg=f=>c.pts.reduce((s,p)=>s+f(p),0)/c.pts.length;
+  return {lat:c.lat,lon:c.lon,n:c.pts.length,nf:fl.size,climb:avg(p=>p.c),best:Math.max(...c.pts.map(p=>p.c)),a0:avg(p=>p.a0),a1:avg(p=>p.a1),ks,pts:c.pts}})
+  .sort((a,b)=>b.nf-a.nf||b.climb-a.climb);
+}
+const where=(c,a)=>{const d=distKm(a,c);return d<.25?'direkt am Start':(d<1?Math.round(d*10)*100+' m':f1(d)+' km')+' '+DIRADJ[compass(bear(a,c))]+' vom Start'};
+const topK=ks=>Object.entries(ks||{}).sort((a,b)=>b[1]-a[1])[0]?.[0]||null;
+function bartMap(a,cl,topic){
+ const W=340,H=260, pts=a.flights.filter(f=>!topic||f.wx?.k===topic).flatMap(f=>f.th.map(t=>({...t,k:f.wx?.k})));
+ const all=[...pts,a,...cl.slice(0,6)];
+ let la0=Math.min(...all.map(p=>p.lat)),la1=Math.max(...all.map(p=>p.lat)),lo0=Math.min(...all.map(p=>p.lon)),lo1=Math.max(...all.map(p=>p.lon));
+ const cx=Math.cos((la0+la1)/2*Math.PI/180), kmLa=111.2, kmLo=111.2*cx;
+ let wkm=Math.max(1.2,(lo1-lo0)*kmLo), hkm=Math.max(1.2,(la1-la0)*kmLa); const s=Math.min((W-36)/wkm,(H-36)/hkm);
+ const mx=(lo0+lo1)/2, my=(la0+la1)/2, X=p=>W/2+(p.lon-mx)*kmLo*s, Y=p=>H/2-(p.lat-my)*kmLa*s;
+ let g='<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="display:block;border-radius:14px;background:linear-gradient(160deg,#1d3b2f,#2c5a45)" role="img" aria-label="Karte deiner Bärte bei '+esc(a.name)+'">';
+ const step=s*1; for(let x=W/2%step;x<W;x+=step) g+='<line x1="'+x.toFixed(1)+'" y1="0" x2="'+x.toFixed(1)+'" y2="'+H+'" stroke="#fff" stroke-opacity=".07"/>';
+ for(let y=H/2%step;y<H;y+=step) g+='<line x1="0" y1="'+y.toFixed(1)+'" x2="'+W+'" y2="'+y.toFixed(1)+'" stroke="#fff" stroke-opacity=".07"/>';
+ const ref=[...SEED,...(S.sites||[])].filter(p=>X(p)>8&&X(p)<W-8&&Y(p)>8&&Y(p)<H-8&&distKm(p,a)>.4);
+ for(const p of ref.slice(0,4)) g+='<path d="M'+X(p).toFixed(1)+' '+(Y(p)-5).toFixed(1)+' l4 8 h-8z" fill="#fff" fill-opacity=".45"/><text x="'+(X(p)+6).toFixed(1)+'" y="'+(Y(p)+3).toFixed(1)+'" fill="#fff" fill-opacity=".6" font-size="10">'+esc(p.name.slice(0,22))+'</text>';
+ for(const p of pts) g+='<circle cx="'+X(p).toFixed(1)+'" cy="'+Y(p).toFixed(1)+'" r="'+(2.5+Math.min(4,p.c*1.3)).toFixed(1)+'" fill="'+(p.k?(MOOD[p.k]||MOOD.ruhig)[0]:'#cfd8dc')+'" fill-opacity=".8" stroke="#fff" stroke-opacity=".5" stroke-width=".6"/>';
+ cl.filter(c=>c.nf>=2).slice(0,5).forEach((c,i)=>{const r=11+Math.min(10,c.n*1.5);g+='<circle cx="'+X(c).toFixed(1)+'" cy="'+Y(c).toFixed(1)+'" r="'+r+'" fill="none" stroke="#ffd34d" stroke-width="2.2" stroke-dasharray="'+(i?'4 3':'none')+'"/><text x="'+(X(c)+r*.72).toFixed(1)+'" y="'+(Y(c)-r*.72).toFixed(1)+'" fill="#ffd34d" font-size="13" font-weight="800">'+(i+1)+'</text>'});
+ g+='<path d="M'+X(a).toFixed(1)+' '+(Y(a)-8).toFixed(1)+' l7 12 h-14z" fill="#fff"/><text x="'+(X(a)+9).toFixed(1)+'" y="'+(Y(a)+4).toFixed(1)+'" fill="#fff" font-size="11" font-weight="700">Start</text>';
+ g+='<line x1="12" y1="'+(H-12)+'" x2="'+(12+s).toFixed(1)+'" y2="'+(H-12)+'" stroke="#fff" stroke-width="2"/><text x="12" y="'+(H-17)+'" fill="#fff" font-size="10">1 km</text><text x="'+(W-14)+'" y="18" fill="#fff" font-size="12" font-weight="800" text-anchor="middle">N</text><path d="M'+(W-14)+' 22 l-4 9 h8z" fill="#fff"/>';
+ return g+'</svg>';
+}
+function vBaerte(){
+ const F=S.flights||[], open=F.filter(f=>!f.th).length;
+ if(open&&!thBusy){ensureTh().then(ch=>{if(ch&&view==='baerte')show('baerte')})}
+ const A=bartAreas(), nT=A.reduce((s,a)=>s+a.flights.reduce((t,f)=>t+f.th.length,0),0), haus=A.flatMap(a=>a.cl.filter(c=>c.nf>=2).map(c=>({...c,a})));
+ const chs=[]; const sec=(c1,c2,body)=>chs.push('<section class="ch" style="--c1:'+c1+';--c2:'+c2+'">'+body+'</section>');
+ // Titel
+ sec('#3b1f5e','#d98a2b','<button class="linkbtn back" data-v="training">← Training</button><div class="kick">Training · Hausbärte</div><h1>'+(haus.length?'Wo es bei dir immer wieder trägt':'Deine Bärte haben Adressen')+'</h1>'+
+  (!F.length?'<p>Jeder Bart steht an einem Ort. Wer weiß, wo es an welchem Tag trägt, fliegt gezielter. Lade deinen ersten IGC-Flug hoch, dann beginnt deine Karte.</p><p><label class="cta">＋ IGC-Flug hinzufügen<input type="file" id="igc" multiple hidden></label></p>'
+  :open?'<p>Die App liest gerade deine Flüge und sucht die Bärte heraus …</p>'
+  :'<p>Aus '+F.length+(F.length===1?' Flug':' Flügen')+' hat die App '+nT+' Bärte gesammelt. '+(haus.length?haus.length+(haus.length===1?' Stelle hat':' Stellen haben')+' dich mehr als einmal getragen. Das sind deine Hausbärte.':'Noch trägt jede Stelle nur einmal. Ab dem zweiten Flug im gleichen Gebiet entstehen Hausbärte.')+'</p>'+
+   '<div class="chips"><span class="chip">'+A.length+(A.length===1?' Gebiet':' Gebiete')+'</span><span class="chip">'+nT+' Bärte</span>'+(haus.length?'<span class="chip">⭐ '+haus.length+' Hausbärte</span>':'')+'</div>')+
+  (A.length?'<div class="next">Zu deiner Karte ↓</div>':''));
+ // Gebiete
+ for(const a of A.slice(0,4)){
+  const ks=[...new Set(a.flights.map(f=>f.wx?.k).filter(Boolean))], tp=ks.includes(bartTopic)?bartTopic:null, cl=tp?clusters(a.flights,tp):a.cl, top=cl[0], hb=cl.filter(c=>c.nf>=2), nf=tp?a.flights.filter(f=>f.wx?.k===tp).length:a.flights.length;
+  sec('#1d3b2f','#4f8f5f','<div class="kick">Gebiet · '+esc(a.name)+' · '+a.flights.length+(a.flights.length===1?' Flug':' Flüge')+'</div>'+
+   '<h2>'+(hb.length?'Dein Hausbart: '+esc(where(hb[0],a)):top?'Dein stärkster Bart: '+esc(where(top,a)):'Hier noch keine Bärte')+'</h2>'+
+   (ks.length>1?'<div class="opts" style="margin-top:0"><button class="opt'+(!tp?' on':'')+'" data-btopic="" style="min-height:34px;padding:4px 12px">Alle Tage</button>'+ks.map(k=>'<button class="opt'+(tp===k?' on':'')+'" data-btopic="'+k+'" style="min-height:34px;padding:4px 12px">'+esc(TNAME[k])+'</button>').join('')+'</div>':'')+
+   '<div class="reveal-in">'+bartMap(a,cl,tp)+'</div><p class="small" style="opacity:.85;margin:6px 0 10px">Punkte: deine Bärte, gefärbt nach Wetterlage. Gelbe Ringe: Stellen, die in mehreren Flügen getragen haben.</p>'+
+   (hb.length?hb.slice(0,3).map((c,i)=>'<div class="panel" style="margin:8px 0"><div class="kick" style="opacity:.9">⭐ Hausbart '+(i+1)+'</div><p style="margin:.3em 0 0">'+esc(where(c,a))+'. Hat dich in <b>'+c.nf+' von '+nf+'</b> Flügen getragen, im Schnitt '+f1(c.climb)+' m/s, bester '+f1(c.best)+' m/s. Einstieg um '+fmtA(c.a0)+', raus auf '+fmtA(c.a1)+'.'+(topK(c.ks)&&!tp?' Meist an '+esc(TNAME[topK(c.ks)])+'-Tagen.':'')+'</p><p class="small" style="margin:.3em 0 0"><a href="https://www.google.com/maps/@'+c.lat.toFixed(5)+','+c.lon.toFixed(5)+',16z/data=!3m1!1e3" target="_blank" rel="noopener">Im Luftbild ansehen</a>: Was liegt darunter? Kante, Felsen, Rinne, Waldrand?</p></div>').join('')
+   :top?'<div class="panel"><p style="margin:0">'+f1(top.best)+' m/s, Einstieg um '+fmtA(top.a0)+'. Flieg beim nächsten Mal wieder dorthin: Steht er wieder, ist es dein erster Hausbart.</p></div>':'')+
+   '<div class="next">'+(a===A[Math.min(3,A.length-1)]?'Welcher Bart an welchem Tag? ↓':'Nächstes Gebiet ↓')+'</div>');
+ }
+ // Wetterlage
+ if(A.length){
+  const byK={}; for(const a of A) for(const f of a.flights){const k=f.wx?.k;if(!k)continue;(byK[k]=byK[k]||[]).push(f)}
+  const rows=Object.entries(byK).sort((x,y)=>y[1].length-x[1].length).map(([k,fl])=>{const th=fl.flatMap(f=>f.th),best=th.length?Math.max(...th.map(t=>t.c)):0,top=th.length?Math.max(...th.map(t=>t.a1)):0;
+   return '<div class="panel" style="margin:8px 0;border-left:6px solid '+(MOOD[k]||MOOD.ruhig)[0]+'"><b>'+esc(TNAME[k])+'-Tage</b> · '+fl.length+(fl.length===1?' Flug':' Flüge')+'<br><span class="small">'+(th.length?f1(th.length/fl.length).replace(/,0$/,'')+' Bärte pro Flug, bester '+f1(best)+' m/s, höchster Ausstieg '+fmtA(top)+'.':'Kein Bart gefunden.')+'</span></div>'}).join('');
+  sec('#4a2a6e','#c0569a','<div class="kick">Wetterlage und Bart</div><h2>'+(Object.keys(byK).length>1?'Gleiche Berge, anderes Wetter':'Eine Wetterlage, eine Seite deiner Karte')+'</h2>'+
+   '<p>'+(Object.keys(byK).length>1?'Vergleich deine Tage: Bei welcher Lage tragen die Bärte höher, wo stehen sie anders? Tippe oben auf eine Wetterlage, dann zeigt die Karte nur diese Tage.':'Jede neue Wetterlage, an der du fliegst, schlägt eine neue Seite auf. Erst dann siehst du, ob deine Bärte bei Föhn, Quellwolken oder Inversion woanders stehen.')+'</p>'+
+   (rows||'<p class="small">Deine Flüge haben noch keine Wetterlage. Öffne einen Flug einmal, dann holt die App sie nach.</p>')+'<div class="next">Und heute? ↓</div>');
+ }
+ // Heute
+ if(A.length){
+  let k=null; try{k=D?(rec().topic||scoreTopics(signals(dayKey()))[0].k):null}catch(x){}
+  let m=null; if(k) for(const a of A){const c=clusters(a.flights,k)[0];if(c&&(!m||c.nf>m.c.nf||c.nf===m.c.nf&&c.climb>m.c.climb))m={a,c}}
+  const n=k?A.reduce((s,a)=>s+a.flights.filter(f=>f.wx?.k===k).length,0):0;
+  sec((MOOD[k]||MOOD.ruhig)[0],(MOOD[k]||MOOD.ruhig)[1],'<div class="kick">Heute</div>'+
+   (!k?'<h2>Schau morgen wieder rein</h2><p>Sobald die Wetterdaten geladen sind, sagt dir die App hier, welcher deiner Bärte zur Lage des Tages passt.</p>'
+   :m?'<h2>Ein '+esc(TNAME[k])+'-Tag: Du kennst ihn schon</h2><p>An '+n+(n===1?' Tag':' Tagen')+' wie heute bist du schon geflogen. Dein bester Bart dabei: <b>'+esc(m.a.name)+', '+esc(where(m.c,m.a))+'</b>, '+f1(m.c.climb)+' m/s bis '+fmtA(m.c.a1)+'.</p><div class="panel"><div class="kick" style="opacity:.9">Dein Auftrag, falls du fliegst</div><p style="margin:.3em 0 0">Flieg zuerst dorthin. Steht er wieder? Wenn nicht: Wo stand er stattdessen, und was war anders am Wind?</p></div>'
+   :'<h2>Ein '+esc(TNAME[k])+'-Tag: neue Seite</h2><p>An so einem Tag bist du noch nicht geflogen. Wenn du heute fliegst, zeichnet dein Flug die erste Karte für diese Wetterlage.</p>')+
+   '<p style="display:flex;gap:10px;flex-wrap:wrap"><button class="cta" data-v="heute">Zur Geschichte des Tages</button><label class="linkbtn" style="cursor:pointer">＋ Flug hinzufügen<input type="file" id="igc" multiple hidden></label></p><p class="small" style="opacity:.8">Bärte wandern mit Wind und Sonnenstand. Die Karte zeigt, wo es war, nicht wo es sein muss.</p>');
+ }
+ return '<div class="prog" aria-hidden="true">'+'<i></i>'.repeat(chs.length)+'</div><div class="story">'+chs.join('')+'</div>';
+}
+
+/* ---------- Prognose-Sicherheit: mehrere Modelle im Vergleich ---------- */
+const MODS=[['icon_d2','ICON-D2','#ffd34d'],['meteoswiss_icon_ch1','ICON-CH1','#ff7a59'],['icon_eu','ICON-EU','#8fd3ff'],['ecmwf_ifs025','ECMWF','#b9f28c'],['gfs_seamless','GFS','#e3b6ff']];
+const MVARS={wind:{t:'Wind am Boden',u:'km/h',k:'wind_speed_10m',h:[11,16],f:'avg',sc:8,obs:'wind_speed'},
+ w7:{t:'Höhenwind 3.000 m',u:'km/h',k:'wind_speed_700hPa',h:[11,16],f:'avg',sc:12},
+ cloud:{t:'Bewölkung',u:'%',k:'cloud_cover',h:[11,16],f:'avg',sc:30,obs:'cloud_cover'},
+ rain:{t:'Regen 9 bis 18 Uhr',u:'mm',k:'precipitation',h:[9,18],f:'sum',sc:2,obs:'precipitation'}};
+function mAgg(vals,v){const x=vals.filter(z=>z!=null&&isFinite(z)); if(x.length<2) return null; return v.f==='sum'?x.reduce((s,z)=>s+z,0)*( (v.h[1]-v.h[0]+1)/x.length):x.reduce((s,z)=>s+z,0)/x.length}
+async function fetchModels(){
+ const vs=[...new Set(Object.values(MVARS).map(v=>v.k))];
+ const j=await (await fetch('https://api.open-meteo.com/v1/forecast?latitude='+S.home.lat.toFixed(3)+'&longitude='+S.home.lon.toFixed(3)+'&hourly='+vs.join(',')+'&models='+MODS.map(m=>m[0]).join(',')+'&forecast_days=2&timezone=Europe%2FBerlin')).json();
+ const H=j.hourly; if(!H) throw new Error('keine Modelldaten');
+ const out={};
+ for(const day of [dayKey(),dayKey(addDays(new Date(),1))]){out[day]={};
+  for(const [vk,v] of Object.entries(MVARS)){out[day][vk]={};
+   for(const [m] of MODS){const a=H[v.k+'_'+m]; if(!a) continue; const vals=H.time.map((t,i)=>t.startsWith(day)&&+t.slice(11,13)>=v.h[0]&&+t.slice(11,13)<=v.h[1]?a[i]:undefined).filter(z=>z!==undefined);
+    const r=mAgg(vals,v); if(r!=null) out[day][vk][m]=r}}}
+ return out;
+}
+function demoModels(){return {[dayKey()]:{wind:{icon_d2:9,meteoswiss_icon_ch1:14,icon_eu:8,ecmwf_ifs025:10,gfs_seamless:12},w7:{icon_d2:22,icon_eu:24,ecmwf_ifs025:19,gfs_seamless:27},cloud:{icon_d2:35,meteoswiss_icon_ch1:55,icon_eu:30,ecmwf_ifs025:62,gfs_seamless:48},rain:{icon_d2:0,meteoswiss_icon_ch1:1.4,icon_eu:0.1,ecmwf_ifs025:0.6,gfs_seamless:0}}}}
+function spreadOf(vk,vals){const x=Object.values(vals); if(x.length<2) return null; const lo=Math.min(...x),hi=Math.max(...x), v=MVARS[vk];
+ const mean=x.reduce((q,z)=>q+z,0)/x.length; let s=(hi-lo)/(vk==='wind'||vk==='w7'?Math.max(v.sc,mean*.25):v.sc); if(vk==='rain'){const wet=x.filter(z=>z>=.5).length,dry=x.filter(z=>z<.2).length; s=wet&&dry?Math.max(s,1.5):Math.min(s,.5)}
+ return {lo,hi,s,lv:s<.6?0:s<1.2?1:2}}
+const fmtV=(vk,x)=>vk==='rain'?(x<.05?'0':f1(x))+' mm':r0(x)+' '+MVARS[vk].u;
+const MWHY={foehn:'Bei Föhn streiten die Modelle oft darüber, wann er durchbricht und wann er zusammenfällt. Ein, zwei Stunden machen dann den Unterschied.',
+ front:'Bei Fronten geht es meist ums Timing. Die Modelle sehen dieselbe Front, lassen sie aber zu unterschiedlichen Zeiten ankommen.',
+ gewitter:'Gewitter sind klein. Die groben Modelle sehen nur, dass es knallen kann, die feinen raten, wo genau. Keines weiß es sicher.',
+ quellwolken:'Wie stark die Quellwolken wachsen, hängt an wenigen Zehntelgrad Feuchte und Temperatur. Genau da gehen Modelle gern auseinander.',
+ inversion:'Bei Inversion streiten die Modelle, wie schnell sich Nebel und Dunst unten auflösen. Die feinen Modelle sehen die Täler besser.',
+ nebel:'Nebel ist für Modelle schwer: Ob er sich um 11 oder um 14 Uhr auflöst, entscheidet sich an wenigen Grad.',
+ regen:'Bei Regen geht es um Menge und Ende. Wann hört es auf? Hier hilft der Blick auf das Regenradar mehr als jedes Modell.',
+ talwind:'Die groben Modelle kennen dein Tal nicht. ICON-D2 und vor allem ICON-CH1 rechnen es mit, deshalb liegen sie hier oft auseinander.',
+ wind:'Höhenwind ist großräumig, den rechnen alle Modelle ähnlich. Streit gibt es eher darum, wie viel davon unten ankommt.'};
+function modelChapter(day,k){
+ const T=D.mods?.[day]; if(!T) return D.modsErr?'':'<section class="ch" style="--c1:#2b2f55;--c2:#5f5aa2"><div class="kick">Kapitel 5 · Prognose</div><h2>Wie sicher ist die Prognose heute?</h2><p class="small">Die anderen Modelle laden noch …</p><div class="next">Kann man heute fliegen? ↓</div></section>';
+ const rows=Object.keys(MVARS).map(vk=>({vk,vals:T[vk]||{},sp:spreadOf(vk,T[vk]||{})})).filter(r=>r.sp);
+ if(!rows.length) return '';
+ const worst=rows.slice().sort((a,b)=>b.sp.s-a.sp.s)[0], lv=worst.sp.lv, nM=new Set(rows.flatMap(r=>Object.keys(r.vals))).size;
+ const W=320, bar=r=>{const v=MVARS[r.vk], all=Object.values(r.vals), lo=Math.min(0,...all), hi=Math.max(v.sc*3,...all)*1.08, X=x=>14+(x-lo)/(hi-lo)*(W-28);
+  let s='<svg viewBox="0 0 '+W+' 62" width="100%" style="display:block" aria-hidden="true"><line x1="14" y1="31" x2="'+(W-14)+'" y2="31" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>'+
+   '<rect x="'+X(r.sp.lo).toFixed(1)+'" y="25" width="'+Math.max(2,X(r.sp.hi)-X(r.sp.lo)).toFixed(1)+'" height="12" rx="6" fill="'+['#7ee08a','#ffd34d','#ff7a59'][r.sp.lv]+'" fill-opacity=".45"/>';
+  const placed=[]; for(const [m,lab,c] of MODS){const x=r.vals[m]; if(x==null) continue; const px=X(x); let row=0; while(placed.some(p=>p.r===row&&Math.abs(p.x-px)<34)) row++; placed.push({x:px,r:row});
+   s+='<circle cx="'+px.toFixed(1)+'" cy="31" r="5.5" fill="'+c+'" stroke="#1b1d3a" stroke-width="1.5"/><text x="'+px.toFixed(1)+'" y="'+[20,49,9,60][row%4]+'" fill="'+c+'" font-size="10" font-weight="700" text-anchor="middle">'+lab.replace('ICON-','')+'</text>'}
+  return s+'</svg>'};
+ const H2=['Die Modelle sind sich einig','Die Modelle sind sich fast einig','Die Modelle streiten: '+MVARS[worst.vk].t][lv];
+ const P1=['Alle '+nM+' Modelle rechnen heute fast dasselbe. Das heißt: Die Lage ist klar, die Prognose verdient Vertrauen.','Im Großen sind sich die '+nM+' Modelle einig, im Detail nicht ganz. Plane, aber mit etwas Reserve.','Beim '+MVARS[worst.vk].t+' liegen die Modelle weit auseinander: von '+fmtV(worst.vk,worst.sp.lo)+' bis '+fmtV(worst.vk,worst.sp.hi)+'. Heute ist der Himmel der Schiedsrichter, nicht die App.'][lv];
+ const tipV=rows.filter(r=>MVARS[r.vk].obs).sort((a,b)=>b.sp.s-a.sp.s)[0], tp=S.mtip?.[day];
+ let h='<section class="ch" style="--c1:#2b2f55;--c2:'+['#3f8f6a','#8a6a2a','#9a3f4f'][lv]+'"><div class="kick">Kapitel 5 · Prognose</div><h2>'+esc(H2)+'</h2><p>'+esc(P1)+'</p>';
+ h+='<div class="panel reveal-in">'+rows.map(r=>'<div style="margin:2px 0 6px"><div class="small" style="display:flex;justify-content:space-between"><b>'+esc(MVARS[r.vk].t)+'</b><span>'+['einig','fast einig','uneinig'][r.sp.lv]+'</span></div>'+bar(r)+'</div>').join('')+
+  '<p class="small" style="margin:4px 0 0;opacity:.85">Jeder Punkt ein Modell, gerechnet für '+esc(S.home.name)+'. D2 und CH1 rechnen fein (2 und 1 km), EU, ECMWF und GFS grob. Breiter Balken heißt: unsicher.</p></div>';
+ if(lv&&MWHY[k]) h+='<p class="small">'+esc(MWHY[k])+'</p>';
+ {const rs=resolvedTips(); if(rs.last) h+='<div class="panel light"><div class="kick" style="color:var(--alp)">Gestern aufgelöst</div><p style="margin:.3em 0 0">'+esc(rs.last)+'</p>'+(rs.rank?'<p class="small" style="margin:.4em 0 0">'+esc(rs.rank)+'</p>':'')+'</div>'}
+ if(tipV){const v=MVARS[tipV.vk];
+  h+='<div class="panel"><div class="kick" style="opacity:.9">Dein Tipp: '+esc(v.t)+'</div>'+(tp?'<p style="margin:.3em 0 0">Du setzt auf <b>'+esc(MODS.find(m=>m[0]===tp.tip)?.[1]||tp.tip)+'</b> ('+fmtV(tp.vk,tp.vals[tp.tip])+'). Morgen zeigt dir die App, was die nächste DWD-Wetterstation gemessen hat.</p><p class="small" style="margin:.3em 0 0">Bis dahin: Schau selbst hin. Woran merkst du im Laufe des Tages, wer recht bekommt?</p>'
+   :'<p style="margin:.3em 0 6px">Welchem Modell traust du heute? Morgen früh vergleicht die App mit der Messung.</p><div class="opts" style="margin:0">'+MODS.filter(m=>tipV.vals[m[0]]!=null).map(m=>'<button class="opt" data-mtip="'+m[0]+'" data-mv="'+tipV.vk+'" style="min-height:36px;padding:4px 12px">'+m[1].replace('ICON-','')+' · '+fmtV(tipV.vk,tipV.vals[m[0]])+'</button>').join('')+'</div>')+'</div>'}
+ return h+'<div class="next">Kann man heute fliegen? ↓</div></section>';
+}
+function resolvedTips(){
+ const L=Object.entries(S.mtip||{}).filter(([,t])=>t.obs!=null).sort((a,b)=>b[0].localeCompare(a[0])); if(!L.length) return {};
+ const [d,t]=L[0], v=MVARS[t.vk], nm=m=>MODS.find(x=>x[0]===m)?.[1]||m;
+ const last=d===dayKey(addDays(new Date(),-1))?'Du hast auf '+nm(t.tip)+' gesetzt. Gemessen hat '+(t.st||'die Station')+' '+fmtV(t.vk,t.obs)+' ('+v.t+'). Am nächsten dran war '+nm(t.win)+(t.win===t.tip?'. Treffer! 🎯':'.'):null;
+ const sc={}; L.forEach(([,x])=>sc[x.win]=(sc[x.win]||0)+1); const hits=L.filter(([,x])=>x.win===x.tip).length;
+ const rank=L.length>=2?'Dein Modell-Ranking: '+Object.entries(sc).sort((a,b)=>b[1]-a[1]).map(([m,n])=>nm(m)+' '+n+'×').join(', ')+' am nächsten dran. Deine Tipps: '+hits+' von '+L.length+' richtig.':null;
+ return {last,rank};
+}
+async function resolveTips(){
+ const open=Object.entries(S.mtip||{}).filter(([d,t])=>t.obs==null&&d<dayKey()); if(!open.length) return false;
+ for(const [d,t] of open){try{const v=MVARS[t.vk];
+  const j=await (await fetch('https://api.brightsky.dev/weather?lat='+S.home.lat+'&lon='+S.home.lon+'&date='+d+'&last_date='+d+'T23:59&tz=Europe/Berlin')).json();
+  const w=(j.weather||[]).filter(x=>{const hr=+x.timestamp.slice(11,13);return hr>=v.h[0]&&hr<=v.h[1]}).map(x=>x[v.obs]).filter(x=>x!=null);
+  if(w.length<3) continue; const o=v.f==='sum'?w.reduce((s,x)=>s+x,0):w.reduce((s,x)=>s+x,0)/w.length;
+  t.obs=o; t.st=j.sources?.[0]?.station_name?('die Station '+j.sources[0].station_name.replace(/\b(\w)(\w*)/g,(m,a,b)=>a+b.toLowerCase())):'die Station';
+  t.win=Object.entries(t.vals).sort((a,b)=>Math.abs(a[1]-o)-Math.abs(b[1]-o))[0][0]}catch(x){}}
+ save(); return true;
 }
 
 /* ---------- Ereignisse ---------- */
@@ -1524,6 +1693,8 @@ document.addEventListener('click',e=>{
  if(b.dataset.find){const f=b.dataset.find;R.found=R.found||[];R.found=R.found.includes(f)?R.found.filter(x=>x!==f):[...R.found,f];R.seen=R.found.join(', ')||null;
   try{R.model=resolveText(R.topic,signals(dayKey()))}catch(x){}S.history=S.history.filter(x=>x.day!==dayKey());if(R.found.length)S.history.push({day:dayKey(),topic:R.topic});save();show('heute');scrollTo(0,y);
   const rv=$('#reveal');if(rv&&R.found.length===1&&!R.found.includes(null))setTimeout(()=>rv.scrollIntoView({behavior:'smooth',block:'center'}),120);return}
+ if(b.dataset.btopic!=null){bartTopic=b.dataset.btopic||null;const sec=b.closest('.ch'),i=[...document.querySelectorAll('.ch')].indexOf(sec);show('baerte');document.querySelectorAll('.ch')[i]?.scrollIntoView();return}
+ if(b.dataset.mtip){S.mtip=S.mtip||{};const day=dayKey(),vk=b.dataset.mv;S.mtip[day]={vk,tip:b.dataset.mtip,vals:{...D.mods[day][vk]}};save();show('heute');scrollTo(0,y);return}
  if(b.dataset.goto){document.querySelectorAll('.ch')[+b.dataset.goto]?.scrollIntoView({behavior:'smooth'});return}
  if(b.dataset.step!=null){R.steps[b.dataset.step]=b.dataset.val;save();show('heute');scrollTo(0,y);return}
  if(b.dataset.map!=null){mapDay=+b.dataset.map;show('heute');scrollTo(0,y);return}
@@ -1570,9 +1741,11 @@ async function load(){
   if(!DEMO) try{await addCH1(pts,sites)}catch(x){}
   sites.forEach((s,i)=>{if(s.alt==null) s.alt=pts[NSITE+i]?.z0});
   D={pts,sites,europe:null,at:new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}),dwd:null};
-  if(DEMO){D.pg={[dayKey()]:[{name:'Hochries',fly:.72},{name:'Brauneck',fly:.41},{name:'Wank',fly:.18}],[dayKey(addDays(new Date(),1))]:[{name:'Hochries',fly:.35},{name:'Brauneck',fly:.55}]};D.europe=demoEurope();D.dwd='Demodaten: Ein Hoch über Frankreich bestimmt das Wetter. Über dem Nordmeer liegt ein Tief, dessen Kaltfront übermorgen die Alpen erreicht.'}
+  if(DEMO){D.mods=demoModels();D.pg={[dayKey()]:[{name:'Hochries',fly:.72},{name:'Brauneck',fly:.41},{name:'Wank',fly:.18}],[dayKey(addDays(new Date(),1))]:[{name:'Hochries',fly:.35},{name:'Brauneck',fly:.55}]};D.europe=demoEurope();D.dwd='Demodaten: Ein Hoch über Frankreich bestimmt das Wetter. Über dem Nordmeer liegt ein Tief, dessen Kaltfront übermorgen die Alpen erreicht.'}
   else{
    if(S.pgKey) fetchPG().then(x=>{D.pg=x;D.pgErr=null;if(view==='fliegen'||view==='heute'){const y=scrollY;show(view);scrollTo(0,y)}}).catch(e=>{D.pgErr=String(e.message||e).includes('unknown key')?'Schlüssel unbekannt':'nicht erreichbar'});
+   fetchModels().then(M=>{D.mods=M;if(view==='heute'){const y=scrollY;show('heute');scrollTo(0,y)}}).catch(()=>{D.modsErr=1;if(view==='heute'){const y=scrollY;show('heute');scrollTo(0,y)}});
+   resolveTips().then(ch=>{if(ch&&view==='heute'){const y=scrollY;show('heute');scrollTo(0,y)}}).catch(()=>{});
    fetchEurope().then(E=>{D.europe=E;if(view==='heute'){const y=scrollY;show('heute');scrollTo(0,y)}}).catch(()=>{});
    fetchDWD().then(t=>{D.dwd=t;if(view==='heute'){const y=scrollY;show('heute');scrollTo(0,y)}}).catch(()=>{});
   }
