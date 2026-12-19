@@ -1,183 +1,146 @@
-SXEU31 DWAV 190810
-
+SXEU31 DWAV 191810
 
 S Y N O P T I S C H E   Ü B E R S I C H T    K U R Z F R I S T
-ausgegeben am Samstag, den 19.12.2026 um 08 UTC
+ausgegeben am Samstag, den 19.12.2026 um 18 UTC
 
 Schlagzeile:
-Trogwetterlage mit zeitweiligen Regenfällen und insgesamt mild. Im Südosten noch
-kalte und stabile Grenzschicht mit etwas Glatteisrisiko. Heute recht windig, auf
-den Bergen stürmisch, in den Alpen Föhn.
+GERTRUD und flaue Troglage bestimmen vierten Advent. In den Alpen 
+Föhnzusammenbruch. 
 
 GWL und markante Wettererscheinungen:
-Trog Westeuropa (TrW)
+TrW (Trog Westeuropa)
 
-Synoptische Entwicklung bis Samstag 24 UTC
+Synoptische Entwicklung bis Dienstag 06 UTC
 --------------------------------------------------------------
 
 Samstag, den 19.12.2026
 
 Synoptische Entwicklung:
-Am heutigen Samstag bestimmt ein umfangreicher Langwellentrog das 
-Wettergeschehen in weiten Teilen Europas. Die Achse des ursprünglich vorhandenen
-Langwellentroges ist nur noch als vorlaufender Kurzwellentrog zu identifizieren,
-die heute Deutschland ostwärts überquert. Im Westen, also im Bereich der 
-Britischen Inseln, hat nämlich eine erneute Austrogung stattgefunden, auf deren 
-Vorderseite der ursprüngliche Trog durch WLA allmählich zugeschüttet wird. Nach 
-Abzug des vorlaufenden Kurzwellentroges gelangen wir dann nur kurzfristig in den
-Bereich eines schmalen Rückens, bevor wir am Nachmittag im Westen auf die 
-Vorderseite des (neuen) Haupttroges geraten. Bodennah ist Gertrud 
-(international: Diane) die Protagonistin, ein Sturmtief, das heute von Irland 
-nach Südengland zieht.
+Aktuell dreht sich im wahrsten Sinne des Wortes alles um GERTRUD (int. Diane), 
+einem veritablen Sturmwirbel, der heute Mittag mit etwas unter 970 hPa im Kern 
+die Keltische See erreicht hatte. Damit war der Höhepunkt der Entwicklung 
+bereits überschritten, schließlich wurde in der Nachtanalyse von 00 UTC eine 
+960-hPa-Kernisobare detektiert. Auch die senkrechte Ausrichtung der vertikalen 
+Drehsachse sowie die vertikale Mächtigkeit des Wirbels bis in die höhere 
+Troposphäre sind klare Indizien für den begonnenen Alterungsprozess des Tiefs. 
+Tja liebe GERTRUD´, warum sollte es dir anders ergehen als allen anderen 
+(Menschen und Tiefs), so ist das nun mal im Leben. Noch ist die Gute aber da und
+bewegt sich in den nächsten Stunden via Südengland und Kanal zur südwestlichen 
+Nordsee, wobei sich GERTRUD Hektopascal für Hektopascal auffüllt. 
 
-Zunächst liegt eine sehr milde Luftmasse bei uns, mit meist 0 bis 4°C in 850 
-hPa. Diese ist aber in der Grenzschicht im Südosten stark ausgekühlt, dort 
-findet abgesehen von Föhngebieten keine Durchmischung statt. Im Westen ist es 
-dagegen bodennah sehr mild. In der bei uns liegenden Luftmasse befinden sich 
-Reste einer Okklusion, die über der Osthälfte noch geringfügigen Regen bringen. 
-Von Westen greift schon in den Morgenstunden das Regengebiet der Warmfront von 
-Gertrud über, das sich rasch ostwärts ausweitet, der Südosten bleibt aber bis 
-zum Abend noch außen vor. Die Kaltfront greift am Nachmittag von Westen über, 
-ist aber kaum zu identifizieren. An ihr wird es wohl kein größeres Regengebiet 
-geben, allerdings findet rückseitig durch das Herannahen des Troges eine 
-Labilisierung statt, so dass es zu Schauern kommen kann.
+Wie es sich für ein richtiges Tiefdruckgebiet gehört, verfügt auch dieser Wirbel
+über ein okkludierendes Frontensystem, das inzwischen den Weg in unsere Gefilde 
+gefunden hat. Die Kaltfront, die ihren Namen in Ermanglung postfrontaler 
+Kaltluft (es handelt sich um eine weit herumgeholte, gut durchmischte erwärmte 
+Meereskaltluft (mPs)) nicht wirklich verdient hat und von daher besonders im 
+Süden stark maskiert daherkommt (kalte Grundschichtreste auf der Vorderseite in 
+Teilen Bayerns), fängt unterhalb der südwestlichen Höhenströmung von 
+Ostfrankreich und Switzerland her an zu wellen. Das mesoskalige Regengebiet, 
+welches dabei generiert wird, breitet sich von BaWü bis zur Mitte und vielleicht
+noch darüber hinaus bis nach Sachsen-Anhalt aus. Im Süden BaWüs können 
+gebietsweise 5 bis 10, lokal um 15 l/m² zusammenkommen. Aufpassen sollten wir 
+auf die östliche Kante des Regengebiets, wo sich eine Schnittlinie zu den o.e. 
+Kaltluftresten der abgekoppelten Grundschicht ergibt. Fraglich ist nur, ob der 
+Regen auch auf Frostluft respektive negativ temperierte Beläge fällt. Das ist 
+alles andere als sicher, weil die Abkühlung in den Frostbereich etwas weiter 
+östlich erfolgen soll (Süd-/Ostbayern, Erzgebirge).
 
-In der Nacht zum Sonntag überquert die Kaltfront von Gertrude weite Teile 
-Deutschlands, nur im Südosten gerät sie ins Schleifen, so dass Südostbayern noch
-außen vor bleibt. Dort bleibt die stabile Grenzschicht entkoppelt und bei 
-zeitweise aufgelockertem Himmel (der Föhn reißt immer wieder Lücken) kann es 
-dort leichten Frost geben. Die Achse des neuen Langwellentroges, der sich auch 
-stark nach Süden bis Nordafrika ausweitet, nähert sich weiter an und wir geraten
-unter recht kalte Luft in 500 hPa, so dass sich die Schichtung (abgesehen vom 
-Südosten) labilisiert. Schaueraktivität soll sich aber vor allem auf den Westen 
-und Nordwesten beschränken. An der schleifenden Kaltfront entsteht aber bereits 
-am Abend an der oberen Donau ein Regengebiet, das sich zunächst mit der Front 
-etwas ostwärts nach Bayerisch-Schwaben verlagert und sich in den Frühstunden 
-auch auf Mitteldeutschland ausweitet. Ganz im Westen kann es gegen Morgen ein 
-paar Wolkenlücken geben, es bleibt aber abgesehen vom Südosten frostfrei.
+Ansonsten bleibt nur noch zu konstatieren, dass der Gradient auffächert und 
+damit der Wind außer in einigen wenigen Hochlagen sowie in den föhnigen Alpen 
+nachlässt. Dass trotz Annäherung der Höhentrogs und vermeintlicher Labilisierung
+die abendliche Schaueraktivität tagesgangbedingt immer weiter zurückgeht. Und 
+dass es im Südosten das ein oder andere Nebelfeld gibt. 
 
 
 Potentielle Warnelemente:
 Wind/Sturm:
-Auf der Vorderseite von Gertrud geraten wir in den Bereich eines mäßig starken 
-Gradienten, so dass abgesehen vom Südosten, wo keine Durchmischung stattfindet, 
-der Wind um Süd deutlich auffrischt. Insbesondere in den westlichen und 
-zentralen Mittelgebirgen ist mit steifen Böen zu rechnen, ggf. weiten sich diese
-auch auf einzelne Leegebiete (Harz, Westfalen) aus. Im höheren Bergland wird es 
-teils stürmisch, im Schwarzwald und im Harz muss in den Kammlagen mit schweren 
-Sturmböen gerechnet werden. An den Alpen baut sich eine mäßig starke Föhnlage 
-auf mit etwa 6 bis 8 hPa Druckdifferenz zwischen Bozen und Innsbruck auf. Auch 
-dort muss in den entsprechend bei Südwestföhn anfälligen Lagen mit Sturmböen bis
-schweren Sturmböen gerechnet werden. Auch in einzelne Föhntäler kann der Föhn 
-mit steifen Böen durchgreifen.
-In der Nacht verringert sich der Druckgradient allmählich wieder, so dass in 
-tieferen Lagen keine warnwürdigen Böen mehr auftreten. Auf den exponierten 
-Bergen bleibt es aber stürmisch und der Wind nimmt nur langsam ab. Im 
-Alpenvorland zieht eine flache Druckwelle durch, die den Gradienten abschwächt, 
-so dass auch der Föhn im Nachtverlauf schwächer wird.
+Allgemein abschwächend. Nur in einigen exponierten Hochlagen noch stürmisch. 
+Föhn etwas abnehmend, aber noch kein Zusammenbruch. 
 
-Schauer/Gewitter:
-In den Schauern können am Abend und in der ersten Nachthälfte auch einzelne 
-Gewitter nicht ausgeschlossen werden. Im Westen Deutschlands ist viel Scherung 
-vorhanden, so dass zumindest auch mal ein paar stärkere Böen um 60 km/h 
-heruntergemischt werden könnten. Für mehr dürfte der Organisationsgrad nicht 
-ausreichen.
-
-Frost:
-Wie oben beschrieben kann es im Südosten und bis ins Erzgebirge bei wiederholten
-Auflockerungen leichten Frost geben. Örtliche Reifglätte ist nicht 
-ausgeschlossen.
+Frost/Glätte:
+Süden und Osten Bayerns bis zum Erzgebirge bei wiederholten Auflockerungen 
+leichter Frost. Lokale Reifglätte oder gefrierende Nässe nicht ausgeschlossen.
 
 Gefrierender Regen:
-Nicht ganz ausgeschlossen ist, dass auf der Vorderseite der Kaltfront geringer 
-Regen in den Frostgebieten fällt, so dass es lokal Glatteis geben kann. Die 
-Signale der Modelle hierfür sind aber nur schwach ausgeprägt und am ehesten bei 
-ICON-RUC zu finden.
+Nur schwache Signale für lokales Glatteis für den Fall, dass Regen und negativ 
+temperierte Beläge zusammenkommen (Süden/Südosten). 
 
 Nebel:
-Vereinzelt kann es im Südosten Nebel geben, ansonsten beschränkt sich Nebel auf 
-einige höhere Berglagen.
+Vereinzelt im Südosten sowie in einigen Mittelgebirgen durch aufliegende Wolken 
+Sichtweiten unter 150 m. 
 
 
 Modellvergleich:
-Das Auftreten des Glatteises im Südosten, ist wie oben erwähnt, noch mit 
-Unsicherheiten behaftet. 
+Keine Besonderheiten. 
 
 Konsistenz:
-Die Konsistenz ist gut.
+Gut
 
 
 Sonntag, den 20.12.2026
 
 
 Synoptische Entwicklung:
-Am morgigen Sonntag nähert sich die Achse des Langwellentroges allmählich von 
-Westen her an und erreicht am Abend Benelux und Ostfrankreich. Eingebettet ist 
-ein Höhentief, das am Abend über Belgien liegen soll. Dort soll am Abend auch 
-der stark abgeschwächte Kern von Gertrud zu finden sein. Mit ihr schwächt sich 
-auch der Gradient über Deutschland immer mehr ab. Der Wind weht dann am 
-Nachmittag meist nur noch schwach aus Südost.
-Die Kaltfront Gertruds wird immer diffuser und ist im Laufe des Tages dann 
-südöstlich unseres Landes zu verorten. Auf der kalten Seite zieht aber am 
-Vormittag und Nachmittag zunächst ein Regengebiet über den Nordosten 
-Deutschlands hinweg, später, zum Abend hin, setzt im Süden neuer Regen an. Auch 
-im Südwesten soll Regen aufkommen. Weitgehend trocken soll es dagegen im 
-Nordwesten bleiben, dort kann sogar mal etwas Sonne den Adventsspaziergang 
-bereichern. Die Luftmasse ist bodennah in weiten Landesteilen noch einigermaßen 
-gut durchmischt, so dass es oftmals zwischen 7 und 12 Grad mild wird. Etwas 
-schlechter durchmischt ist es ganz im Osten, wo es etwas kühler bleibt, vor 
-allem aber im Südosten, abgesehen von den Föhngebieten, wo teils nur um 3°C 
-erreicht werden.
-In der Nacht zum Sonntag verlagert sich der Langwellentrog weiter ostwärts und 
-seine Achse kommt über der Westhälfte Deutschlands zu liegen. Mit etwas Kaltluft
-in der Höhe bleibt die Schichtung weiter leicht instabil. Während im Norden der 
-Regen abzieht, kann es in der Südhälfte gebietsweise leicht regnen oder 
-schauern. Schnee fällt in den Alpen nur oberhalb 1000 m. Dazwischen kann es auch
-mal auflockern.
-Der Tiefkern von Gertrude löst sich auf und kommt als Bodentrog in den Westen 
-Deutschlands voran. Insgesamt ist es aber äußerst gradientschwach, meist mit 
-Winden um Süd.
-Während es in den meisten Regionen frostfrei bleibt, bei schwachem Wind aber 
-kühler als zuvor, kann es Richtung Südosten bei örtlich klarem Himmel leichten 
-Frost geben. 
+Am morgigen Sonntag feiern wir nicht nur den vierten Advent, sondern begrüßen 
+auch recht herzlich den von GERTRUD ausgehenden Potenzialtrog. Der schiebt sich 
+langsam aber sicher von Westen zu uns herein, wobei er seine Wellenlänge 
+verkürzt, seine Amplitude dagegen verlängert. Zum Datumswechsel verläuft die 
+Hauptachse von der algerisch-tunesischen Grenze über die Schweiz und die 
+Westhälfte Deutschlands bis nach Norwegen. Korrespondierend dazu mutiert GERTRUD
+zu einer meridional exponierten Tiefdruckrinne, die zur Mittagszeit etwas unter 
+995 hPa aufweist und sich von Nordfrankreich über die Nordsee bis zur 
+Norwegischen See erstreckt, wo sie Anschluss an Tief FLORI unweit von Jan Mayen 
+findet. Die schleifende Front verlässt den Vorhersageraum nur langsam ostwärts, 
+wobei sie immer schwerer zu verorten sein dürfte. Fakt ist, dass sich das an die
+Welle gebundene kleine Regengebiet aus der Mitte in den Nordosten verlagert, um 
+von dort im Laufe des Abends auf die Ostsee rauszuziehen.      
+
+Ansonsten präsentiert sich das Adventswetter gemischt mit den größten Chancen 
+für Auflockerungen und Sonnenfenster im Westen und Nordwesten. Dort bleibt es 
+auch trocken, während nach Süden hin hier und da noch ein paar Spritzer aus den 
+Wolken fallen können. Gänzlich in die Knie geht der Wind, weil der Gradient bis 
+fast zur Unkenntlichkeit aufweicht und auch der Föhn mangels Drucküberschusses 
+auf der Südseite sowie abnehmender Höhenwinde in Rente geht.  
+
+Thermisch behält die Westhälfte mit maximal 7 bis 12°C ihre Vormachtstellung. 
+Aber auch nach Osten hin hat man angesichts von 4 bis 8°C Höchsttemperatur schon
+kältere Dezembertage erlebt. Einzig in Teilen Ostbayerns bleibt es noch einen 
+Hauch kälter (aber kein Dauerfrost), weil sich Luftmasse dort einfach nicht 
+richtig durchquirlen lassen will. 
+In der Nacht zum Sonntag sorgen schwache Hebungsprozesse im Süden und Südwesten 
+für leichte Niederschläge. Die Schneefallgrenze sinkt auf etwa 1000 m. Die große
+Offenbarung wird´s allerdings nicht, wenn überhaupt akkumuliert sich die 
+Neuschneeauflage darüber auf wenige Zentimeter. Im Norden ist man von Schnee 
+Lichtjahre entfernt, dafür darf man sich an nächtlichen Nebelfeldern und -bänken
+erfreuen. Während es in den meisten Regionen frostfrei bleibt, bei schwachem 
+Wind aber kühler als zuvor, kann es Richtung Südosten bei örtlich klarem Himmel 
+leichten Frost geben. 
 
 Potentielle Warnelemente:
 Wind/Sturm:
-Der Wind schwächt sich auch in den exponierten Lagen weiter ab und ist im 
-Tagesverlauf nicht mehr warnwürdig. Lediglich der Föhn verstärkt sich 
-vorübergehend nochmal etwas und die Strömung dreht fast auf Süd. Der 
-Druckgradient von Bozen zu Innsbruck kann noch einmal über 4 hPa erreichen, auf 
-einigen Bergen sollte das noch für Sturmböen reichen, in den Tälern dürften sich
-aber keine warnwürdigen Böen mehr durchsetzen. Am Nachmittag schläft der Föhn 
-dann endgültig ein.
+Durchweg auf dem absteigenden Ast. 
 Frost/Glätte:
-Bei Aufklaren kann es vom Südosten bis ins Erzgebirge stellenweise leichten 
-Frost geben. Vereinzelt kann Reifglätte nicht ausgeschlossen werden.
-Gefrierender Regen:
-ICON, auch ICON-D2 deuten bei den leichten nächtlichen Schauern im Südosten auch
-gefrierenden Regen an. Wahrscheinlich reicht aber der örtliche leichte Frost 
-nicht aus, beim Aufzug von dichten Wolken und Schauern noch für 
-Belagstemperaturen unter 0°C zu sorgen, so dass der gefrierende Regen aus 
-heutiger Sicht recht unwahrscheinlich erscheint. Bei generell mehr Bewölkung 
-könnte es auch frostfrei bleiben.
+Bei Aufklaren vom Südosten bis ins Erzgebirge stellenweise leichter Frost. 
+Vereinzelt Reifglätte nicht ausgeschlossen.
 Nebel:
-Bei schwachem Wind, reichlich Feuchteangebot und einigen Wolkenauflockerungen 
-erscheint gebietsweiser Nebel wahrscheinlich, vor allem in den nördlichen 
-Landesteilen.
+Höchste Wahrscheinlichkeit im Norden (windschwach, Auflockerungen, feuchte 
+Grundschicht). 
 
 
 Modellvergleich:
-Etwaige Unsicherheiten wurden oben schon diskutiert, soweit sich das lohnt. 
+Nichts Erwähnenswertes. 
 
 Konsistenz:
-Es gibt durchaus leichte Änderungen von Lauf zu Lauf, die aber kaum 
-diskussionswürdig sind.
+Gut.
 
 
 Montag, den 21.12.2026
 
 
 Synoptische Entwicklung:
+Der 12-UTC-Lauf von ICON liefert keine neuen Erkenntnisse. Es gelten die 
+Ausführungen der Frühübersicht, die im Folgenden noch mal dargestellt sind:  
+
 Am Montag verbleiben wir unter der Achse des Langwellentroges, die sich kaum 
 noch ostwärts verlagert. Im Bereich der Britischen Inseln findet ein weiterer 
 Trogvorstoß nach Süden statt, so dass dort bereits eine neue Trogachse entsteht.
@@ -224,13 +187,8 @@ Warnrelevanz.
 ___________________________
 
 Fazit:
-Im Kurzfristzeitraum herrscht eine Trogwetterlage mit zeitweiligen Regenfällen 
-vor, durch zunehmende Labilisierung gehen diese in Schauer über. Dabei ist es 
-insgesamt mild. Im Südosten besteht noch eine kalte und stabile Grenzschicht mit
-etwas Glatteisrisiko, sollte dort Regen übergreifen. Heute ist es noch recht 
-windig, auf den Bergen stürmisch, in den Alpen herrscht Föhn, der sich morgen 
-abschwächt.
+Unbeständig mit abnehmendem Wind, vor allem im Westen ein milder bis sehr milder
+vierter Advent. 
 
-	
 Vorhersage- und Beratungszentrale Offenbach
-Dipl.-Met. Peter Hartmann
+Dipl. Met. Jens Hoffmann 
