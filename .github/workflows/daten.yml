@@ -1,0 +1,22 @@
+name: Daten aktualisieren
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  daten:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Startplätze (OpenStreetMap) und DWD-Text holen
+        run: python3 fetch_sites.py
+      - name: Speichern
+        run: |
+          git config user.name 'flugplan-daten'
+          git config user.email 'actions@users.noreply.github.com'
+          for f in sites.json dwd.txt; do [ -f "$f" ] && git add "$f"; done
+          git diff --cached --quiet || git commit -m 'Daten aktualisiert'
+          git push
