@@ -1,118 +1,70 @@
-SXEU31 DWAV 230810
-
+SXEU31 DWAV 231810
 
 S Y N O P T I S C H E   Ü B E R S I C H T    K U R Z F R I S T
-ausgegeben am Mittwoch, den 23.12.2026 um 08 UTC
+ausgegeben am Mittwoch, den 23.12.2026 um 18 UTC
 
 Schlagzeile:
-Stark auffrischender Wind, ab dem Abend an der Nordsee und in den Hochlagen der 
-Mittelgebirge stürmische Böen und Sturmböen, exponiert schwere Sturmböen, am 
-Donnerstag Schwerpunkt in den Süden verlagernd, dann aber im Tagesverlauf 
-nachlassend. 
-Aufkommende intensive Niederschläge, dabei insgesamt unter Schwankungen 
-ansteigende Schneefallgrenze. In den Alpen einsetzende Stauniederschläge. In 
-einigen Mittelgebirgsregionen Dauerregen (markant), an den Alpen Dauerregen 
-(markant und/oder Unwetter). In den östlichen und südöstlichen Mittelgebirgen 
-vorübergehend insgesamt mäßiger Neuschneezuwachs (meist um 10 cm, lokal mehr), 
-in den Alpen in mittleren Lagen um 50 cm Neuschnee, im Verlauf teils wieder 
-abtauend, in höheren Staulagen insbesondere im Berchtesgadener Land über 1 m 
-Neuschnee. 
+Gebietsweise steife, in höheren Lagen und an der Nordsee stürmische Böen. In 
+einigen Mittelgebirgen Dauerregen, an den Alpen auch unwetterartig. Im 
+Erzgebirge, Bayerischem Wald und an den Alpen Schneefall mit steigender 
+Schneefallgrenze.
 
 GWL und markante Wettererscheinungen:
-Wz, allmählicher Übergang in Richtung Wa. 
+Wz > Wa
 
-Synoptische Entwicklung bis Mittwoch 24 UTC
+Synoptische Entwicklung bis Samstag 06 UTC
 --------------------------------------------------------------
 
 Mittwoch, den 23.12.2026
 
 Synoptische Entwicklung:
-Am Mittwoch stößt die weitgehend zonal orientierte Achse eines Rückens unter 
-Abflachung aus Nordwesten Richtung Alpenraum vor. Der Rücken selbst kann sich 
-stromauf als Gegenbewegung eines kräftigen, südwärtigen Kaltluftvorstoßes über 
-dem Nordwestatlantik regenerieren. Zugleich schwenken kurzwellige Tröge vom 
-Nordmeer kommend über die Nordsee nach Mitteleuropa, laufen zusammen und gehen 
-letztendlich im großräumigen Trogkomplex auf, der sich vom Nordmeer und 
-Skandinavien über dem Balkan bis in den zentralen und westlichen Mittelmeerraum 
-und von dort weiter nach Nordafrika erstreckt. Damit stellt sich bei uns eine 
-nordwestliche Höhenströmung ein, in der auch der Jet-Streak mit > 100 Knoten in 
-300 hPa von der Nordsee her bis nach Deutschland vorstoßen kann. Bodennah ziehen
-mehrere Feuchtebänder von Westen herein, die letztendlich mit einem Tief bei 
-Island in Verbindung stehen. Diese bringen zumeist nur wenig Niederschlag, auch 
-wenn sie von den Kurzwellentrögen etwas aktiviert werden. Mehr Potential hat da 
-schon das teilokkludierte Frontensystem des besagten Tiefs, welches zu Beginn 
-der Nacht auf den Nordwesten übergreift und bis zum Morgen den Südosten 
-erreicht. Die Kaltfront geht dann im Nordwesten gewissermaßen nahtlos in die 
-Warmfront eines weiteren Tiefs über, dessen Kern sich südwestlich von Island 
-rasch intensiviert. 
-Zumindest die Westhälfte kommt in den "Genuss" des Warmsektors bzw. der 
-subtropischen Warmluft (T850 auf deutlich positive Werte bis knapp über 3°C 
-ansteigend), was einen deutlichen Anstieg der Schneefallgrenze bedeutet. Die 
-frontalen Prozesse werden durch kräftige Warmluftadvektion und teilweise auch 
-PVA verstärkt, sodass ab den Abendstunden kräftigere Niederschläge 
-wahrscheinlich sind. Eine Gradientverschärfung zwischen dem Tiefen Luftdruck 
-über dem Nordatlantik und Skandinavien und hohem Luftdruck über Südwesteuropa 
-sorgt zudem für deutlich auffrischenden West- bis Südwestwind. Die Höchstwerte 
-liegen zwischen Vorpommern und den Alpen teils nur bei 3 bis 4°C, im Westen 
-werden bis zu 9°C erreicht. In der Nacht sinken die Werte auf 8 bis 1°C, in den 
-Hochlagen der südlichen Mittelgebirge und an den Alpen auf bis zu -2°C.
-
+Heute Abend und in der Nacht zum Donnerstag amplifiziert sich der Langwellentrog
+über dem östlichen Mitteleuropa besonders im Bereich der ostdeutschen Regionen 
+leicht, sein Gegenspieler ist dabei der massive Höhenrücken über Nordwest- und 
+Westeuropa. Verbunden ist dies mit der Heranführung von etwas höhenkälterer 
+Luft, die zu einer niedertroposphärischen Labilisierung führt. Bodennah zieht 
+die Okklusion eines zur Nordspitze Dänemarks ziehenden Tiefs über Deutschland 
+hinweg. Dabei kommt es im Laufe der ersten Nachthälfte zu einer Intensivierung 
+der WLA- induzierten Niederschläge von Nordwesten her, in weiterer Folge weiten 
+sich diese nach Osten, später auch nach Südosten aus. In 850 hPa steigt dabei 
+die Temperatur zunehmend auf +2 Grad, wobei sich vom Erzgebirge bis zum 
+östlichen Alpenrand noch bis in die zweite Nachthälfte die -2 Grad-Isotherme 
+hält. Daher spielt die Schneephase dort noch eine gewisse Rolle, die 
+Schneefallgrenze steigt im Laufe der Nacht nur langsam von etwa 700 bis 800 m 
+auf etwa 1000 m. Eine Gradientverschärfung zwischen dem tiefen Luftdruck über 
+Skandinavien und hohem Luftdruck über Südwesteuropa sorgt zudem für deutlich 
+auffrischenden West- bis Südwestwind. In der Nacht sinken die Werte auf 8 bis 
+1°C, in den Hochlagen der südlichen Mittelgebirge und an den Alpen bis zum 
+Beginn der Niederschläge auf bis zu -2°C.
 
 Potentielle Warnelemente:
-Heute früh und teils bis in den Vormittag besteht im Süden und Südosten sowie in
-der östlichen Mitte nach frostiger Nacht mit Übergreifen der schwachen 
-Niederschlagsbänder, die in der Analyse als Okklusion markiert sind, 
-Glättegefahr durch lokal gefrierenden Sprühregen oder etwas Schnee oberhalb von 
-800 bis 1000 m.
-Ab dem Abend setzen von Nordwesten intensivere Niederschläge ein. In den 
-östlichen Mittelgebirgen, dem Schwarzwald, der Alb und in den Alpen wird die 
-Schneefallgrenze durch die Niederschlagsabkühlung vorübergehend auf 600-800 m 
-gedrückt, mit Übergreifen des Warmsektors und der immer besseren Durchmischung 
-sollte die Schneefallgrenze aber von Westen im Verlauf auf über 1000 m, im 
-Südwesten sogar auf über 1500 m ansteigen.
-Von alpinen Hochlagen (>1500 m) abgesehen, wo sich zusehends eine Staulage 
-etabliert und vor allem am östlichen Alpenrand viel Schnee bis in den 
-Unwetterbereich hinein fallen könnte (siehe Folgetage), sind bis Donnerstagfrüh 
-erstmal in den Kammlagen des Erzgebirges Neuschneemengen von 5 bis 10, an den 
-Alpen lokal bis 15, im Bayerwald punktuell bis 20 cm zu erwarten. Im Schwarzwald
-sind die Niederschläge gering, außerdem steigt die Schneefallgrenze zu schnell 
-wieder an, so dass sich dort kein signifikanter Neuschnee anreichern könnte. Die
-Signale für Dauerregen halten sich in der Deterministik und Probabilistik in 
-Grenzen. Im Hochsauerland, am Harz, dem Thüringer Wald, Fichtelgebirge und 
-Nordschwarzwald besteht eine geringe Wahrscheinlichkeit, dass punktuell bis nahe
-30 l/qm fallen.   
-Tagsüber sind an der Nordsee bereits steife bis stürmische Böen (7-8 Bft) aus 
-Südwest zu erwarten, ansonsten sind zunächst nur die Berge von warnwürdigen Böen
-betroffen (je nach Höhenlage und Exposition 7-9 Bft). In der Nacht zum 
-Donnerstag zieht der Südwest- bis Westwind an und bringt auch in tiefen Lagen 
-steife Böen (7 Bft), im Bergland und an der Nordsee häufiger Sturmböen (8-9 
-Bft), auf Gipfeln Sturm- oder schwere Sturmböen (9-10 Bft).
-Im Zusammenhang mit den zu erwartenden Schneefällen sind Verwehungen nicht 
-ausgeschlossen, wenngleich der Schnee oft recht nass sein dürfte.  
+Während der Nacht zum Donnerstag in den östlichen Mittelgebirgen oberhalb etwa 
+800 m um 2 bis 5 cm Neuschnee, im Bayerwald oberhalb 700 m 10 bis 15, in sehr 
+hohen Lagen um 20 cm. An den Alpen oberhalb 800 bis 1000 m 1 bis 5 cm, in hohen 
+Staulagen um 10 cm, wobei die Schneefallgrenze von Westen her auf 1500 m 
+ansteigt. Oberhalb von 800 m dort bei Niederschlagsbeginn gebietsweise Glätte. 
+Einsetzender Dauerregen, in den Mittelgebirgen und den Alpen bis Freitag bzw. 
+Samstag 40 bis 60 l/qm, am mittleren und östlichen Alpenrand 60 bis 80 l/qm, in 
+den östlichsten Staulagen bis 140 l/qm (Unwetter). Während der Nacht 
+auffrischender Südwest- bis Westwind, gebietsweise steife Böen (Bft 7), im 
+Bergland und an der Nordsee häufiger Sturmböen (8-9 Bft), auf Gipfeln Sturm- 
+oder schwere Sturmböen (9-10 Bft). In der Nordosthälfte nach Mitternacht 
+einzelne Gewitter mit steifen Böen (Bft 7), vereinzelt stürmischen Böen (Bft 8),
+gering wahrscheinlich.
 
 Modellvergleich:
-Das Trog- und Frontensystem wird in der Nacht auf Donnerstag wird von den 
-Modellen noch unterschiedlich simuliert. Dadurch ergeben sich große 
-Prognoseunterschiede, sowohl bei den Niederschlagsmengen als auch bei der 
-Niederschlagsverteilung und der Schneefallgrenze. ICON simuliert die höchsten 
-Niederschlagsengen vom Niederrhein bis nach Sachsen und Ostbayern, IFS oder GFS 
-dagegen weiter nördlich (von der Nordsee bis nach Brandenburg). In diese 
-Richtung geht auch Arome, während UK10 bei den Niederschlägen sehr flächig 
-aufgestellt ist. 
-Bei den Schneemengen hat ebenfalls ICON die Nase vorne mit recht hohen 
-Niederschlagsmengen an den Alpen und in den östlichen Mittelgebirgen, IFS hat 
-dagegen nicht ganz so hohen Mengen im Gepäck. GFS bildet das Schlusslicht und 
-simuliert antizyklonaler mit weit geöffnetem Warmsektor und geringeren 
-Niederschlägen (vom Niederrhein bis nach Unterfranken und zum Hochrhein 
-trocken). 
-Bezüglich des Windes zeigen sich, mit Ausnahme von Arome, das an der Ostsee 
-aufgrund einer markanten Tiefentwicklung schwere Sturmböen vorhersagt, recht 
-einheitliche Muster, Wobei ICON oder Arome insgesamt etwas forscher zu Werke 
-gehen als beispielsweise IFS oder UK10. 
+Bei den Niederschlägen ist die deutsche Modellkette hinsichtlich der Mengen am 
+progressivsten aufgestellt, die externen liegen fast alle unter deren Mengen. 
+Vor allem in den ostbayerischen Mittelgebirgen liefert IFS nur geringe Mengen, 
+ICON6 dagegen über 10 l/qm bis Donnerstagfrüh. Dies paust sich natürlich auch 
+auf die dortige Schneefallgrenze und die erwartete Neuschneehöhe durch. 
+Hinsichtlich der akkumulierten Mengen bis Samstag simuliert ICON ebenfalls die 
+höchsten Mengen, Schwerpunkt am östlichen Alpenrand mit 100 l/qm, in Staulagen 
+mehr. Diesen Schwerpunkt zeigen alle Modelle, aber mit etwas geringeren Mengen. 
+Beim Wind gibt es ähnliche Simulationen von den verschiedenen Modellen.
 
 Konsistenz:
-Die Konsistenz der Modelle nimmt ab Mittwoch, insbesondere in der Nacht zum 
-Donnerstag ab. 
+Die Konsistenz der Modelle ist akzeptabel.
 
 
 Donnerstag, den 24.12.2026
@@ -129,19 +81,17 @@ Frankreich her in den Südwesten Deutschlands aus, er kann vorübergehend auch z
 Nordsee hin ausgreifen, wird dort aber zügig von einem von Westen heranrückenden
 Frontensystem wieder abgebaut.
 Mit der nordwestlichen Strömung kann über der Osthälfte die dort liegende 
-subpolarer Meeresluft etwas Raum nach Süden gewinnen (mit leicht negativen 
-Werten in 850 hPa). Aufgrund der guten Durchmischung hat das im Flachland keine 
+subpolare Meeresluft etwas Raum nach Süden gewinnen (mit leicht negativen Werten
+in 850 hPa). Aufgrund der guten Durchmischung hat das im Flachland keine 
 Auswirkungen und es bleibt mild. Im Westen und Südwesten steigen die 850er 
 Temperaturen dagegen an, ausgangs der Nacht liegen die entsprechenden Werte im 
-Nordseeumfeld um 7°C. Letztendlich hat das Höchstwerte von 6 bis 11°C zu Folge. 
+Nordseeumfeld um 6°C. Letztendlich hat das Höchstwerte von 6 bis 11°C zu Folge. 
 
-Wie schon oben erwähnt wird die Kaltfront rückläufig und geht über der Nordsee, 
-zunehmend auch über dem Nordwesten Deutschlands in die Warmfront eines 
-Sturmtiefs bei Island über. Im Frontbereich treten verbreitet und teils 
-intensive Niederschläge auf, die aber allenfalls in den Kammlagen des Bayrischen
-Waldes sowie an den Alpen oberhalb von 1200 bis 1500 m als Schnee fallen. 
-Insbesondere am östlichen Alpenrand kommt staubedingt einiges an Schnee 
-zusammen. 
+Maßgeblich wird nun die Warmfront eines Sturmtiefs bei Island. Im Frontbereich 
+treten verbreitet und teils intensive Niederschläge auf, die aber allenfalls in 
+den Kammlagen des Bayerischen Waldes sowie an den Alpen oberhalb von 1200 bis 
+1500 m als Schnee fallen. Insbesondere am östlichen Alpenrand kommt staubedingt 
+einiges an Schnee zusammen. 
 Chancen auf Auflockerungen und längere trockene Abschnitte gibt es im 
 Tagesverlauf von der Nordsee und Schleswig-Holstein bis zur Altmark sowie bei 
 steigendem Druck im Südwesten. Der West- bis Nordwestwind weht stark böig.
@@ -152,51 +102,36 @@ nördlicher Anströmung weiterhin an, wobei die Warmfront sehr zögerlich nach
 Osten vorankommt, auf ihrer Rückseite aber neue Niederschlagsgebiete in den 
 Süden Deutschlands und damit auch an die Alpen gesteuert werden - bei nur wenig 
 ansteigender, eventuell durch Niederschlagsabkühlung sogar leicht sinkender 
-Schneefallgrenze. 
+Schneefallgrenze.
 
 Potentielle Warnelemente:
-Insbesondere ICON und GFS simulieren 24-stündig bis Freitagmorgen in den 
-Staulagen der Alpen anhaltende und teils kräftige Niederschläge, die das 
-DAUERREGEN-Kriterium mit Mengen zwischen 30 und 50 l/qm überschreiten, im 
-Berchtesgadener Land sogar über 70 l/qm (GFS) oder über 90 l/qm (ICON) bringen 
-sollen (UNWETTER). ICON sieht dabei die markanten, teils sogar unwetterartige 
-Niederschlagsmengen entlang des gesamten Alpenrandes, die externen Modelle 
-beschränken sich diesbezüglich aber auf den östlichen Alpenrand. Für die 
-Mittelgebirge deuten die externen Modelle im 24-Stündigen Zeitraum bis 
-Freitagfrüh nur vereinzelt ein knappes Überschreiten der markanten 
-Dauerregenschwellen an (z. B. IFS am Erzgebirge). ICON arbeitet dagegen vom 
-Rothaargebirge und dem Harz bis zur Oberpfalz alle höheren Mittelgebirgslagen 
-mit markanten Niederschlagsmengen heraus.     
-Oberhalb von etwa 1000 bis 1200 m sind in den Hochalgen des Bayrischen Waldes 
-über den Tag und die Nacht um 10, an den Alpen auch unwetterartige 
-Neuschneemengen mit Größenordnungen von 40 bis 70 cm, exponiert bis nahe 1 m zu 
-erwarten. Im Bereich der Mittelgebirge (ohne den Bayrischen Wald) liegt die 
-Schneefallgrenze im Kammniveau oder darüber, sodass dort wohl nicht mehr viel 
-passiert in Sachen Schnee.
+Insbesondere ICON simuliert 24-stündig bis Freitagmorgen in den Staulagen der 
+Alpen anhaltende und teils kräftige Niederschläge, die das DAUERREGEN-Kriterium 
+mit Mengen zwischen 30 und 50 l/qm überschreiten, im Berchtesgadener Land sogar 
+über 90 l/qm (ICON) bringen sollen (UNWETTER). ICON sieht dabei die markanten, 
+teils sogar unwetterartige Niederschlagsmengen entlang des gesamten Alpenrandes,
+die externen Modelle beschränken sich diesbezüglich aber auf den östlichen 
+Alpenrand. Für die Mittelgebirge deuten die externen Modelle im 24-Stündigen 
+Zeitraum bis Freitagfrüh nur vereinzelt ein knappes Überschreiten der markanten 
+Dauerregenschwellen an. ICON arbeitet dagegen vom Rothaargebirge und dem Harz 
+bis zur Oberpfalz alle höheren Mittelgebirgslagen mit markanten 
+Niederschlagsmengen heraus.     
 Zudem kommt es südlich des Mains, eventuell anfangs auch noch in den übrigen 
 Regionen, gebietsweise zu steifen Böen (Bft 7) aus westlicher Richtung. Im 
 höheren Bergland, im Süden teils auch bis in tiefere Lagen sind stürmische Böen 
 (Bft 8), in exponierten Gipfellagen Sturmböen (Bft 9) möglich. Bei der 
-Abschätzung der Windentwicklung haben sich die Modelle inzwischen angenähert, 
-lediglich Arome tanzt mit anhaltenden steifen und stürmischen Böen im Nordosten 
-aus der Reihe. In der zweiten Tageshälfte lässt der Wind insgesamt rasch nach.  
-
+Abschätzung der Windentwicklung haben sich die Modelle inzwischen angenähert. In
+der zweiten Tageshälfte lässt der Wind insgesamt rasch nach.
 
 Modellvergleich:
 Bei der Betrachtung der großräumigen Muster (Geopotential, Bodendruck) haben 
 sich die Unterschiede zwischen den Modellen verringert. Das zeigt sich auch bei 
 den Windprognosen. Bezüglich der Niederschlagsverteilungen und der Intensitäten 
 ist aber noch einiges an Differenzen zu erkennen, die teils schon oben 
-angesprochen wurden. 
-
+angesprochen wurden.
 
 Konsistenz:
-Die Konsistenz der aufeinanderfolgenden Modellläufe ist beim IFS gut, bei ICON 
-dagegen kommt es zu einer systematisch schneller werdenden Verlagerung des 
-Boden- und Höhentroges über Mitteleuropa und dem südlichen Skandinavien. Noch 
-reicht dies nicht aus, um auch die Niederschläge in der Prognose weiter östlich 
-"anzusiedeln" und damit z. B. im Alpenraum an die Niederschlagsmuster der 
-externen Modelle anzunähern. 
+Die Konsistenz hat sich nun etwas verbessert.
 
 
 Freitag, den 25.12.2026
@@ -218,7 +153,7 @@ ein und es fließt weiterhin milde Luft ein, die auch im Osten die Kaltluft mit
 Werten unter 0°C in 850 hPa verdrängt. Die nachfolgende und sich über den 
 Britischen Inseln wellende Kaltfront wird zunächst noch zurückgehalten, so dass 
 Deutschland bis zum Samstagmorgen komplett im Warmsektor des Frontensystems 
-liegt. 
+liegt.
 
 Potentielle Warnelemente:
 
@@ -240,8 +175,7 @@ wiederum recht aggressiv und sieht auch für den westlichen Alpenrand
 signifikante Niederschlagsmengen, die die anderen Modelle so nicht andenken. 
 Auch bezüglich der 24-stündigen Summen liegt ICON vorn, teils sollen die vom 
 deutschen Modell erwarteten Niederschlagsmengen 50 l/qm in 24 Stunden höher sein
-als bei den externen Modellen.     
-
+als bei den externen Modellen.
 
 Konsistenz:
 Die Konsistenz zu den Vorläufen ist im IFS recht hoch - allerdings wird zum 
@@ -252,9 +186,13 @@ ICON.
 ___________________________
 
 Fazit:
-Vorübergehend windiger, dazu teils kräftige Niederschläge, in dem Alpen ab den 
-mittleren, in den östlichen Mittelgebirgen ab den höheren Lagen als Schnee. 
+Durch die Verschärfung des Gradienten in der Nacht und am Donnerstag 
+gebietsweise steife, auf den Bergen und an der See sowie in freien Lagen des 
+südlichen Alpenvorlandes stürmische Böen, auf den Gipfeln Sturmböen. In den 
+Mittelgebirgen einsetzender Dauerregen, an den Alpen unwetterartig. In den 
+östlichen Mittelgebirgen und an den Alpen zunächst Schnee bis 800 m, danach 
+ansteigende Schneefallgrenze. In den hohen alpinen Lagen bis Samstag höhere 
+Neuschneemengen.
 
-	
 Vorhersage- und Beratungszentrale Offenbach
-Dipl. Met. Martin Jonas 
+Mag.rer.nat. Florian Bilgeri
