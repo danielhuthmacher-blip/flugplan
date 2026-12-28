@@ -922,7 +922,7 @@ function initStory(){
 function gustNote(hrs){
  const v=hrs.filter(x=>x.w10!=null&&x.g10!=null); if(!v.length) return '';
  const m=v.reduce((a,x)=>x.g10-x.w10>a.g10-a.w10?x:a);
- return '<p class="small" style="margin:6px 0 0;opacity:.9">Unter der Temperatur: Grundwind und darunter Böen in km/h, laut Modell am Boden.'+(m.g10-m.w10>=15?' Um '+m.hr+' Uhr liegen zwischen beiden '+r0(m.g10-m.w10)+' km/h: Der Wind kommt dann in Stößen, mit ruhigeren Phasen dazwischen. Je größer der Abstand, desto unruhiger die Luft.':'')+'</p>';
+ return '<p class="small" style="margin:6px 0 0;opacity:.9">Unter der Temperatur: Grundwind und darunter Böen in km/h, laut Modell am Boden.'+(m.g10-m.w10>=15?' Um '+m.hr+' Uhr liegen zwischen Grundwind und Böen '+r0(m.g10-m.w10)+' km/h: Es ist dann deutlich böig, kräftige Böen wechseln mit ruhigeren Phasen. Je größer der Abstand, desto turbulenter die Luft.':'')+'</p>';
 }
 function pressureHTML(){
  const H=(D.pts?.[0]?.hours||[]).filter(h=>h.msl!=null); if(H.length<30) return '';
