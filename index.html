@@ -83,7 +83,7 @@ html.storymode body{background:#14263a}
 .find{background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.55);color:#fff;border-radius:18px;padding:12px 14px;min-height:56px;font-weight:700;text-align:left;font-size:16px}
 .find.on{background:#fff;color:#14263a;border-color:#fff;animation:pop .35s}
 @keyframes pop{50%{transform:scale(1.06)}}
-.next{margin-top:20px;opacity:.85;font-size:15px;font-weight:700;animation:bob 2.2s ease-in-out infinite;cursor:pointer;-webkit-tap-highlight-color:transparent;padding:8px 0;align-self:flex-start}.olrow{display:grid;grid-template-columns:14px 1fr;gap:10px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 0;color:inherit;font:inherit;cursor:pointer}.olrow:first-of-type{border-top:0}.olrow.on b{text-decoration:underline;text-underline-offset:3px}.oldot{width:12px;height:12px;border-radius:50%;margin-top:5px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.stat{background:rgba(255,255,255,.14);border-radius:12px;padding:10px 12px}.stat span{display:block;font-size:13px;opacity:.85}.stat b{display:block;font-size:26px;line-height:1.2;margin-top:2px}.qmark{width:24px;height:24px;border-radius:50%;border:1.5px solid currentColor;background:none;color:inherit;font-weight:700;font-size:14px;line-height:1;padding:0;cursor:pointer;opacity:.75}
+.next{margin-top:20px;opacity:.85;font-size:15px;font-weight:700;animation:bob 2.2s ease-in-out infinite;cursor:pointer;-webkit-tap-highlight-color:transparent;padding:8px 0;align-self:flex-start}.hours .wg{display:block;font-size:11px;margin-top:3px;opacity:.95}.hours .wg i{display:block;font-style:normal;opacity:.7}.olrow{display:grid;grid-template-columns:14px 1fr;gap:10px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 0;color:inherit;font:inherit;cursor:pointer}.olrow:first-of-type{border-top:0}.olrow.on b{text-decoration:underline;text-underline-offset:3px}.oldot{width:12px;height:12px;border-radius:50%;margin-top:5px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.stat{background:rgba(255,255,255,.14);border-radius:12px;padding:10px 12px}.stat span{display:block;font-size:13px;opacity:.85}.stat b{display:block;font-size:26px;line-height:1.2;margin-top:2px}.qmark{width:24px;height:24px;border-radius:50%;border:1.5px solid currentColor;background:none;color:inherit;font-weight:700;font-size:14px;line-height:1;padding:0;cursor:pointer;opacity:.75}
 @keyframes bob{50%{transform:translateY(5px)}}
 .prog{position:fixed;top:0;left:0;right:0;z-index:6;display:flex;gap:4px;padding:calc(10px + env(safe-area-inset-top)) 14px 8px;pointer-events:none;max-width:720px;margin:0 auto}
 .prog i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.3);transition:background .3s}.prog i.on{background:#fff}
@@ -918,6 +918,34 @@ function initStory(){
  chs.forEach(c=>io.observe(c)); fillPhotos();
 }
 
+/* ---------- Luftdruckverlauf am Ort: Änderung statt Absolutwert ---------- */
+function gustNote(hrs){
+ const v=hrs.filter(x=>x.w10!=null&&x.g10!=null); if(!v.length) return '';
+ const m=v.reduce((a,x)=>x.g10-x.w10>a.g10-a.w10?x:a);
+ return '<p class="small" style="margin:6px 0 0;opacity:.9">Unter der Temperatur: Grundwind und darunter Böen in km/h, laut Modell am Boden.'+(m.g10-m.w10>=15?' Um '+m.hr+' Uhr liegen zwischen beiden '+r0(m.g10-m.w10)+' km/h: Der Wind kommt dann in Stößen, mit ruhigeren Phasen dazwischen. Je größer der Abstand, desto unruhiger die Luft.':'')+'</p>';
+}
+function pressureHTML(){
+ const H=(D.pts?.[0]?.hours||[]).filter(h=>h.msl!=null); if(H.length<30) return '';
+ const now=new Date(), ki=Math.max(0,H.findIndex(h=>h.day===dayKey()&&h.hr>=now.getHours()));
+ const p0=H[ki].msl, j24=Math.min(H.length-1,ki+24), d24=H[j24].msl-p0;
+ let r3=0; for(let i=ki;i+3<=j24;i++){const d=H[i+3].msl-H[i].msl; if(Math.abs(d)>Math.abs(r3)) r3=d}
+ const lo=Math.min(...H.map(h=>h.msl))-1, hi=Math.max(...H.map(h=>h.msl))+1, W=340, Hh=96;
+ const X=i=>8+i*(W-16)/(H.length-1), Y=v=>8+(hi-v)/(hi-lo)*(Hh-26);
+ let svg='<svg viewBox="0 0 '+W+' '+Hh+'" style="width:100%;display:block" role="img" aria-label="Luftdruckverlauf laut Modell">';
+ H.forEach((h,i)=>{if(h.hr===0&&i>0) svg+='<line x1="'+X(i)+'" x2="'+X(i)+'" y1="4" y2="'+(Hh-16)+'" stroke="#fff" stroke-opacity=".25"/>'});
+ [0,24,48].forEach(o=>{const i=H.findIndex(h=>h.day===dayKey(addDays(now,o/24))&&h.hr===12);if(i>=0) svg+='<text x="'+X(i)+'" y="'+(Hh-3)+'" font-size="10" fill="#fff" text-anchor="middle" opacity=".85">'+(o?cap(wd(H[i].day)).slice(0,2):'Heute')+'</text>'});
+ svg+='<polyline fill="none" stroke="#fff" stroke-width="2.2" points="'+H.map((h,i)=>X(i).toFixed(1)+','+Y(h.msl).toFixed(1)).join(' ')+'"/>';
+ svg+='<circle cx="'+X(ki)+'" cy="'+Y(p0)+'" r="4" fill="#ffd54a"/><text x="'+Math.min(W-90,X(ki)+6)+'" y="'+(Y(p0)-7)+'" font-size="10" fill="#ffd54a">jetzt '+r0(p0).toLocaleString('de-DE')+' hPa</text></svg>';
+ const a=Math.abs(d24), dir=d24<0?'fällt':'steigt';
+ const mean=a<2?'Der Luftdruck bleibt laut Modell in den nächsten 24 Stunden fast gleich. Eine größere Umstellung zeichnet sich damit nicht ab.'
+  :d24<=-6?'Der Luftdruck fällt laut Modell in den nächsten 24 Stunden um '+f1(a)+' hPa. Ein so deutlicher Fall gehört meist zu einem Tief oder einer heranziehenden Front: Wind und Bewölkung nehmen dann zu.'
+  :d24<0?'Der Luftdruck fällt laut Modell in den nächsten 24 Stunden um '+f1(a)+' hPa. Das deutet auf einen Wetterwechsel hin, der sich oft zuerst an hohen Schleierwolken zeigt.'
+  :d24>=6?'Der Luftdruck steigt laut Modell in den nächsten 24 Stunden um '+f1(a)+' hPa. Auf der Rückseite einer Front ist das typisch: Das Wetter beruhigt sich, anfangs bleibt es oft noch böig.'
+  :'Der Luftdruck steigt laut Modell in den nächsten 24 Stunden um '+f1(a)+' hPa. Ein Hoch gewinnt an Einfluss.';
+ return '<div class="panel reveal-in" style="margin-top:10px"><div class="kick" style="opacity:.9">Luftdruck an deinem Ort</div>'+svg+
+  '<p style="margin:.4em 0 0">'+esc(mean)+(Math.abs(r3)>=3?' Die stärkste Änderung liegt bei '+f1(Math.abs(r3))+' hPa in drei Stunden, das ist ein rascher Wechsel.':'')+'</p>'+
+  '<p class="small" style="margin:.4em 0 0;opacity:.9">Entscheidend ist die Änderung, nicht der absolute Wert. Ein Barometer zu Hause zeigt wegen der Höhe weniger an als die Kurve (auf Meereshöhe umgerechnet), steigt und fällt aber gleich. Vergleich ruhig selbst: Kommt die Änderung so wie gerechnet?</p></div>';
+}
 function vHeute(){
  if(!D) return '<div class="card" style="margin-top:calc(30px + env(safe-area-inset-top))">'+(err?'<h3>Keine Wetterdaten</h3><p>'+esc(err)+'</p><p><button class="btn" data-act="reload">Erneut laden</button> <a href="?demo">Mit Demodaten ansehen</a></p>':'<div style="text-align:center"><img src="img/logo.jpg" alt="Himmelspur. Den Himmel lesen. Das Fliegen erleben." style="width:min(78vw,340px);border-radius:16px"><p class="mute">Wetter wird geladen …</p></div>')+'</div>';
  const day=dayKey(), g=signals(day), R=rec(), list=scoreTopics(g);
@@ -947,7 +975,7 @@ function vHeute(){
   '<p class="mute" style="margin:8px 0 4px">Farben zeigen die Temperatur in 1.500 m, blau ist kalt, rot warm. Die Linien verbinden gleichen Luftdruck, violett gestrichelt sind Luftmassengrenzen, die Pfeile den Wind in 3.000 m. Gestrichelt schwarz: der Weg deiner Luft in den letzten zwei Tagen.</p><p class="small" style="margin:0"><a href="https://www.dwd.de/DE/leistungen/hobbymet_wk_europa/hobbyeuropakarten.html" target="_blank" rel="noopener">Frontenkarten des DWD</a> · <a href="https://weather.metoffice.gov.uk/maps-and-charts/surface-pressure" target="_blank" rel="noopener">Met Office</a></p>'+
   '<details style="margin-top:8px"><summary>Frontenkarte des DWD: jetzt und morgen</summary><p class="mute" style="margin:6px 0 2px">Analyse, die echte Lage von heute früh</p><img loading="lazy" src="https://www.dwd.de/DWD/wetter/wv_spez/hobbymet/wetterkarten/bwk_bodendruck_na_ana.png" alt="Bodenanalyse des DWD mit Fronten" style="width:100%;border-radius:10px" onerror="this.remove()"><p class="mute" style="margin:8px 0 2px">Vorhersage für morgen Mittag</p><img loading="lazy" src="https://www.dwd.de/DWD/wetter/wv_spez/hobbymet/wetterkarten/ico_tkboden_na_036.png" alt="Bodendruck- und Frontenprognose des DWD" style="width:100%;border-radius:10px" onerror="this.remove()"></details>'+
   (D.dwd?'<details style="margin-top:8px"><summary>Was der DWD schreibt</summary><p class="small" style="white-space:pre-line">'+esc(D.dwd)+'</p></details>':'')+'</div>':'<p class="small">Die Europakarte lädt noch …</p>')+
-  '<div class="next">Weiter zu den Alpen ↓</div></section>';
+  (()=>{try{return pressureHTML()}catch(x){return ''}})()+'<div class="next">Weiter zu den Alpen ↓</div></section>';
  // 2 Alpen
  const a=steps[1], alpH={'Kaum Strömung':'Über den Alpen ist es still','Von Süden über die Alpen':'Föhn über dem Hauptkamm','Von Norden gegen die Alpen':'Die Alpen stauen die Luft','Entlang der Alpen':'Strömung entlang des Alpenrands'}[a.truth];
  h+='<section class="ch" '+st('#2d4f7c','#6a8fbf')+'><div class="kick">Kapitel 2 · Alpen</div><h2>'+esc(alpH)+'</h2><div class="reveal-in">'+alpsScene(a.truth,g.fd)+'</div><p>'+a.answer+'</p>'+(E?.deep?'<div class="panel light reveal-in"><div class="kick" style="color:var(--alp)">Heute tiefer</div><p style="margin:.4em 0 0">'+esc(E.deep)+'</p></div>':'')+'<div class="next">Und bei dir? ↓</div></section>';
@@ -955,7 +983,7 @@ function vHeute(){
  const hrs=g.all.filter(x=>x.hr>=8&&x.hr<=19);
  h+='<section class="ch" '+st(M[1],M[0])+'><div class="kick">Kapitel 3 · Dein Himmel</div><h2>Dein Auftrag für heute</h2><p class="mission">'+esc(T.look)+'</p>'+
   (P?'<figure class="pic reveal-in"><img src="img/'+P[0]+'.jpg" alt="Beispielfoto: '+esc(T.t)+'" loading="lazy"><figcaption>So kann es aussehen. Foto: <a href="'+P[3]+'" target="_blank" rel="noopener">'+esc(P[1])+'</a>, '+P[2]+'</figcaption></figure>':'')+
-  '<div class="hours reveal-in" aria-label="Himmel von 8 bis 19 Uhr">'+hrs.map(x=>'<div>'+hourIcon(x)+'<b>'+x.hr+'</b><br><span>'+r0(x.T)+'°</span></div>').join('')+'</div>'+
+  '<div class="hours reveal-in" aria-label="Himmel von 8 bis 19 Uhr">'+hrs.map(x=>'<div>'+hourIcon(x)+'<b>'+x.hr+'</b><br><span>'+r0(x.T)+'°</span>'+(x.w10!=null?'<span class="wg">'+r0(x.w10)+(x.g10!=null?'<i>'+r0(x.g10)+'</i>':'')+'</span>':'')+'</div>').join('')+'</div>'+gustNote(hrs)+
   '<p><label class="cta">📷 Himmel festhalten<input type="file" id="snap" accept="image/*" capture="environment" hidden></label></p><div class="thumbs" id="thumbs"></div>'+
   (T.safe?'<p class="small" style="opacity:.92">⚠︎ '+esc(T.safe)+'</p>':'')+
   '<h3 style="margin-top:14px">Was hast du entdeckt?</h3><div class="finds">'+[...T.seen,OTHER,UNCLEAR].map(o=>'<button class="find'+(R.found.includes(o)?' on':'')+'" data-find="'+esc(o)+'">'+(R.found.includes(o)?'✓ ':'')+esc(o)+'</button>').join('')+'</div>'+
@@ -2001,7 +2029,7 @@ async function resolveTips(){
 }
 
 /* ---------- Luftmassen: Rückwärtsbahn in 1.500 m, Eigenschaften, DWD-Gegenprobe ---------- */
-const APPVER='2026-12-23b';
+const APPVER='2026-12-28';
 const T850CLIM=[-4,-4,-2,1,5,9,11,11,8,4,0,-3];
 async function fetchTraj(){
  const vs=['wind_speed_850hPa','wind_direction_850hPa','temperature_850hPa','relative_humidity_850hPa'];
