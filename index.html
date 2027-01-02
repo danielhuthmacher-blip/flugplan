@@ -592,7 +592,8 @@ function airMass(day){
 let D=null, view='heute', fday=0, mapDay=0, err='';
 const views={start:vStart,baerte:vBaerte,ground:vGround,ghtrain:vGhTrain,ghdebrief:vGhDebrief,woche:vWoche,heute:vHeute,fliegen:vFliegen,training:vTraining,flug:vFlug,journal:vJournal,mehr:vMehr};
 let gcLast=null;
-function gcView(v){try{if(DEMO||v===gcLast||!window.goatcounter?.count)return;gcLast=v;window.goatcounter.count({path:'bereich-'+v,title:v,event:true})}catch(x){}}
+function gcSkip(){try{return localStorage.getItem('skipgc')==='t'}catch(x){return false}}
+function gcView(v){try{if(DEMO||gcSkip()||v===gcLast||!window.goatcounter?.count)return;gcLast=v;window.goatcounter.count({path:'bereich-'+v,title:v,event:true})}catch(x){}}
 function show(v){view=v;gcView(v);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('#hero').style.display='none';const SM=['flug','ground','ghtrain','ghdebrief','baerte'];document.documentElement.classList.toggle('storymode',(v==='heute'&&!!D)||SM.includes(v));$('#view').innerHTML=views[v]();if((v==='heute'&&D)||v==='woche'||SM.includes(v))initStory();else if(v==='journal')fillPhotos();else if(v==='training')fillThumbs()}
 function rec(){const k=dayKey();return S.days[k]||(S.days[k]={steps:{},topic:null,guess:null,seen:null,note:''})}
 
@@ -1169,6 +1170,7 @@ function vMehr(){
   '<div class="card small"><h3>Woher die Daten kommen</h3><p>Wetter: ICON-D2 und ICON-EU des DWD, ICON-CH1 von MeteoSchweiz, über <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0). Flugwahrscheinlichkeit: <a href="https://paraglidable.com/" target="_blank" rel="noopener">Paraglidable</a>. Startplätze: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL). Text: Deutscher Wetterdienst. Ländergrenzen: Natural Earth.</p>'+
   '<h3>Datenschutz</h3><p>'+esc(PRIV)+'</p><p><b>Lernbegleiter, keine Flugfreigabe.</b> Ob du fliegst, entscheidest du am Start.</p>'+
   '<p style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn ghost" data-act="feedback">Rückmeldung geben</button><span class="mute">Version '+APPVER+'</span></p>'+
+  '<p class="small" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn ghost" data-act="gcskip">'+(gcSkip()?'Dieses Gerät wieder mitzählen':'Dieses Gerät nicht mitzählen')+'</button><span class="mute">'+(gcSkip()?'Besuche von diesem Gerät fließen nicht in die Nutzungszahlen ein.':'Für Entwickler und Tester: eigene Besuche aus der Statistik heraushalten.')+'</span></p>'+
   '<p>Startplätze: '+(S.sitesAt?esc(S.sites.length+' im Umkreis aus OpenStreetMap, Stand '+S.sitesAt):'nur Hochries und Kössen (Umkreissuche nicht erreichbar)')+'</p></div>';
 }
 
@@ -2513,6 +2515,7 @@ document.addEventListener('input',e=>{if(e.target.id==='pgk'){const q=document.q
 document.addEventListener('click',e=>{
  const nx=e.target.closest('.next'); if(nx&&nx.textContent.includes('↓')){const sec=nx.closest('.ch');let t=sec?.nextElementSibling;while(t&&!t.classList.contains('ch'))t=t.nextElementSibling;if(t){t.scrollIntoView({behavior:'smooth',block:'start'});return}}
  const b=e.target.closest('button'); if(!b) return;
+ if(b.dataset.act==='gcskip'){try{gcSkip()?localStorage.removeItem('skipgc'):localStorage.setItem('skipgc','t')}catch(x){}show(view);return}
  if(b.dataset.act==='knownext'){const r=rec();r.know=null;save();show('heute');setTimeout(()=>document.getElementById('know')?.scrollIntoView(),60);return}
  if(b.dataset.act==='weekretry'){W=null;Wload=false;show('woche');return}
  if(b.dataset.act==='pghelp'){const h=document.getElementById('pghelp');h.hidden=!h.hidden;b.setAttribute('aria-expanded',String(!h.hidden));return}
@@ -2607,7 +2610,7 @@ async function load(){
  }catch(x){if(run!==loadRun)return;err=x.message||'Verbindung fehlgeschlagen.';D=null}
  show(view);
 }
-if(!DEMO){const gc=document.createElement('script');gc.async=true;gc.src='https://gc.zgo.at/count.js';gc.dataset.goatcounter='https://himmelsspur-app.goatcounter.com/count';gc.dataset.goatcounterSettings='{"no_onload":false}';document.head.appendChild(gc)}
+if(!DEMO&&!gcSkip()){const gc=document.createElement('script');gc.async=true;gc.src='https://gc.zgo.at/count.js';gc.dataset.goatcounter='https://himmelsspur-app.goatcounter.com/count';gc.dataset.goatcounterSettings='{"no_onload":false}';document.head.appendChild(gc)}
 if(!S.homeSet&&!DEMO) show('start'); else show('heute');
 load();
 }
