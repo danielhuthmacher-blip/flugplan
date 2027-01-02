@@ -2450,21 +2450,21 @@ function prevPrint(){ // letzter gespeicherter Tag der vergangenen vier Tage
 const dWind=(a,b)=>{const x=Math.abs(a-b)%360;return x>180?360-x:x};
 function changeLines(p,c,mode,ref){
  // mode 'past': p = früherer Tag, c = heute · mode 'next': p = heute, c = morgen
- const L=[], day=mode==='next'?'Morgen':'Heute', up=(a,b)=>a>b?'höher':'tiefer', m100=x=>Math.round(Math.abs(x)/100)*100;
+ const L=[], day=mode==='next'?'Morgen':'Heute', up=(a,b)=>a>b?'höher':'tiefer', m100=x=>(Math.round(Math.abs(x)/100)*100).toLocaleString('de-DE');
  const add=(h,s,w)=>L.push({h,s,w});
  const tch=p.topic&&c.topic&&p.topic!==c.topic, inT=(...ks)=>tch&&ks.some(x=>x===p.topic||x===c.topic);
  if(p.topic&&c.topic&&p.topic!==c.topic){
   const b=mode==='past'&&ref==='gestern'?bridgeText(c.topic):null;
-  add(mode==='next'?TNAME[c.topic]+' morgen':'Neue Lage: '+TNAME[c.topic],b||(mode==='next'?'Morgen rückt laut Modell '+TNAME[c.topic]+' in den Vordergrund, heute ist es '+TNAME[p.topic]+'.':'Heute steht '+TNAME[c.topic]+' im Vordergrund, '+ref+' war es '+TNAME[p.topic]+'.'),10);
+  add(mode==='next'?TNAME[c.topic]+' morgen':'Neue Lage: '+TNAME[c.topic],b||(mode==='next'?'Morgen rückt laut Modell '+TNAME[c.topic]+' in den Vordergrund, heute steht '+TNAME[p.topic]+' im Mittelpunkt.':'Heute steht '+TNAME[c.topic]+' im Vordergrund, '+ref+' war es '+TNAME[p.topic]+'.'),10);
  }
  if(mode==='past'&&p.am&&c.am&&p.am!==c.am&&AMHEAD[p.am]&&AMHEAD[c.am]) add('neue Luftmasse','Die Luftmasse über dir ist eine andere als '+ref+'. '+cap(ref)+': '+AMHEAD[p.am].replace(/^./,x=>x.toLowerCase())+'. Heute: '+AMHEAD[c.am].replace(/^./,x=>x.toLowerCase())+'.',9);
  const FN=REG()==='sued'?'Nordföhn':'Föhn';
  if(inT('foehn')){}
- else if(p.fd<S.lim.foehnHpa-1&&c.fd>=S.lim.foehnHpa) add(FN+' setzt ein',day+' rechnet das Modell mit '+f1(c.fd)+' hPa Druckunterschied über den Alpen, '+(mode==='next'?'heute':ref)+' waren es '+f1(Math.max(0,p.fd))+'. Damit setzt '+FN+' ein.',9);
+ else if(p.fd<S.lim.foehnHpa-1&&c.fd>=S.lim.foehnHpa) add(FN+' setzt ein',day+' rechnet das Modell mit '+f1(c.fd)+' hPa Druckunterschied über den Alpen, '+(mode==='next'?'heute sind es ':ref+' waren es ')+''+f1(Math.max(0,p.fd))+'. Damit setzt '+FN+' ein.',9);
  else if(p.fd>=S.lim.foehnHpa&&c.fd<S.lim.foehnHpa-1) add(FN+' lässt nach',day+' fällt der Druckunterschied über den Alpen laut Modell auf '+f1(Math.max(0,c.fd))+' hPa. Der '+FN+' lässt nach.',8);
  if(inT('regen','front','schnee','gewitter')){}
- else if(p.pr<0.5&&c.pr>=1) add('Niederschlag kommt',day+' rechnet das Modell zwischen 8 und 19 Uhr mit '+f1(c.pr)+' mm, '+(mode==='next'?'heute':ref)+' blieb es fast trocken.',8);
- else if(p.pr>=1&&c.pr<0.3) add('es wird trocken',day+' bleibt es laut Modell trocken, '+(mode==='next'?'heute':ref)+' waren es '+f1(p.pr)+' mm.',7);
+ else if(p.pr<0.5&&c.pr>=1) add('Niederschlag kommt',day+' rechnet das Modell zwischen 8 und 19 Uhr mit '+f1(c.pr)+' mm, '+(mode==='next'?'heute bleibt es':ref+' blieb es')+' fast trocken.',8);
+ else if(p.pr>=1&&c.pr<0.3) add('es wird trocken',day+' bleibt es laut Modell trocken, '+(mode==='next'?'heute sind es ':ref+' waren es ')+''+f1(p.pr)+' mm.',7);
  if(inT('nebel','inversion')){}
  else if(!p.fog&&c.fog) add('Nebel',day+' früh rechnet das Modell mit Nebel im Tal.',6);
  else if(p.fog&&!c.fog) add('kein Nebel mehr','Der Nebel vom '+(mode==='next'?'heutigen Morgen':ref==='gestern'?'gestrigen Morgen':'letzten Mal')+' bildet sich '+(mode==='next'?'morgen':'heute')+' laut Modell nicht neu.',6);
@@ -2473,7 +2473,7 @@ function changeLines(p,c,mode,ref){
  else if(p.inv!=null&&c.inv==null) add('Inversion löst sich',day+' zeigt das Modell keine Inversion mehr, die Luft ist durchmischt.',6);
  else if(p.inv!=null&&c.inv!=null&&Math.abs(c.inv-p.inv)>=300) add('Inversion '+(c.inv>p.inv?'höher':'tiefer'),day+' liegt die Untergrenze der Inversion laut Modell rund '+m100(c.inv-p.inv)+' m '+up(c.inv,p.inv)+' als '+(mode==='next'?'heute':ref)+', bei etwa '+fmtM(c.inv)+'.',5);
  if(p.w7s!=null&&c.w7s!=null){const dv=c.w7s-p.w7s, dd=dWind(c.w7d,p.w7d);
-  if(Math.abs(dv)>=12) add('Höhenwind '+(dv>0?'frischt auf':'lässt nach'),day+' weht es in 3.000 m laut Modell mit '+r0(c.w7s)+' km/h aus '+DIRTXT(c.w7d)+', '+(mode==='next'?'heute':ref)+' waren es '+r0(p.w7s)+' km/h.',5);
+  if(Math.abs(dv)>=12) add('Höhenwind '+(dv>0?'frischt auf':'lässt nach'),day+' weht es in 3.000 m laut Modell mit '+r0(c.w7s)+' km/h aus '+DIRTXT(c.w7d)+', '+(mode==='next'?'heute sind es ':ref+' waren es ')+''+r0(p.w7s)+' km/h.',5);
   else if(dd>=60&&c.w7s>=12&&p.w7s>=12) add('Höhenwind dreht',day+' kommt der Wind in 3.000 m laut Modell aus '+DIRTXT(c.w7d)+', '+(mode==='next'?'heute':ref)+' aus '+DIRTXT(p.w7d)+'.',5);
  }
  const B=x=>x.cu?x.base:x.top;
