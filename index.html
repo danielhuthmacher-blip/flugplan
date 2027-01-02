@@ -83,7 +83,7 @@ html.storymode body{background:#14263a}
 .find{background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.55);color:#fff;border-radius:18px;padding:12px 14px;min-height:56px;font-weight:700;text-align:left;font-size:16px}
 .find.on{background:#fff;color:#14263a;border-color:#fff;animation:pop .35s}
 @keyframes pop{50%{transform:scale(1.06)}}
-.next{margin-top:20px;opacity:.85;font-size:15px;font-weight:700;animation:bob 2.2s ease-in-out infinite;cursor:pointer;-webkit-tap-highlight-color:transparent;padding:8px 0;align-self:flex-start}.hours .wg{display:block;font-size:11px;margin-top:3px;opacity:.95}.hours .wg i{display:block;font-style:normal;opacity:.7}.olrow{display:grid;grid-template-columns:14px 1fr;gap:10px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 0;color:inherit;font:inherit;cursor:pointer}.olrow:first-of-type{border-top:0}.olrow.on b{text-decoration:underline;text-underline-offset:3px}.oldot{width:12px;height:12px;border-radius:50%;margin-top:5px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.stat{background:rgba(255,255,255,.14);border-radius:12px;padding:10px 12px}.stat span{display:block;font-size:13px;opacity:.85}.stat b{display:block;font-size:26px;line-height:1.2;margin-top:2px}.qmark{width:24px;height:24px;border-radius:50%;border:1.5px solid currentColor;background:none;color:inherit;font-weight:700;font-size:14px;line-height:1;padding:0;cursor:pointer;opacity:.75}
+.next{margin-top:20px;opacity:.85;font-size:15px;font-weight:700;animation:bob 2.2s ease-in-out infinite;cursor:pointer;-webkit-tap-highlight-color:transparent;padding:8px 0;align-self:flex-start}.hours .wg{display:block;font-size:11px;margin-top:3px;opacity:.95}.hours .wg i{display:block;font-style:normal;opacity:.7}.olist{margin:.3em 0;padding-left:20px}.olist li{margin:.4em 0}details.more{margin-top:8px}details.more summary{cursor:pointer;opacity:.9;padding:6px 0}.olrow{display:grid;grid-template-columns:14px 1fr;gap:10px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 0;color:inherit;font:inherit;cursor:pointer}.olrow:first-of-type{border-top:0}.olrow.on b{text-decoration:underline;text-underline-offset:3px}.oldot{width:12px;height:12px;border-radius:50%;margin-top:5px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.stat{background:rgba(255,255,255,.14);border-radius:12px;padding:10px 12px}.stat span{display:block;font-size:13px;opacity:.85}.stat b{display:block;font-size:26px;line-height:1.2;margin-top:2px}.qmark{width:24px;height:24px;border-radius:50%;border:1.5px solid currentColor;background:none;color:inherit;font-weight:700;font-size:14px;line-height:1;padding:0;cursor:pointer;opacity:.75}
 @keyframes bob{50%{transform:translateY(5px)}}
 .prog{position:fixed;top:0;left:0;right:0;z-index:6;display:flex;gap:4px;padding:calc(10px + env(safe-area-inset-top)) 14px 8px;pointer-events:none;max-width:720px;margin:0 auto}
 .prog i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.3);transition:background .3s}.prog i.on{background:#fff}
@@ -952,32 +952,33 @@ function vHeute(){
  if(!R.topic||!TOPICS[R.topic]) R.topic=list[0].k;
  R.found=R.found||[];
  const k=R.topic, n=episodeNo(k), EL=EPISODES[k]; let E=epPick(EL,n); if(E&&k==='foehn'&&REG()==='sued') E=swapEp(E); const TR=REG(), yR=S.days[dayKey(addDays(new Date(),-1))], y=yR?.snap||null;
- R.snap=snapOf(g); R.ep=n;
+ R.snap={...snapOf(g),...dayPrint(g)}; R.ep=n;
  const T=E?{...TOPICS[k],look:E.look,seen:E.seen,...(TR==='flach'&&E.flach||{})}:{...TOPICS[k],...(TOPIC_R[TR]?.[k]||{})};
  const H0=E?{h:E.h.includes('Tag X')?E.h.replace('Tag X','Tag '+(n+1)):'Tag '+(n+1)+': '+E.h.replace(/^Tag \d+: /,''),s:E.s(g,y)}:(n?{h:'Tag '+(n+1)+': '+headline(k,g).h,s:headline(k,g).s}:headline(k,g)), flat=t=>TR==='flach'?t.replace(/über dem Tal/g,'über dem Land').replace(/im Tal\b/g,'in der Niederung').replace(/ins Tal/g,'bis in die Niederung'):t, H={h:flat(H0.h),s:flat(H0.s)}, M=MOOD[k]||MOOD.ruhig, P=PHOTO[k], steps=bigToSmall(g,day);
  const st=(a,b)=>'style="--c1:'+a+';--c2:'+b+'"';
  const nowH=at(D.pts[0],day,Math.min(19,Math.max(8,new Date().getHours())))||g.noon;
  const facts=[g.th?(g.th.cu?'Basis '+fmtM(g.th.base):'Thermik bis '+fmtM(g.th.top)):null,g.w7?'In 3.000 m '+r0(g.w7.ws)+' km/h aus '+compass(g.w7.wd):null,g.zero?'0 °C auf '+fmtM(g.zero):null].filter(Boolean);
  const done=R.found.length>0, open=done||R.peek;
- let h='<div class="prog" aria-hidden="true">'+'<i></i>'.repeat(D.mods||!D.modsErr?8:7)+'</div><div class="story">';
+ let h='<div class="prog" aria-hidden="true">'+'<!--PROG-->'+'</div><div class="story">';
  // 0 Titel
  h+='<section class="ch cover" id="cover" style="--c1:'+M[0]+';--c2:'+M[1]+(P?';background-image:url(img/'+P[0]+'.jpg)':'')+'">'+(P?'':'<svg class="coverSky" viewBox="0 0 400 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+skySVG(nowH,g.th)+'</svg>')+
   '<div class="credit" id="coverCredit">'+(P?'Beispielbild, kein Live-Foto · <a href="'+P[3]+'" target="_blank" rel="noopener">'+esc(P[1])+'</a>, '+P[2]:'')+'</div>'+
   '<div class="kick">'+esc(S.home.name)+' · '+new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})+(DEMO?' · Demo':'')+'</div>'+
-  '<h1>'+esc(H.h)+'</h1><p>'+esc(H.s)+'</p>'+extrasHTML(k,g,day)+(n&&yR?.seen?'<p class="small" style="opacity:.92">Gestern hast du entdeckt: '+esc(yR.seen)+'.</p>':'')+((b=>b?'<div class="panel" style="margin:4px 0 10px"><div class="kick" style="opacity:.9">Gestern → heute</div><p style="margin:.3em 0 0;font-size:16px">'+esc(b)+'</p>'+(yR?.seen?'<p class="small" style="margin:.4em 0 0;opacity:.9">Gestern hast du entdeckt: '+esc(yR.seen)+'.</p>':'')+'</div>':'')(bridgeText(k)))+'<div class="chips">'+facts.map(f=>'<span class="chip">'+esc(f)+'</span>').join('')+(streak()>1?'<span class="chip">🔭 '+streak()+' Tage in Folge beobachtet</span>':'')+'</div>'+'<p style="margin:14px 0 0"><button class="cta" data-goto="3">🔭 Zum Beobachtungsauftrag ↓</button></p>'+([0,1].includes(new Date().getDay())?'<p class="small" style="margin:8px 0 0"><button class="linkbtn" data-v="woche" style="color:#fff">📖 Dein Wochenrückblick ist da →</button></p>':'')+
+  '<h1>'+esc(H.h)+'</h1><p>'+esc(H.s)+'</p>'+extrasHTML(k,g,day)+'<div class="chips">'+facts.map(f=>'<span class="chip">'+esc(f)+'</span>').join('')+(streak()>1?'<span class="chip">🔭 '+streak()+' Tage in Folge beobachtet</span>':'')+'</div>'+'<p style="margin:14px 0 0"><button class="cta" data-goto="3">🔭 Zum Beobachtungsauftrag ↓</button></p>'+([0,1].includes(new Date().getDay())?'<p class="small" style="margin:8px 0 0"><button class="linkbtn" data-v="woche" style="color:#fff">📖 Dein Wochenrückblick ist da →</button></p>':'')+
   (S.homeSet?'':'<p class="small" style="opacity:.9">Noch rechnet die App mit München. <button class="linkbtn" data-v="mehr">Deinen Ort einstellen</button></p>')+
-  '<div class="next">Die Wetterlage heute ↓</div></section>';
+  '<div class="next">Was ist heute anders ↓</div></section>';
+ h+='<!--OV-->';
  // 1 Europa
- const am=airMass(day), e=steps[0]; let AS=null; try{AS=airStory()}catch(x){}
+ const am=airMass(day), e=steps[0]; let AS=null; try{AS=airStory()}catch(x){} R.snap.am=AS?.cls||null;
  h+='<section class="ch" '+st('#173a63','#3b78b5')+'><div class="kick">Kapitel 1 · Europa</div><h2>'+esc(AS?AS.head:am?(am.ws<12?'Die Luft bleibt liegen':'Die Luft kommt aus '+DIRTXT(am.wd)):'Die große Wetterlage')+'</h2>'+
   (AS?'<p>'+esc(AS.txt)+'</p><div class="panel" style="margin:6px 0 10px"><div class="kick" style="opacity:.9">Was das meist bedeutet</div><p style="margin:.3em 0 0">'+esc(AS.mean)+'</p></div>':am?'<p>'+esc(am.txt)+'</p>':'')+
   (D.europe?'<div class="panel light reveal-in"><div class="opts" style="margin-top:0">'+['Heute 12 Uhr','Morgen 12 Uhr'].map((t,i)=>'<button class="opt'+(mapDay===i?' on':'')+'" data-map="'+i+'" style="min-height:36px;padding:4px 12px">'+t+'</button>').join('')+'</div>'+europeMap(D.europe,dayKey(addDays(new Date(),mapDay)),12)+
   '<p class="mute" style="margin:8px 0 4px">Farben zeigen die Temperatur in 1.500 m, blau ist kalt, rot warm. Die Linien verbinden gleichen Luftdruck, violett gestrichelt sind Luftmassengrenzen, die Pfeile den Wind in 3.000 m. Gestrichelt schwarz: der Weg deiner Luft in den letzten zwei Tagen.</p><p class="small" style="margin:0"><a href="https://www.dwd.de/DE/leistungen/hobbymet_wk_europa/hobbyeuropakarten.html" target="_blank" rel="noopener">Frontenkarten des DWD</a> · <a href="https://weather.metoffice.gov.uk/maps-and-charts/surface-pressure" target="_blank" rel="noopener">Met Office</a></p>'+
   '<details style="margin-top:8px"><summary>Frontenkarte des DWD: jetzt und morgen</summary><p class="mute" style="margin:6px 0 2px">Analyse, die echte Lage von heute früh</p><img loading="lazy" src="https://www.dwd.de/DWD/wetter/wv_spez/hobbymet/wetterkarten/bwk_bodendruck_na_ana.png" alt="Bodenanalyse des DWD mit Fronten" style="width:100%;border-radius:10px" onerror="this.remove()"><p class="mute" style="margin:8px 0 2px">Vorhersage für morgen Mittag</p><img loading="lazy" src="https://www.dwd.de/DWD/wetter/wv_spez/hobbymet/wetterkarten/ico_tkboden_na_036.png" alt="Bodendruck- und Frontenprognose des DWD" style="width:100%;border-radius:10px" onerror="this.remove()"></details>'+
   (D.dwd?'<details style="margin-top:8px"><summary>Was der DWD schreibt</summary><p class="small" style="white-space:pre-line">'+esc(D.dwd)+'</p></details>':'')+'</div>':'<p class="small">Die Europakarte lädt noch …</p>')+
-  (()=>{try{return pressureHTML()}catch(x){return ''}})()+'<div class="next">Weiter zu den Alpen ↓</div></section>';
+  '<!--P-->'+(()=>{try{return pressureHTML()}catch(x){return ''}})()+'<div class="next">Weiter zu den Alpen ↓</div></section>';
  // 2 Alpen
- const a=steps[1], alpH={'Kaum Strömung':'Über den Alpen ist es still','Von Süden über die Alpen':'Föhn über dem Hauptkamm','Von Norden gegen die Alpen':'Die Alpen stauen die Luft','Entlang der Alpen':'Strömung entlang des Alpenrands'}[a.truth];
+ const a=steps[1], alpH={'Kaum Strömung':'Über den Alpen ist es still','Von Süden über die Alpen':'Föhn über dem Hauptkamm','Von Norden gegen die Alpen':'Die Alpen stauen die Luft','Entlang der Alpen':'Strömung entlang des Alpenrands'}[a.truth]; R.snap.alp=a.truth;
  h+='<section class="ch" '+st('#2d4f7c','#6a8fbf')+'><div class="kick">Kapitel 2 · Alpen</div><h2>'+esc(alpH)+'</h2><div class="reveal-in">'+alpsScene(a.truth,g.fd)+'</div><p>'+a.answer+'</p>'+(E?.deep?'<div class="panel light reveal-in"><div class="kick" style="color:var(--alp)">Heute tiefer</div><p style="margin:.4em 0 0">'+esc(E.deep)+'</p></div>':'')+'<div class="next">Und bei dir? ↓</div></section>';
  // 3 Dein Himmel: Auftrag
  const hrs=g.all.filter(x=>x.hr>=8&&x.hr<=19);
@@ -1014,7 +1015,12 @@ function vHeute(){
  if(tom) h+='<div class="panel" style="margin-top:18px"><div class="kick">Morgen</div><h3 style="margin:.2em 0">'+esc(tom.h)+'</h3><p class="small" style="margin:0">'+esc(tom.s)+'</p><p class="small" style="margin:8px 0 0"><button class="linkbtn" data-v="fliegen" style="color:#fff;text-align:left">Was die nächsten drei Tage fürs Fliegen bedeuten →</button></p></div>'; else h+='<p class="small" style="margin-top:18px"><button class="linkbtn" data-v="fliegen" style="color:#fff;text-align:left">Was die nächsten drei Tage fürs Fliegen bedeuten →</button></p>';
  const alt=list.filter(x=>x.k!==k&&x.v>=40).slice(0,2);
  if(alt.length&&!done) h+='<p class="small" style="margin-top:14px">Anderes Thema für heute: '+alt.map(x=>'<button class="linkbtn" data-topic="'+x.k+'">'+esc(headline(x.k,g).h)+'</button>').join(' · ')+'</p>';
- h+='<p class="small" style="opacity:.75;margin-top:16px">ICON-D2 des DWD über Open-Meteo, Stand '+esc(D.at)+'. Planungshilfe zum Lernen, keine Flugfreigabe. <button class="linkbtn" data-act="feedback" style="color:#fff">Rückmeldung geben</button></p></section></div>';
+ h+='<p class="small" style="opacity:.75;margin-top:16px">ICON-D2 des DWD über Open-Meteo, Stand '+esc(D.at)+'. Planungshilfe zum Lernen, keine Flugfreigabe. <button class="linkbtn" data-act="feedback" style="color:#fff">Rückmeldung geben</button></p></section>'+(()=>{try{return knowSection(k,list.find(x=>x.k!==k)?.k,st,M)}catch(x){return ''}})()+'</div>';
+ const PP=prevPrint();
+ h=h.replace('<!--OV-->',(()=>{try{return overviewHTML(R.snap,k,g,st,yR)}catch(x){return ''}})());
+ if(PP&&PP.p.am&&PP.p.am===R.snap.am&&PP.p.alp===R.snap.alp){const since='Seit '+(PP.i===1?'gestern':wd(PP.d))+' unverändert.';h=collapseCh(h,'Kapitel 1 · Europa','<!--P-->',since);h=collapseCh(h,'Kapitel 2 · Alpen','<div class="next">Und bei dir?',since)}
+ h=h.replace('<!--PROG-->','<i></i>'.repeat((h.match(/<section class="ch/g)||[]).length));
+ save();
  return h;
 }
 
@@ -2029,7 +2035,7 @@ async function resolveTips(){
 }
 
 /* ---------- Luftmassen: Rückwärtsbahn in 1.500 m, Eigenschaften, DWD-Gegenprobe ---------- */
-const APPVER='2026-12-28';
+const APPVER='2026-12-31';
 const T850CLIM=[-4,-4,-2,1,5,9,11,11,8,4,0,-3];
 async function fetchTraj(){
  const vs=['wind_speed_850hPa','wind_direction_850hPa','temperature_850hPa','relative_humidity_850hPa'];
@@ -2094,7 +2100,7 @@ function airStory(){
  const loopy=len>0&&far/len<.45&&cls!=='lokal';
  const mn=new Date().toLocaleDateString('de-DE',{month:'long'});
  let p1=cls==='lokal'?'In den letzten zwei Tagen ist die Luft in 1.500 m kaum vorangekommen, keine '+r50(Math.max(far,50))+' km.'
-  :'Die berechnete Zugbahn deutet darauf hin, dass die Luft in 1.500 m Höhe vor zwei Tagen '+(T.out?'noch weiter draußen jenseits von ':'noch über ')+r48.n+' lag'+(r24.n!==r48.n&&distKm(mid,home)>250?' und gestern über '+r24.n:'')+'.'+(loopy?' Sie hat dabei einen großen Bogen beschrieben.':'');
+  :'Nach der Modellrechnung lag die Luft, die heute in 1.500 m über dir ist, vor zwei Tagen '+(T.out?'noch weiter draußen jenseits von ':'noch über ')+r48.n+(r24.n!==r48.n&&distKm(mid,home)>250?' und gestern über '+r24.n:'')+'.'+(loopy?' Sie hat dabei einen großen Bogen beschrieben.':'');
  const wt=anom==null?'':(Math.abs(anom)<1.5?'etwa so warm wie im '+mn+' üblich':r0(Math.abs(anom))+' Grad '+(anom>0?'wärmer':'kälter')+' als im '+mn+' üblich');
  const mt=T.rh==null?'':(m>0?'feucht':m<0?'trocken':'mäßig feucht')+' ('+r0(T.rh)+' % relative Feuchte)';
  const p2=T.T!=null?'Das Modell rechnet über dir heute mit '+r0(T.T)+' °C in 1.500 m, '+wt+(mt?', die Luft ist '+mt:'')+'.':'';
@@ -2342,12 +2348,173 @@ function extrasHTML(k,g,day){
  return h;
 }
 
+/* ---------- Wetterwissen: eigenständige Erklärungen, jede nur einmal ---------- */
+const KNOW=[
+// Nebel und Inversion
+{id:'nb1',k:['nebel'],t:'Strahlungsnebel oder Hochnebel?',x:'Strahlungsnebel entsteht in klaren Nächten am Boden: Die Erde strahlt Wärme ab, die Luft darüber kühlt bis zum Taupunkt. Er ist meist nur wenige Dutzend Meter dick und löst sich am Vormittag von unten auf. Hochnebel liegt dagegen als Decke unter einer Inversion, oft mehrere hundert Meter über dem Boden. Unter ihm ist die Sicht gut, nur der Himmel ist grau, und er hält sich im Winter oft tagelang.',look:'Liegt die graue Schicht direkt am Boden, oder siehst du unter ihr weit?'},
+{id:'nb2',k:['nebel','inversion'],t:'Warum der Nebel im Winter nicht weggeht',x:'Im Dezember steht die Sonne mittags nur rund 20 Grad hoch. Die Energie reicht kaum, um eine Nebeldecke von oben zu erwärmen, zumal die helle Oberseite einen großen Teil des Lichts zurückwirft. Erst wenn Wind die Schicht durchmischt oder trockene Luft von oben einsickert, löst sie sich auf. Deshalb hält sich Hochnebel im Winter oft, während es auf den Bergen den ganzen Tag sonnig ist.'},
+{id:'nb3',k:['nebel'],t:'Nebelmeer von oben',x:'Wer über einer Nebeldecke steht, sieht ihre Oberkante fast waagrecht durch die Täler ziehen. Diese Kante ist die Untergrenze der Inversion: Darüber ist die Luft wärmer und trockener, also bleibt der Nebel unten. Steigt die Oberkante im Lauf des Tages, wird die Kaltluft dicker. Sinkt sie, setzt sich die wärmere Luft von oben durch.',look:'Kannst du an einem Berg ablesen, auf welcher Höhe die Nebelobergrenze liegt?'},
+{id:'nb4',k:['nebel','inversion'],t:'Der Taupunkt verrät den Nebel',x:'Der Taupunkt ist die Temperatur, bei der die Luft gesättigt ist. Liegen Temperatur und Taupunkt am Abend nur noch zwei, drei Grad auseinander und ist die Nacht klar und windstill, ist Nebel bis zum Morgen wahrscheinlich. Mit dem Abstand zwischen beiden Werten lässt sich das schon am Vorabend abschätzen.'},
+{id:'in1',k:['inversion'],t:'Was eine Inversion ist',x:'Normalerweise wird es mit der Höhe kälter, im Mittel um gut sechs Grad pro tausend Meter. Bei einer Inversion ist es umgekehrt: Über einer kalten Bodenschicht liegt wärmere Luft. Die Grenze wirkt wie ein Deckel. Was darunter aufsteigt, also Thermik, Dunst und Abgase, kommt nicht hindurch.',look:'Siehst du eine scharfe Dunstgrenze an den Hängen?'},
+{id:'in2',k:['inversion'],t:'Wie eine Inversion entsteht',x:'Es gibt zwei typische Wege. Bodeninversionen entstehen nachts, wenn der Boden auskühlt und die Luft direkt darüber mit abkühlt. Absinkinversionen entstehen im Hoch: Luft sinkt aus großer Höhe ab, wird dabei zusammengedrückt und erwärmt sich. Die erste löst die Sonne oft bis Mittag auf, die zweite kann sich über Tage halten.'},
+{id:'in3',k:['inversion','ruhig'],t:'Warum die Thermik an der Inversion endet',x:'Eine Thermikblase steigt, solange sie wärmer ist als ihre Umgebung. Trifft sie auf eine Schicht, in der es mit der Höhe wärmer wird, verliert sie diesen Vorsprung schlagartig. Für Piloten heißt das: Der Bart wird oben plötzlich eng und schwach, und die Arbeitshöhe ist klar begrenzt. Oft markiert eine Dunstschicht genau diese Höhe.'},
+{id:'in4',k:['inversion'],t:'Kalte Luft fließt wie Wasser',x:'Kalte Luft ist schwerer als warme. Nachts fließt sie die Hänge hinunter und sammelt sich in Mulden und Tälern, so wie Wasser in einer Senke. Deshalb ist es im Talboden oft deutlich kälter als auf halber Hanghöhe. Obstbauern und Winzer nutzen diese warme Hangzone seit Jahrhunderten.'},
+{id:'in5',k:['inversion','nebel'],t:'Warum die Luft im Tal schlechter wird',x:'Unter einer Inversion findet kaum Austausch mit der Luft darüber statt. Abgase von Verkehr und Heizungen bleiben in der kalten Schicht und reichern sich Tag für Tag an. Das sieht man als bräunlichen Dunst. Erst eine Front oder kräftiger Wind räumt die Täler wieder aus.'},
+{id:'in6',k:['inversion','ruhig'],t:'Warm oben, kalt unten',x:'An Inversionstagen kann es auf 1.500 m wärmer sein als im Tal, im Winter manchmal um zehn Grad und mehr. An Wetterstationen auf Gipfeln lässt sich das gut ablesen: Zeigt der Berg mehr als das Tal, liegt die Inversion irgendwo dazwischen.',look:'Vergleich die Temperatur einer Bergstation mit der im Tal.'},
+// Hochdruck
+{id:'hd1',k:['ruhig','blau'],t:'Warum Luft im Hoch absinkt',x:'Im Hoch fließt am Boden Luft nach außen ab. Von oben sinkt Luft nach, um die Lücke zu füllen. Beim Absinken wird sie zusammengedrückt und erwärmt sich, ihre relative Feuchte sinkt. Deshalb lösen sich Wolken im Hoch auf, und der Himmel wird klar.'},
+{id:'hd2',k:['ruhig'],t:'Das Hoch dreht im Uhrzeigersinn',x:'Auf der Nordhalbkugel strömt die Luft im Uhrzeigersinn um ein Hoch und gegen den Uhrzeigersinn um ein Tief. Das liegt an der Erddrehung. Liegt das Hoch nördlich von dir, kommt der Wind also eher aus Osten, liegt es südlich, eher aus Westen. Aus der Windrichtung lässt sich so grob ablesen, wo das Hoch steht.'},
+{id:'hd3',k:['ruhig','blau'],t:'Dunst als Thermikanzeiger',x:'An wolkenlosen Hochdrucktagen sammelt sich Dunst bis zur Obergrenze der Thermik. Von oben oder vom Gipfel aus sieht man diese Dunstschicht als scharfe Linie. Sie zeigt ziemlich genau, wie hoch die Bärte reichen. Kleine Dunstköpfe über Hängen markieren oft die stärksten Ablösungen.',look:'Wo endet heute der Dunst? Das ist ungefähr die Thermikobergrenze.'},
+{id:'hd4',k:['ruhig'],t:'Warum Hochdrucklagen im Winter grau sind',x:'Im Sommer bedeutet Hoch meist Sonne. Im Winter ist es oft umgekehrt: Unter der Absinkinversion sammelt sich feuchte, kalte Luft, und es bildet sich Hochnebel. Oben scheint die Sonne, unten bleibt es grau und kalt. Je länger das Hoch liegt, desto zäher wird diese Lage.'},
+{id:'hd5',k:['ruhig','talwind'],t:'Hangaufwind am Morgen',x:'Sobald die Sonne einen Hang erwärmt, steigt die Luft direkt über ihm auf und zieht hangaufwärts. Osthänge bekommen die Sonne zuerst, deshalb beginnt die Thermik dort am frühesten. Gegen Mittag sind die Südhänge dran, am Nachmittag die Westhänge. Wer den Startplatz nach dem Sonnenstand wählt, nutzt diesen Wechsel.'},
+// Föhn
+{id:'fo1',k:['foehn'],t:'Warum Föhn warm ist',x:'Steigt Luft am Gebirge auf, kühlt sie ab, anfangs um etwa ein Grad pro hundert Meter. Sobald sich Wolken bilden, nur noch um etwa ein halbes Grad, weil bei der Kondensation Wärme frei wird. Auf der anderen Seite sinkt die nun trockenere Luft ab und erwärmt sich wieder um ein Grad pro hundert Meter. Unten kommt sie deshalb wärmer an, als sie gestartet ist. Das ist die klassische Erklärung. Oft stammt die Föhnluft aber auch aus größerer Höhe und war nie im Stau, dann wirkt allein die Erwärmung beim Absinken.'},
+{id:'fo2',k:['foehn'],t:'Die Föhnmauer',x:'Auf der Luvseite staut sich die Luft und bildet dichte Wolken. Am Hauptkamm sieht man diese Wolken von der Leeseite aus wie eine Wand, die über dem Grat steht und an der Leeseite verdampft. Diese Föhnmauer bleibt scheinbar stehen, obwohl die Luft durch sie hindurchströmt.',look:'Steht über dem Alpenhauptkamm eine Wolkenwand, die nicht weiterzieht?'},
+{id:'fo3',k:['foehn','wind'],t:'Lenticularis: Wolken, die stillstehen',x:'Hinter einem Gebirge schwingt die Strömung auf und ab wie Wasser hinter einem Stein im Bach. In den Wellenbergen kühlt die Luft ab, und es bilden sich linsenförmige Wolken, die Lenticularis. Sie stehen ortsfest, obwohl oben kräftiger Wind weht. Für Piloten sind sie ein deutliches Zeichen für starken Höhenwind und Turbulenz im Lee.',look:'Siehst du glatte, linsenförmige Wolken, die sich nicht bewegen?'},
+{id:'fo4',k:['foehn'],t:'Föhn und Druckdifferenz',x:'Für den Alpenföhn schaut man auf den Druckunterschied zwischen Bozen und Innsbruck. Ab etwa vier Hektopascal Überdruck im Süden ist mit Südföhn in den Tälern nördlich des Hauptkamms zu rechnen, ab acht wird er kräftig. Bei Nordföhn ist es umgekehrt. Die Zahl sagt viel, weil sie zeigt, wie stark die Luft über den Kamm gedrückt wird.'},
+{id:'fo5',k:['foehn'],t:'Warum Föhn plötzlich zusammenbricht',x:'Föhn endet oft abrupt, wenn eine Kaltfront von Westen herankommt. Der Druckunterschied über die Alpen dreht sich innerhalb weniger Stunden, der Wind schläft ein oder dreht, und kurz darauf beginnt es zu regnen. Wer einen Föhntag beobachtet, sieht am Westhimmel oft schon die nächste Front.'},
+{id:'fo6',k:['foehn'],t:'Föhnfenster',x:'Bei Föhn reißt die Bewölkung auf der Leeseite oft in einem scharf begrenzten Streifen auf, dem Föhnfenster. Die absinkende Luft löst die Wolken dort auf, während es ringsum bedeckt bleibt. Am Himmel sieht das aus wie ein blaues Band parallel zum Gebirge.',look:'Gibt es über den Bergen ein helles Band, während es sonst bedeckt ist?'},
+// Fronten
+{id:'fr1',k:['front'],t:'So kündigt sich eine Warmfront an',x:'Eine Warmfront zeigt sich oft einen Tag vorher. Zuerst ziehen hohe Cirren auf, dann verdichten sie sich zu einem milchigen Schleier, dem Cirrostratus, durch den die Sonne mit einem Halo scheint. Danach wird es grau und der Altostratus senkt sich, bis schließlich Regen einsetzt. Der Luftdruck fällt die ganze Zeit langsam.',look:'Siehst du einen Ring um die Sonne oder einen milchigen Schleier?'},
+{id:'fr2',k:['front'],t:'Kaltfront: kurz und heftig',x:'An einer Kaltfront schiebt sich kalte Luft keilförmig unter die warme. Die warme Luft wird schnell gehoben, es bilden sich hohe Quellwolken, oft mit Schauern, Böen und manchmal Gewitter. Nach dem Durchgang dreht der Wind auf Nordwest, der Druck steigt, und die Sicht wird sehr klar.'},
+{id:'fr3',k:['front'],t:'Rückseitenwetter',x:'Hinter einer Kaltfront strömt kühle, oft feuchte Luft ein. Der Boden ist noch wärmer als die Luft, deshalb wird sie labil, und es bilden sich Quellwolken mit einzelnen Schauern. Dazwischen ist die Sicht ausgezeichnet. Im Frühjahr sind solche Rückseitentage oft gute Thermiktage, im Winter eher böig und kalt.'},
+{id:'fr4',k:['front','regen'],t:'Was der Druckfall verrät',x:'Fällt der Luftdruck innerhalb von drei Stunden um mehr als zwei Hektopascal, nähert sich meist ein Tief oder eine Front zügig. Langsamer Fall über einen Tag deutet eher auf eine Warmfront. Steigt der Druck nach einem Tiefpunkt schnell wieder an, ist die Kaltfront meist schon durch. Ein Barometer zeigt diese Verläufe besser als jeder Absolutwert.'},
+{id:'fr5',k:['front'],t:'Die Okklusion',x:'Kaltfronten ziehen schneller als Warmfronten. Holt die Kaltfront die Warmfront ein, wird die warme Luft vom Boden abgehoben. Diese Mischform heißt Okklusion. Am Himmel und im Wetter ist sie weniger klar zu erkennen als eine reine Warm- oder Kaltfront: meist lang anhaltende Bewölkung mit Regen, der ohne deutlichen Übergang aufhört.'},
+{id:'fr6',k:['front','wind'],t:'Winddrehung an der Front',x:'Vor einer Kaltfront weht der Wind meist aus Südwest, dahinter aus West bis Nordwest. Diese Drehung kommt oft schlagartig mit einer Böe und einem Temperatursturz. Wer die Windfahne beobachtet, kann den Frontdurchgang fast auf die Minute bestimmen.',look:'Dreht der Wind heute im Lauf des Tages, und wird es dabei kühler?'},
+// Regen und Schnee
+{id:'rg1',k:['regen'],t:'Landregen oder Schauer?',x:'Landregen fällt aus flächigen Schichtwolken, gleichmäßig und oft stundenlang. Schauer kommen aus Quellwolken, beginnen und enden abrupt und treffen nicht jeden Ort. Am Himmel unterscheidet man sie leicht: einheitliches Grau beim Landregen, dunkle Türme mit hellen Lücken beim Schauerwetter.'},
+{id:'rg2',k:['regen','front'],t:'Staueffekt am Alpenrand',x:'Strömt feuchte Luft von Norden gegen die Alpen, wird sie gehoben und regnet sich am Alpenrand aus. Dort fällt oft doppelt so viel Niederschlag wie im Flachland. Bei solchen Nordstaulagen ist es südlich des Hauptkamms häufig trocken und sonnig.'},
+{id:'rg3',k:['regen'],t:'Virga: Regen, der nicht ankommt',x:'Manchmal hängen unter Wolken graue Schleier, die den Boden nicht erreichen. Das ist Niederschlag, der in trockener Luft verdunstet, die Virga. Beim Verdunsten kühlt er die Luft ab, und sie stürzt nach unten. Unter Virga kann es deshalb kräftige Abwinde und Böen geben.',look:'Hängen unter den Wolken Schleier, die über dem Boden enden?'},
+{id:'sc1',k:['schnee'],t:'Schneefallgrenze und Nullgradgrenze',x:'Schnee schmilzt nicht sofort, wenn er die Nullgradgrenze unterschreitet. Er fällt meist noch 200 bis 400 m tiefer, bevor er zu Regen wird. Die Schneefallgrenze liegt daher unter der Nullgradgrenze. Bei kräftigem Niederschlag kühlt das Schmelzen die Luft zusätzlich ab, und die Grenze sinkt weiter.'},
+{id:'sc2',k:['schnee'],t:'Warum Schnee alles leiser macht',x:'Frischer Schnee besteht zu über neunzig Prozent aus Luft. Die vielen Hohlräume schlucken Schall. Deshalb wirkt eine Landschaft nach Schneefall so still. Mit der Zeit setzt sich der Schnee, wird dichter, und der Effekt lässt nach.'},
+{id:'sc3',k:['schnee','inversion'],t:'Kälte über Schnee',x:'Eine Schneedecke strahlt nachts sehr viel Wärme ab und leitet kaum Wärme aus dem Boden nach oben. Über Schnee kühlt die Luft deshalb in klaren Nächten besonders stark aus. Die Tiefstwerte im Winter treten fast immer in schneebedeckten Mulden auf.'},
+{id:'sc4',k:['schnee'],t:'Gefrierender Regen',x:'Liegt über kalter Bodenluft eine wärmere Schicht, schmilzt Schnee dort zu Regen. Fällt dieser dann in die Kälte am Boden, gefriert er beim Aufprall sofort zu Eis. Das ist der gefährliche Eisregen. Er tritt oft auf, wenn milde Luft auf eine Kaltluftschicht aufgleitet.'},
+// Quellwolken und Thermik
+{id:'qw1',k:['quellwolken'],t:'Wie man die Basis schätzt',x:'Die Wolkenbasis lässt sich grob aus dem Abstand zwischen Temperatur und Taupunkt berechnen: Pro Grad Unterschied liegt sie etwa 125 m über dem Boden. Bei 20 °C und 12 °C Taupunkt sind das rund 1.000 m über Grund. Die Faustformel stimmt am Nachmittag besser als am Morgen.'},
+{id:'qw2',k:['quellwolken'],t:'Das Leben einer Quellwolke',x:'Eine Cumuluswolke lebt meist nur 15 bis 30 Minuten. Am Anfang ist sie klein mit scharfen Rändern, dann wächst sie und hat eine flache, dunkle Basis. Später werden die Ränder ausgefranst, sie fällt in sich zusammen. Für Piloten zählt die junge, wachsende Wolke: Unter ihr steht der Bart noch.',look:'Beobachte eine Wolke zehn Minuten lang. Wächst sie oder zerfällt sie?'},
+{id:'qw3',k:['quellwolken','blau'],t:'Warum Thermik pulsiert',x:'Warme Luft löst sich nicht gleichmäßig vom Boden, sondern in Blasen. Die Sonne heizt eine Fläche auf, bis die Luft darüber genug Auftrieb hat, dann reißt sie ab. Danach braucht es einige Minuten, bis sich die nächste Blase bildet. Deshalb kommen am Startplatz Böen und ruhige Phasen im Wechsel.'},
+{id:'qw4',k:['quellwolken'],t:'Wolkenstraßen',x:'Bei mäßigem Wind ordnen sich Quellwolken manchmal in langen Reihen an, den Wolkenstraßen. Unter ihnen steigt die Luft auf, zwischen ihnen sinkt sie ab. Für Streckenflieger sind solche Straßen ideal, weil man lange Strecken ohne Kreisen fliegen kann.',look:'Stehen die Wolken heute in Reihen hintereinander?'},
+{id:'qw5',k:['quellwolken','gewitter'],t:'Überentwicklung erkennen',x:'Wachsen Quellwolken schon am Vormittag stark in die Höhe und bekommen harte, blumenkohlartige Köpfe, ist die Luft sehr labil. Werden die Türme höher als breit, kann daraus bis zum Nachmittag ein Schauer oder Gewitter werden. Ausgebreitete Schirme oben an den Wolken zeigen, dass sie die Obergrenze der Troposphäre erreicht haben.'},
+{id:'qw6',k:['quellwolken'],t:'Abschirmung',x:'Breiten sich Quellwolken zu einer geschlossenen Decke aus, beschatten sie den Boden, und die Thermik lässt nach. Piloten sprechen von Abschirmung oder Überentwicklung in die Breite. Oft kommt sie gegen Mittag, und am späten Nachmittag lockert es wieder auf.'},
+{id:'th1',k:['blau','quellwolken','ruhig'],t:'Wo Thermik entsteht',x:'Thermik entsteht dort, wo sich der Boden stärker aufheizt als die Umgebung: trockene Felder, Felsflächen, Siedlungen, sonnige Hänge. Wälder, Seen und feuchte Wiesen heizen sich langsamer auf. Oft löst sich die warme Luft an Kanten ab, etwa am Waldrand oder an einer Geländekante.'},
+{id:'bl1',k:['blau'],t:'Warum der Himmel manchmal wolkenfrei bleibt',x:'Bei Blauthermik steigt die Luft, erreicht aber ihren Kondensationspunkt nicht. Entweder ist sie zu trocken, oder eine Inversion stoppt sie vorher. Die Thermik ist da, nur unsichtbar. Vögel, Staubfahnen und kleine Dunstköpfe sind dann die einzigen Hinweise.'},
+{id:'bl2',k:['blau'],t:'Vögel als Bartanzeiger',x:'Greifvögel und Krähen nutzen dieselbe Thermik wie Piloten. Kreisen sie ohne Flügelschlag, steht dort ein Bart. Schwalben jagen Insekten, die von der Thermik hochgetragen werden. Sie fliegen dort hoch, wo die Luft steigt, und tief, wenn sie absinkt.',look:'Kreist heute irgendwo ein Vogel ohne Flügelschlag?'},
+// Gewitter
+{id:'gw1',k:['gewitter'],t:'Was CAPE bedeutet',x:'CAPE steht für die Energie, die einer aufsteigenden Luftblase zur Verfügung steht. Werte unter 300 J/kg bedeuten flache Quellwolken, ab etwa 1.000 J/kg sind kräftige Gewitter möglich. Ob sie entstehen, hängt aber auch davon ab, ob die Luft einen Anstoß bekommt, etwa durch Berge, Konvergenzen oder eine Front.'},
+{id:'gw2',k:['gewitter'],t:'Die Böenfront',x:'Aus einem Gewitter stürzt kalte Luft nach unten und breitet sich am Boden aus. Diese Böenfront kann zehn Kilometer und mehr vor dem eigentlichen Gewitter ankommen, mit plötzlichem Wind aus einer neuen Richtung. Deshalb ist ein Gewitter am Horizont schon ein Grund zum Landen.'},
+{id:'gw3',k:['gewitter'],t:'Wärmegewitter und Frontgewitter',x:'Wärmegewitter entstehen an heißen Tagen aus der Thermik selbst, meist am Nachmittag über den Bergen, und fallen abends in sich zusammen. Frontgewitter werden von einer Kaltfront ausgelöst und können zu jeder Tageszeit auftreten, auch nachts. Sie ziehen meist schneller und in Linien.'},
+{id:'gw4',k:['gewitter'],t:'Warum Gewitter über den Bergen beginnen',x:'Berge heben die Luft an und heizen sich schneller auf als das Flachland. An ihren Gipfeln entstehen deshalb die ersten Quellwolken des Tages, und dort wachsen sie zuerst zu Gewittern heran. Erst später am Nachmittag ziehen die Gewitter ins Vorland hinaus.',look:'Über welchem Berg bilden sich heute die ersten Wolken?'},
+// Talwind
+{id:'tw1',k:['talwind'],t:'Warum der Talwind dreht',x:'Tagsüber erwärmt sich die Luft im Tal stärker als die Luft über dem Vorland, weil sie auf weniger Volumen verteilt ist. Es entsteht ein leichter Unterdruck im Tal, und Luft strömt vom Vorland talaufwärts nach. Nachts kühlt das Tal schneller aus, und der Wind dreht talabwärts.'},
+{id:'tw2',k:['talwind'],t:'Wann der Talwind am stärksten ist',x:'Der Talwind setzt meist am späten Vormittag ein und erreicht am Nachmittag seine größte Stärke, in großen Alpentälern 20 bis 30 km/h. Am Talausgang ist er oft am kräftigsten. Für Landeplätze ist das wichtig: Am Nachmittag landet man oft gegen einen deutlich stärkeren Wind als am Vormittag.'},
+{id:'tw3',k:['talwind','wind'],t:'Lee hinter Kanten',x:'Strömt Wind über eine Geländekante, einen Grat oder eine Baumreihe, entsteht dahinter ein Bereich mit verwirbelter Luft. Diese Leeturbulenz reicht ein Vielfaches der Hindernishöhe nach hinten. Auf Landeplätzen hinter Waldrändern kann es deshalb böig sein, auch wenn der Wind insgesamt schwach ist.'},
+{id:'tw4',k:['talwind','inversion'],t:'Kaltluftabfluss am Abend',x:'Nach Sonnenuntergang kühlen die Hänge zuerst aus. Die kalte Luft fließt hangabwärts und sammelt sich im Tal. Wer abends noch fliegt, spürt das als Abwind über den Hängen und als ruhigere Luft im Tal. Die Abendthermik kommt dann eher aus dem Talboden als von den Hängen.'},
+// Höhenwind
+{id:'hw1',k:['wind'],t:'Warum oben mehr Wind weht',x:'Am Boden bremsen Gelände, Wälder und Gebäude den Wind. Mit zunehmender Höhe nimmt diese Reibung ab, und der Wind wird stärker. Er dreht dabei auch etwas nach rechts. Ab etwa 1.000 bis 1.500 m über Grund weht er meist ungestört.'},
+{id:'hw2',k:['wind','front'],t:'Der Jetstream',x:'In etwa 10 km Höhe weht ein Band mit sehr starkem Westwind, der Jetstream. Er trennt kalte Luft im Norden von warmer im Süden und steuert die Tiefdruckgebiete. Liegt er über Mitteleuropa, zieht eine Front nach der anderen durch. Weicht er nach Norden aus, setzt sich meist Hochdruck durch.'},
+{id:'hw3',k:['wind'],t:'Wolkenzug lesen',x:'Der Zug der Wolken zeigt den Wind in ihrer Höhe. Ziehen tiefe und hohe Wolken in verschiedene Richtungen, dreht der Wind mit der Höhe. Dreht er von unten nach oben nach rechts, deutet das auf Warmluftzufuhr, dreht er nach links, auf Kaltluft. Eine einfache Regel, um Wetteränderungen zu ahnen.',look:'Ziehen die tiefen und hohen Wolken heute in dieselbe Richtung?'},
+{id:'hw4',k:['wind','foehn'],t:'Rotoren im Lee',x:'Hinter einem Gebirgskamm kann sich die Luft bei starkem Wind zu einer walzenförmigen Wirbelströmung aufrollen, dem Rotor. Er liegt unter den Wellenwolken und ist manchmal als zerrissene Wolkenwalze sichtbar. Rotoren gehören zum Turbulentesten, was die Atmosphäre zu bieten hat.'},
+// Allgemein
+{id:'al1',k:['all'],t:'Warum Modelle danebenliegen',x:'Wettermodelle teilen die Atmosphäre in ein Gitter, beim ICON-D2 mit gut zwei Kilometern Abstand. Alles, was kleiner ist, also einzelne Täler, Thermikblasen oder Nebelfelder, schätzt das Modell nur. Deshalb liegen gerade die lokalen Werte oft daneben, während die große Lage meist stimmt.'},
+{id:'al2',k:['all'],t:'Luftfeuchte ist nicht gleich Feuchte',x:'Die relative Feuchte sagt, wie nah die Luft an der Sättigung ist. Warme Luft kann viel mehr Wasserdampf aufnehmen als kalte. Bei gleicher Wassermenge steigt die relative Feuchte deshalb, wenn die Luft abkühlt. Darum ist es morgens oft feucht und mittags trockener, obwohl die Luft dieselbe ist.'},
+{id:'al3',k:['all'],t:'Was 850 hPa bedeutet',x:'Meteorologen geben Höhen oft als Druckflächen an. Die 850-hPa-Fläche liegt meist um 1.500 m. Dort ist die Luft frei vom Einfluss des Bodens, und ihre Temperatur zeigt gut, welche Luftmasse gerade da ist. Auf Karten der Temperatur in 850 hPa sieht man Warm- und Kaltluft deutlich.'},
+{id:'al4',k:['all'],t:'Isobaren lesen',x:'Auf der Bodenwetterkarte verbinden Isobaren Orte mit gleichem Luftdruck. Liegen sie eng beieinander, weht kräftiger Wind, liegen sie weit auseinander, ist es ruhig. Der Wind weht nicht senkrecht zu den Isobaren, sondern fast parallel, am Boden leicht zum Tief hin geneigt.'},
+{id:'al5',k:['all'],t:'Warum es in der Höhe kälter wird',x:'Luft wird nach oben dünner, weil weniger Luft auf ihr lastet. Steigt ein Luftpaket auf, dehnt es sich aus und kühlt dabei ab, ohne dass Wärme abgegeben wird. Trockene Luft kühlt so um ein Grad pro hundert Meter ab. Ob die Luft weiter steigt, hängt davon ab, ob die Umgebung schneller oder langsamer abkühlt.'},
+{id:'al6',k:['all'],t:'Labil und stabil',x:'Stabil ist die Luft, wenn ein aufsteigendes Luftpaket schnell kälter wird als seine Umgebung und zurücksinkt. Labil ist sie, wenn es wärmer bleibt und weiter aufsteigt. Stabile Tage bringen ruhige Luft und wenig Thermik, labile kräftige Thermik, Quellwolken und manchmal Gewitter.'}
+];
+const KNOW_ALL=KNOW.length;
+function knowPick(k,k2){
+ S.know=S.know||{}; const R=rec(); if(R.know&&KNOW.find(e=>e.id===R.know)) return KNOW.find(e=>e.id===R.know);
+ const fresh=e=>!S.know[e.id];
+ const e=KNOW.find(x=>x.k.includes(k)&&fresh(x))||(k2&&KNOW.find(x=>x.k.includes(k2)&&fresh(x)))||KNOW.find(x=>x.k.includes('all')&&fresh(x))||KNOW.find(fresh)
+  ||[...KNOW].sort((a,b)=>(S.know[a.id]||'').localeCompare(S.know[b.id]||''))[0];
+ R.know=e.id; S.know[e.id]=dayKey(); save(); return e;
+}
+function knowSection(k,k2,st,M){
+ const e=knowPick(k,k2), n=Object.keys(S.know||{}).length;
+ return '<section class="ch" id="know" '+st('#3f4a3c','#7d8f6a')+'><div class="kick">Wetterwissen · '+n+' von '+KNOW_ALL+'</div><h2>'+esc(e.t)+'</h2><p>'+esc(e.x)+'</p>'+
+  (e.look?'<div class="panel" style="margin-top:10px"><div class="kick" style="opacity:.9">Heute zu sehen?</div><p style="margin:.3em 0 0">'+esc(e.look)+'</p></div>':'')+
+  '<p class="small" style="margin-top:14px"><button class="linkbtn" data-act="knownext" style="color:#fff;text-align:left">Kannte ich schon, anderes Thema →</button></p></section>';
+}
+
+/* ---------- Was ist heute anders: Vergleich mit dem letzten Tag und Ausblick auf morgen ---------- */
+function dayPrint(g){ // knappe Merkmale eines Tages, werden pro Tag gespeichert
+ const t850=g.noon?lvl(g.noon,850)?.T:null;
+ return {fd:fdR(g),T:g.noon?.T??null,cu:!!g.th?.cu,base:g.th?.base??null,top:g.th?.top??null,zero:g.zero??null,trend:g.trend,
+  w7s:g.w7?.ws??null,w7d:g.w7?.wd??null,inv:g.inv?.z??null,fog:!!g.fog,pr:g.pr??0,t850:t850??null};
+}
+function prevPrint(){ // letzter gespeicherter Tag der vergangenen vier Tage
+ for(let i=1;i<=4;i++){const d=dayKey(addDays(new Date(),-i)),r=S.days[d];if(r?.snap&&r.snap.w7s!==undefined)return {d,i,r,p:r.snap}}
+ return null;
+}
+const dWind=(a,b)=>{const x=Math.abs(a-b)%360;return x>180?360-x:x};
+function changeLines(p,c,mode,ref){
+ // mode 'past': p = früherer Tag, c = heute · mode 'next': p = heute, c = morgen
+ const L=[], day=mode==='next'?'Morgen':'Heute', up=(a,b)=>a>b?'höher':'tiefer', m100=x=>Math.round(Math.abs(x)/100)*100;
+ const add=(h,s,w)=>L.push({h,s,w});
+ const tch=p.topic&&c.topic&&p.topic!==c.topic, inT=(...ks)=>tch&&ks.some(x=>x===p.topic||x===c.topic);
+ if(p.topic&&c.topic&&p.topic!==c.topic){
+  const b=mode==='past'&&ref==='gestern'?bridgeText(c.topic):null;
+  add(mode==='next'?TNAME[c.topic]+' morgen':'Neue Lage: '+TNAME[c.topic],b||(mode==='next'?'Morgen rückt laut Modell '+TNAME[c.topic]+' in den Vordergrund, heute ist es '+TNAME[p.topic]+'.':'Heute steht '+TNAME[c.topic]+' im Vordergrund, '+ref+' war es '+TNAME[p.topic]+'.'),10);
+ }
+ if(mode==='past'&&p.am&&c.am&&p.am!==c.am&&AMHEAD[p.am]&&AMHEAD[c.am]) add('neue Luftmasse','Die Luftmasse über dir ist eine andere als '+ref+'. '+cap(ref)+': '+AMHEAD[p.am].replace(/^./,x=>x.toLowerCase())+'. Heute: '+AMHEAD[c.am].replace(/^./,x=>x.toLowerCase())+'.',9);
+ const FN=REG()==='sued'?'Nordföhn':'Föhn';
+ if(inT('foehn')){}
+ else if(p.fd<S.lim.foehnHpa-1&&c.fd>=S.lim.foehnHpa) add(FN+' setzt ein',day+' rechnet das Modell mit '+f1(c.fd)+' hPa Druckunterschied über den Alpen, '+(mode==='next'?'heute':ref)+' waren es '+f1(Math.max(0,p.fd))+'. Damit setzt '+FN+' ein.',9);
+ else if(p.fd>=S.lim.foehnHpa&&c.fd<S.lim.foehnHpa-1) add(FN+' lässt nach',day+' fällt der Druckunterschied über den Alpen laut Modell auf '+f1(Math.max(0,c.fd))+' hPa. Der '+FN+' lässt nach.',8);
+ if(inT('regen','front','schnee','gewitter')){}
+ else if(p.pr<0.5&&c.pr>=1) add('Niederschlag kommt',day+' rechnet das Modell zwischen 8 und 19 Uhr mit '+f1(c.pr)+' mm, '+(mode==='next'?'heute':ref)+' blieb es fast trocken.',8);
+ else if(p.pr>=1&&c.pr<0.3) add('es wird trocken',day+' bleibt es laut Modell trocken, '+(mode==='next'?'heute':ref)+' waren es '+f1(p.pr)+' mm.',7);
+ if(inT('nebel','inversion')){}
+ else if(!p.fog&&c.fog) add('Nebel',day+' früh rechnet das Modell mit Nebel im Tal.',6);
+ else if(p.fog&&!c.fog) add('kein Nebel mehr','Der Nebel vom '+(mode==='next'?'heutigen Morgen':ref==='gestern'?'gestrigen Morgen':'letzten Mal')+' bildet sich '+(mode==='next'?'morgen':'heute')+' laut Modell nicht neu.',6);
+ if(inT('nebel','inversion')){}
+ else if(p.inv==null&&c.inv!=null) add('Inversion bildet sich',day+' liegt laut Modell eine warme Schicht über dem Tal, die Untergrenze der Inversion bei etwa '+fmtM(c.inv)+'.',6);
+ else if(p.inv!=null&&c.inv==null) add('Inversion löst sich',day+' zeigt das Modell keine Inversion mehr, die Luft ist durchmischt.',6);
+ else if(p.inv!=null&&c.inv!=null&&Math.abs(c.inv-p.inv)>=300) add('Inversion '+(c.inv>p.inv?'höher':'tiefer'),day+' liegt die Untergrenze der Inversion laut Modell rund '+m100(c.inv-p.inv)+' m '+up(c.inv,p.inv)+' als '+(mode==='next'?'heute':ref)+', bei etwa '+fmtM(c.inv)+'.',5);
+ if(p.w7s!=null&&c.w7s!=null){const dv=c.w7s-p.w7s, dd=dWind(c.w7d,p.w7d);
+  if(Math.abs(dv)>=12) add('Höhenwind '+(dv>0?'frischt auf':'lässt nach'),day+' weht es in 3.000 m laut Modell mit '+r0(c.w7s)+' km/h aus '+DIRTXT(c.w7d)+', '+(mode==='next'?'heute':ref)+' waren es '+r0(p.w7s)+' km/h.',5);
+  else if(dd>=60&&c.w7s>=12&&p.w7s>=12) add('Höhenwind dreht',day+' kommt der Wind in 3.000 m laut Modell aus '+DIRTXT(c.w7d)+', '+(mode==='next'?'heute':ref)+' aus '+DIRTXT(p.w7d)+'.',5);
+ }
+ const B=x=>x.cu?x.base:x.top;
+ if(B(p)!=null&&B(c)!=null&&Math.abs(B(c)-B(p))>=300) add((c.cu?'Basis ':'Thermik ')+m100(B(c)-B(p))+' m '+up(B(c),B(p)),day+' liegt '+(c.cu?'die Basis':'die Thermikobergrenze')+' laut Modell rund '+m100(B(c)-B(p))+' m '+up(B(c),B(p))+' als '+(mode==='next'?'heute':ref)+': '+fmtM(B(c))+' statt '+fmtM(B(p))+'.',4);
+ if(p.zero!=null&&c.zero!=null&&Math.abs(c.zero-p.zero)>=400) add('Nullgradgrenze '+up(c.zero,p.zero),day+' liegt die Nullgradgrenze laut Modell bei etwa '+fmtM(c.zero)+', rund '+m100(c.zero-p.zero)+' m '+up(c.zero,p.zero)+' als '+(mode==='next'?'heute':ref)+'.',3);
+ if(p.T!=null&&c.T!=null&&Math.abs(c.T-p.T)>=3) add(c.T>p.T?'wärmer':'kälter',day+' mittags rechnet das Modell mit '+r0(c.T)+' °C, '+r0(Math.abs(c.T-p.T))+' Grad '+(c.T>p.T?'wärmer':'kälter')+' als '+(mode==='next'?'heute':ref)+'.',3);
+ return L.sort((a,b)=>b.w-a.w).slice(0,4);
+}
+function oddLine(c){ // was heute für die Jahreszeit auffällt
+ if(c.t850==null) return '';
+ const m=new Date().getMonth(), a=c.t850-T850CLIM[m]; if(Math.abs(a)<6) return '';
+ const MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+ return 'In 1.500 m hat die Luft laut Modell '+r0(c.t850)+' °C, rund '+r0(Math.abs(a))+' Grad '+(a>0?'wärmer':'kälter')+' als im '+MON[m]+' üblich.';
+}
+function overviewHTML(c,k,g,st,yR){
+ const P=prevPrint(); let past=null, ref='gestern';
+ if(P){ref=P.i===1?'gestern':'am '+wd(P.d);past=changeLines({...P.p,topic:P.r.topic,am:P.p.am,alp:P.p.alp},{...c,topic:k},'past',ref)}
+ let next=[]; try{const d2=dayKey(addDays(new Date(),1)),g2=signals(d2),k2=scoreTopics(g2,true)[0].k;next=changeLines({...c,topic:k},{...dayPrint(g2),topic:k2},'next','heute')}catch(x){}
+ const odd=oddLine(c), li=a=>'<ul class="olist">'+a.map(x=>'<li>'+esc(x.s)+'</li>').join('')+'</ul>';
+ const h2=!P?'Heute im Überblick':past.length?cap(past.slice(0,2).map(x=>x.h).join(', ')):'Kaum Veränderung seit '+(P.i===1?'gestern':wd(P.d));
+ return '<section class="ch" id="anders" '+st('#22344f','#4f6f8f')+'><div class="kick">Was ist heute anders</div><h2>'+esc(h2)+'</h2>'+
+  (P?'<h3 style="margin:14px 0 2px">Seit '+esc(P.i===1?'gestern':wd(P.d))+'</h3>'+(past.length?li(past):'<p style="margin:.3em 0">Die Lage hält sich. Die wichtigsten Werte liegen laut Modell nah an denen von '+esc(P.i===1?'gestern':wd(P.d))+'. Die Kapitel ohne Neuigkeit sind deshalb eingeklappt.</p>')
+   :'<p>Ab morgen steht hier, was sich seit heute geändert hat. Die App merkt sich dafür jeden Tag die wichtigsten Werte.</p>')+
+  (yR?.seen&&P?.i===1?'<p class="small" style="opacity:.9;margin:.2em 0 0">Gestern hast du beobachtet: '+esc(yR.seen)+'.</p>':'')+
+  (odd?'<h3 style="margin:14px 0 2px">Auffällig</h3><p style="margin:.3em 0">'+esc(odd)+'</p>':'')+
+  '<h3 style="margin:14px 0 2px">Bis morgen</h3>'+(next.length?li(next):'<p style="margin:.3em 0">Morgen bleibt es laut Modell ähnlich wie heute.</p>')+
+  '<p class="small" style="margin-top:14px"><button class="linkbtn" data-goto="know" style="color:#fff;text-align:left">Wetterwissen für heute ↓</button></p><div class="next">Die Wetterlage im Einzelnen ↓</div></section>';
+}
+function collapseCh(h,startKick,endMark,line){
+ const i=h.indexOf(startKick); if(i<0) return h; const a=h.indexOf('</h2>',i); if(a<0) return h; const b=h.indexOf(endMark,a); if(b<0) return h;
+ const body=h.slice(a+5,b).replace(/ reveal-in/g,'');
+ return h.slice(0,a+5)+'<p>'+esc(line)+'</p><details class="more"><summary>Kapitel trotzdem lesen</summary>'+body+'</details>'+h.slice(b);
+}
+
 /* ---------- Ereignisse ---------- */
 const num=id=>{const e=$(id);return e?+String(e.value).replace(',','.'):NaN};
 document.addEventListener('input',e=>{if(e.target.id==='pgk'){const q=document.querySelector('.qmark[data-act="pghelp"]');if(q)q.hidden=!!e.target.value.trim()}});
 document.addEventListener('click',e=>{
  const nx=e.target.closest('.next'); if(nx&&nx.textContent.includes('↓')){const sec=nx.closest('.ch');let t=sec?.nextElementSibling;while(t&&!t.classList.contains('ch'))t=t.nextElementSibling;if(t){t.scrollIntoView({behavior:'smooth',block:'start'});return}}
  const b=e.target.closest('button'); if(!b) return;
+ if(b.dataset.act==='knownext'){const r=rec();r.know=null;save();show('heute');setTimeout(()=>document.getElementById('know')?.scrollIntoView(),60);return}
  if(b.dataset.act==='weekretry'){W=null;Wload=false;show('woche');return}
  if(b.dataset.act==='pghelp'){const h=document.getElementById('pghelp');h.hidden=!h.hidden;b.setAttribute('aria-expanded',String(!h.hidden));return}
  const R=rec(), y=scrollY;
@@ -2369,7 +2536,7 @@ document.addEventListener('click',e=>{
   const rv=$('#reveal');if(rv&&R.found.length===1&&!R.found.includes(null))setTimeout(()=>rv.scrollIntoView({behavior:'smooth',block:'center'}),120);return}
  if(b.dataset.btopic!=null){bartTopic=b.dataset.btopic||null;const sec=b.closest('.ch'),i=[...document.querySelectorAll('.ch')].indexOf(sec);show('baerte');document.querySelectorAll('.ch')[i]?.scrollIntoView();return}
  if(b.dataset.mtip){S.mtip=S.mtip||{};const day=dayKey(),vk=b.dataset.mv;S.mtip[day]={vk,tip:b.dataset.mtip,vals:{...D.mods[day][vk]}};save();show('heute');scrollTo(0,y);return}
- if(b.dataset.goto){document.querySelectorAll('.ch')[+b.dataset.goto]?.scrollIntoView({behavior:'smooth'});return}
+ if(b.dataset.goto){(()=>{const gt=b.dataset.goto;return isNaN(+gt)?document.getElementById(gt):[...document.querySelectorAll('.ch')].find(c=>(c.querySelector('.kick')?.textContent||'').startsWith('Kapitel '+gt+' '))||document.querySelectorAll('.ch')[+gt]})()?.scrollIntoView({behavior:'smooth'});return}
  if(b.dataset.step!=null){R.steps[b.dataset.step]=b.dataset.val;save();show('heute');scrollTo(0,y);return}
  if(b.dataset.map!=null){mapDay=+b.dataset.map;show('heute');scrollTo(0,y);return}
  if(b.dataset.fday){fday=+b.dataset.fday;show('fliegen');return}
